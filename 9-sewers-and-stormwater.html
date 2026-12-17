@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sewer Systems & Stormwater Drainage – Design of Water and Wastewater Systems, Unit 9 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Sewer Systems & Stormwater Drainage. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 9 · Collection</p>
+<h1>Sewer Systems &amp; Stormwater Drainage</h1>
+<p class="sub">Carrying sewage and rain away by gravity: fast enough to stay clean, slow enough not to scour, and deep enough to serve every basement.</p>
+<div class="wave"></div>
+<p>Separate and combined systems, sewer layout, Manning's equation, partly full circular pipes, design criteria and minimum slopes, sewer profiles and manholes, sulfide corrosion, lift stations, the rational method, IDF curves and sustainable drainage.<br><span class="cap">Канализационные сети и ливневая канализация · Kanalizatsiya tarmoqlari va yomg'ir suvi tizimi</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Systems"><div class="in"><span class="tag">Systems</span><h2>Separate and combined sewers</h2>
+<div class="g2"><div class="c"><h3>Separate system</h3><p>Sanitary sewers carry sewage to the treatment plant; storm sewers carry rain to the nearest stream. Smaller treatment plants, no overflows of sewage, but two pipe networks.</p></div><div class="c wt"><h3>Combined system</h3><p>One pipe carries both. In storms the flow exceeds the interceptor and spills untreated through <b>combined sewer overflows (CSOs)</b>. Common in old European and North American city centres.</p></div></div>
+<div class="flow"><span>House connection</span><i>→</i><span>Lateral</span><i>→</i><span>Branch</span><i>→</i><span>Main</span><i>→</i><span>Trunk</span><i>→</i><span>Interceptor</span><i>→</i><span>WWTP</span></div>
+<p>Sewers follow the ground slope wherever possible; where they cannot, a <b>lift station</b> pumps the sewage up through a pressurised <b>force main</b>.</p></div></section>
+
+<section class="slide d" data-t="Manning"><div class="in"><span class="tag">Hydraulics</span><h2>Manning's equation for gravity flow</h2>
+<span class="eq"><b>V = (1/n) · R<sup>2/3</sup> · S<sup>1/2</sup></b> &nbsp;&nbsp; Q = V·A &nbsp;&nbsp; R = A/P</span>
+<p>For a circular pipe flowing full, R = D/4, so</p>
+<span class="eq"><b>Q<sub>full</sub> = (0.312/n) · D<sup>8/3</sup> · S<sup>1/2</sup></b> &nbsp; ⇒ &nbsp; <b>D = [ Q·n / (0.312·√S) ]<sup>3/8</sup></b></span>
+<div class="tw"><table class="t"><tr><th>Material</th><th>Manning n (design)</th></tr><tr><td>PVC, HDPE</td><td>0.010–0.011 (0.013 often used for design to allow for slime and joints)</td></tr><tr><td>Vitrified clay, concrete</td><td>0.013</td></tr><tr><td>Corrugated metal</td><td>0.024</td></tr><tr><td>Lined open channel</td><td>0.015–0.017</td></tr></table></div></div></section>
+
+<section class="slide l" data-t="Partly full"><div class="in"><span class="tag">Geometry</span><h2>Partly full circular pipes</h2>
+<p>Sewers almost never run full. With depth d and central angle θ:</p>
+<span class="eq"><b>θ = 2·arccos(1 − 2d/D)</b> &nbsp; <b>A = D²(θ − sin θ)/8</b> &nbsp; <b>P = D·θ/2</b></span>
+<ul><li>The velocity at half depth equals the full-pipe velocity (R is the same, D/4).</li><li>The flow peaks at about <b>d/D ≈ 0.94</b>, about 7–8% above Q<sub>full</sub>; the velocity peaks at d/D ≈ 0.81.</li><li>Sanitary sewers are commonly designed to flow no more than about 0.5–0.8 full at peak, leaving space for ventilation and growth.</li></ul>
+<svg class="lab" id="helem" viewBox="0 0 760 250"></svg></div></section>
+
+<section class="slide d" data-t="Criteria"><div class="in"><span class="tag">Design rules</span><h2>Sanitary sewer design criteria</h2>
+<div class="tw"><table class="t"><tr><th>Criterion</th><th>Typical value</th></tr><tr><td>Minimum diameter</td><td class="f">200 mm (house connections 100–150 mm)</td></tr><tr><td>Minimum velocity (self-cleansing), full flow</td><td class="f">0.6 m/s</td></tr><tr><td>Maximum velocity</td><td class="f">≈ 3 m/s (scour, special anchoring above)</td></tr><tr><td>Manhole spacing</td><td class="f">≤ 120 m for D ≤ 375 mm; ≤ 150 m for larger</td></tr><tr><td>Manholes also at</td><td class="f">every change of direction, slope, size, and junctions</td></tr><tr><td>Depth of cover</td><td class="f">deep enough to drain basements and below frost; usually ≥ 1–1.5 m</td></tr></table></div>
+<div class="tw"><table class="t"><tr><th>Diameter (mm)</th><td>200</td><td>250</td><td>300</td><td>375</td><td>450</td><td>525</td><td>600</td></tr><tr><th>Minimum slope (%)</th><td>0.40</td><td>0.28</td><td>0.22</td><td>0.15</td><td>0.12</td><td>0.10</td><td>0.08</td></tr></table></div>
+<p class="cap">Minimum slopes from the Ten States Standards (n = 0.013) give at least 0.6 m/s when full. Where a smaller pipe joins a larger one, the crowns (or the 0.8-depth lines) are matched, not the inverts.</p></div></section>
+
+<section class="slide l" data-t="Worked sewer"><div class="in"><span class="tag">Worked example</span><h2>Size a trunk sewer</h2>
+<p>Peak design flow 220 L/s (from Unit 8), slope 0.30%, n = 0.013.</p>
+<ol><li>Required full-flow diameter: D = [0.22 × 0.013 / (0.312 × √0.003)]<sup>3/8</sup> = <b>0.512 m</b>.</li><li>Choose the next standard size: <b>525 mm</b>.</li><li>Full capacity: Q<sub>full</sub> = 0.312/0.013 × 0.525<sup>8/3</sup> × √0.003 = <b>236 L/s</b>, V<sub>full</sub> = <b>1.09 m/s</b> (≥ 0.6 ✓).</li><li>At 220 L/s: Q/Q<sub>full</sub> = 0.93 → d/D ≈ <b>0.77</b>, V ≈ <b>1.24 m/s</b>.</li><li>Check the minimum-flow velocity at night and the maximum velocity; set invert levels and manholes along the profile.</li></ol>
+<div class="c wt"><p>If the depth ratio must stay below 0.7, take the 600 mm pipe or a steeper slope. Every pipe is checked with the same steps in the Design Studio.</p></div></div></section>
+
+<section class="slide d" data-t="Corrosion & pumping"><div class="in"><span class="tag">Practice</span><h2>Sulfide corrosion, ventilation and lift stations</h2>
+<div class="g2"><div class="c"><h3>Crown corrosion</h3><p>In slow, warm, septic sewage, bacteria reduce sulfate to H₂S. The gas rises, is oxidised on the moist pipe crown to <b>sulfuric acid</b>, and eats concrete. Prevention: adequate velocity, ventilation, plastic or lined pipe, avoiding long force mains, dosing iron salts or nitrate.</p></div>
+<div class="c wt"><h3>Lift stations</h3><p>A wet well with duty and standby pumps (often submersible), sized for peak flow. Pump cycles are limited (for example ≤ 6–10 starts per hour), which sets the wet-well volume. Force mains: velocity ≥ 0.6 m/s to keep solids moving, typically ≤ 2.5 m/s.</p></div></div>
+<p class="q">H₂S is also deadly to workers: confined-space entry into manholes needs gas testing and ventilation.</p></div></section>
+
+<section class="slide l" data-t="Rational method"><div class="in"><span class="tag">Stormwater</span><h2>The rational method</h2>
+<span class="eq"><b>Q = C · i · A / 360</b> &nbsp; Q (m³/s), i (mm/h), A (ha) &nbsp;&nbsp;|&nbsp;&nbsp; or Q = 0.278·C·i·A with A in km²</span>
+<div class="tw"><table class="t"><tr><th>Surface</th><th>Runoff coefficient C</th></tr><tr><td>Roofs</td><td>0.75–0.95</td></tr><tr><td>Asphalt and concrete</td><td>0.70–0.95</td></tr><tr><td>Downtown commercial</td><td>0.70–0.95</td></tr><tr><td>Residential, detached houses</td><td>0.30–0.50</td></tr><tr><td>Parks, lawns</td><td>0.05–0.35</td></tr></table></div>
+<p>The rainfall intensity i is read from the local <b>IDF curve</b> (intensity–duration–frequency) for a storm duration equal to the <b>time of concentration</b> t<sub>c</sub> and the chosen return period (often 2–10 years for minor drainage). Kirpich: <span class="f">t<sub>c</sub> = 0.0195 · L<sup>0.77</sup> · S<sup>−0.385</sup></span> (minutes, L in m).</p>
+<div class="c"><p><b>Example:</b> 12 ha residential area, C = 0.6, t<sub>c</sub> = 20 min, IDF i = 2500/(t + 15) = 71.4 mm/h → Q = 0.6 × 71.4 × 12 / 360 = <b>1.43 m³/s</b>. Suitable for areas up to about 80 ha; larger catchments need hydrograph methods.</p></div></div></section>
+
+<section class="slide d" data-t="Sustainable drainage"><div class="in"><span class="tag">Modern practice</span><h2>Sustainable drainage (SuDS / LID)</h2>
+<p>Instead of piping all rain away as fast as possible, slow it down and soak it in where it falls:</p>
+<div class="g"><div class="c"><h3>Infiltration</h3><p>Permeable paving, soakaways, infiltration trenches.</p></div><div class="c wt"><h3>Storage</h3><p>Detention and retention ponds, underground tanks, green roofs.</p></div><div class="c ms"><h3>Conveyance</h3><p>Grassed swales and rain gardens that filter pollutants.</p></div></div>
+<p>Benefits: lower peak flows, fewer CSO spills, groundwater recharge and cooler streets. In arid cities such as Tashkent, captured stormwater can also irrigate trees and parks.</p></div></section>
+
+<section class="slide l" data-t="Pipe lab"><div class="in"><span class="tag">Interactive tool</span><h2>Partly full pipe explorer</h2>
+<div class="ctl"><label>Diameter D (mm)</label><input type="range" id="sd" min="200" max="1200" step="25" value="525"><output id="sdo"></output></div>
+<div class="ctl"><label>Slope S (%)</label><input type="range" id="ss" min="0.05" max="2" step="0.01" value="0.3"><output id="sso"></output></div>
+<div class="ctl"><label>Manning n</label><input type="range" id="sn" min="0.009" max="0.016" step="0.001" value="0.013"><output id="sno"></output></div>
+<div class="ctl"><label>Depth ratio d/D</label><input type="range" id="sy" min="0.05" max="1" step="0.01" value="0.77"><output id="syo"></output></div>
+<div class="g2"><svg class="lab" id="psec" viewBox="0 0 300 300" style="max-width:300px"></svg><div class="res" id="pres2"></div></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 18 "Wastewater Collection" and Ch. 17 "Storm Water Management".</li>
+<li>ASCE / WEF (2007). <i>Gravity Sanitary Sewer Design and Construction</i>, MOP 60, 2nd ed.</li>
+<li><i>Recommended Standards for Wastewater Facilities</i> (2014), Ch. 30 "Design of Sewers".</li>
+<li>Woods Ballard, B. et al. (2015). <i>The SuDS Manual</i> (C753). CIRIA.</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="8-wastewater-characteristics-and-flows.html">← Prev</a><a href="10-wastewater-treatment-processes.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+const geo=y=>{const th=2*Math.acos(1-2*y),A=(th-Math.sin(th))/8,P=th/2;return{A,P,R:A/P}};/* D = 1 */
+(()=>{const full=geo(1),X=v=>60+v*560,Y=y=>220-y*200;let g='<path d="M60 220H640M60 220V15" stroke="#567585"/>';let a='',b='';for(let k=1;k<=200;k++){const y=k/200,G=geo(y),vr=Math.pow(G.R/full.R,2/3),qr=vr*G.A/full.A;a+=(a?'L':'M')+X(qr).toFixed(1)+' '+Y(y).toFixed(1);b+=(b?'L':'M')+X(vr).toFixed(1)+' '+Y(y).toFixed(1)}
+for(let v=0;v<=1.0001;v+=.2)g+=`<text x="${X(v)}" y="238" font-size="11" text-anchor="middle" fill="#4B6878">${v.toFixed(1)}</text><text x="54" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#4B6878">${v.toFixed(1)}</text>`;
+g+=`<path d="${a}" fill="none" stroke="#0A6680" stroke-width="3"/><path d="${b}" fill="none" stroke="#E5604D" stroke-width="3"/><g font-size="12"><rect x="660" y="60" width="14" height="4" fill="#0A6680"/><text x="660" y="84">Q/Q<tspan font-size="9">full</tspan></text><rect x="660" y="110" width="14" height="4" fill="#E5604D"/><text x="660" y="134">V/V<tspan font-size="9">full</tspan></text><text x="66" y="12" fill="#4B6878">d/D</text><text x="640" y="212" text-anchor="end" fill="#4B6878">ratio to full-pipe value</text></g>`;$('#helem').innerHTML=g})();
+function pf(){const D=$('#sd').value/1000,S=$('#ss').value/100,n=+$('#sn').value,y=+$('#sy').value;['sd','ss','sn','sy'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const G=geo(Math.min(y,.9999)),A=G.A*D*D,P=G.P*D,R=A/P,V=Math.pow(R,2/3)*Math.sqrt(S)/n,Q=V*A,Af=Math.PI*D*D/4,Vf=Math.pow(D/4,2/3)*Math.sqrt(S)/n,Qf=Vf*Af;
+const c=150,r=120,yw=c+r-2*r*y,th=2*Math.acos(1-2*y),half=th/2,x1=c-r*Math.sin(half),large=th>Math.PI?1:0;
+$('#psec').innerHTML=`<circle cx="${c}" cy="${c}" r="${r}" fill="#EAF3F6" stroke="#0F2230" stroke-width="6"/>`+(y>=.999?`<circle cx="${c}" cy="${c}" r="${r}" fill="#22B3D4" fill-opacity=".7"/>`:`<path d="M${x1} ${yw}A${r} ${r} 0 ${large} 0 ${2*c-x1} ${yw}Z" fill="#22B3D4" fill-opacity=".7"/>`)+`<text x="${c}" y="${c-r-8}" text-anchor="middle" font-size="13" fill="#0F2230">D = ${D*1000} mm</text><text x="${c}" y="${Math.min(yw,c+r-20)+(y>.85?18:-8)}" text-anchor="middle" font-size="13" fill="#0F2230">d/D = ${y}</text>`;
+$('#pres2').innerHTML=[['Flow Q',fx(Q*1000,1)+' L/s'],['Velocity V',fx(V,2)+' m/s'],['Q/Q<sub>full</sub>',fx(Q/Qf,3)],['Q<sub>full</sub>',fx(Qf*1000,1)+' L/s'],['V<sub>full</sub>',fx(Vf,2)+' m/s'],['Hydraulic radius',fx(R*1000,1)+' mm']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+`<div><small>Self-cleansing</small><b class="${V>=.6?'good':'bad'}">${V>=.6?'V ≥ 0.6 m/s ✓':'V below 0.6 m/s'}</b></div>`}
+['sd','ss','sn','sy'].forEach(id=>$('#'+id).oninput=pf);pf();
+quiz('#quiz',[['The minimum diameter for a public gravity sanitary sewer is usually…',['200 mm','50 mm','1000 mm','100 mm'],0,'Smaller pipes block too easily.'],
+['A circular pipe flowing half full has a velocity…',['equal to the full-flow velocity','half the full-flow velocity','twice the full-flow velocity','of zero'],0,'Its hydraulic radius is D/4, the same as when full.'],
+['Using the rational method, C = 0.5, i = 72 mm/h, A = 10 ha gives Q =…',['1.0 m³/s','360 m³/s','0.1 m³/s','10 m³/s'],0,'0.5 × 72 × 10 / 360 = 1.0 m³/s.'],
+['Crown corrosion of concrete sewers is caused by…',['sulfuric acid formed from H₂S','chlorine in the sewage','too high a velocity','frost'],0,'Septic conditions produce H₂S, which is oxidised to H₂SO₄ on the crown.'],
+['The design storm duration in the rational method equals…',['the time of concentration','24 hours','the return period','one minute'],0,'Then the whole catchment contributes at the peak.']]);
+</script>
+</body>
+</html>

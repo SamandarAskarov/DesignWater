@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipe Flow, Head Loss & Pumping – Design of Water and Wastewater Systems, Unit 4 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Pipe Flow, Head Loss & Pumping. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 4 · Hydraulics</p>
+<h1>Pipe Flow, Head Loss &amp; Pumping</h1>
+<p class="sub">Energy in, friction out: the hydraulics behind every transmission main, rising main and pumping station.</p>
+<div class="wave"></div>
+<p>The energy equation, hydraulic and energy grade lines, Reynolds number, Darcy–Weisbach with Swamee–Jain, Hazen–Williams, minor losses, pump and system curves, power, affinity laws, NPSH and water hammer.<br><span class="cap">Гидравлика трубопроводов и насосы · Quvurlar gidravlikasi va nasoslar</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Energy equation"><div class="in"><span class="tag">Principle</span><h2>The energy equation</h2>
+<span class="eq"><b>p₁/γ + V₁²/2g + z₁ + h<sub>p</sub> = p₂/γ + V₂²/2g + z₂ + h<sub>f</sub> + h<sub>m</sub></b></span>
+<div class="g"><div class="c"><h3>Pressure head p/γ</h3><p>Height a column of water would rise in a piezometer.</p></div><div class="c wt"><h3>Velocity head V²/2g</h3><p>Small in pipes: 1.4 m/s gives only 0.10 m.</p></div><div class="c ms"><h3>Losses</h3><p>h<sub>f</sub> = pipe friction, h<sub>m</sub> = minor losses at fittings, h<sub>p</sub> = head added by a pump.</p></div></div>
+<svg class="lab" viewBox="0 0 760 200" aria-label="Energy and hydraulic grade lines"><path d="M40 160L720 150" stroke="#0F2230" stroke-width="10"/><path d="M40 40L720 100" stroke="#E5604D" stroke-width="2.5"/><path d="M40 52L720 112" stroke="#0A6680" stroke-width="2.5" stroke-dasharray="7 4"/><path d="M300 157V75" stroke="#4B6878" stroke-dasharray="3 3"/><text x="60" y="34" fill="#B3362A" font-size="13">EGL = HGL + V²/2g</text><text x="60" y="76" fill="#0A6680" font-size="13">HGL = p/γ + z</text><text x="310" y="128" fill="#4B6878" font-size="12">pressure head p/γ</text><text x="60" y="190" fill="#4B6878" font-size="12">pipe (elevation z)</text></svg>
+<p class="cap">Where the HGL drops below the pipe, the pressure is negative: air and contaminated groundwater can be drawn in. Mains are laid so the HGL stays well above them.</p></div></section>
+
+<section class="slide d" data-t="Darcy–Weisbach"><div class="in"><span class="tag">Friction</span><h2>Darcy–Weisbach and the friction factor</h2>
+<span class="eq"><b>h<sub>f</sub> = f · (L/D) · V²/2g</b> &nbsp;&nbsp; Re = V·D/ν</span>
+<p>Flow is laminar for Re &lt; 2000 (f = 64/Re) and turbulent above about 4000; water mains are almost always turbulent. In the turbulent range the Moody diagram, or the explicit <b>Swamee–Jain</b> equation, gives f:</p>
+<span class="eq"><b>f = 0.25 / [ log₁₀( ε/(3.7D) + 5.74/Re<sup>0.9</sup> ) ]²</b></span>
+<div class="tw"><table class="t"><tr><th>Material</th><th>Roughness ε (mm)</th></tr><tr><td>PVC, PE, glass</td><td>0.0015–0.007</td></tr><tr><td>Commercial steel</td><td>0.045</td></tr><tr><td>Cast iron (new)</td><td>0.26</td></tr><tr><td>Concrete</td><td>0.3–3.0</td></tr></table></div></div></section>
+
+<section class="slide l" data-t="Hazen–Williams"><div class="in"><span class="tag">Empirical</span><h2>Hazen–Williams: the waterworks formula</h2>
+<span class="eq"><b>V = 0.849 · C · R<sup>0.63</sup> · S<sup>0.54</sup></b> &nbsp;&nbsp; or &nbsp;&nbsp; <b>h<sub>f</sub> = 10.67 · L · Q<sup>1.852</sup> / (C<sup>1.852</sup> · D<sup>4.87</sup>)</b></span>
+<p>SI units: V (m/s), R = D/4 for a full pipe (m), S = h<sub>f</sub>/L, Q (m³/s), D (m). Valid for water at ordinary temperatures in turbulent flow, roughly 0.05–3 m/s.</p>
+<div class="tw"><table class="t"><tr><th>Pipe</th><th>C</th></tr><tr><td>PVC, HDPE</td><td>140–150</td></tr><tr><td>Ductile iron, cement-lined</td><td>130–140</td></tr><tr><td>Steel, welded, new</td><td>120</td></tr><tr><td>Cast iron, 20–30 years old</td><td>80–100</td></tr></table></div>
+<div class="c"><p><b>Worked example:</b> Q = 0.10 m³/s, D = 300 mm, L = 1000 m, cast iron. V = 1.41 m/s, Re = 4.23 × 10⁵. Swamee–Jain (ε = 0.26 mm): f = 0.0199 → h<sub>f</sub> = <b>6.76 m</b>. Hazen–Williams (C = 130): h<sub>f</sub> = <b>6.42 m</b>. The two methods agree within about 5%.</p></div></div></section>
+
+<section class="slide d" data-t="Minor losses"><div class="in"><span class="tag">Fittings</span><h2>Minor losses</h2>
+<span class="eq"><b>h<sub>m</sub> = K · V²/2g</b></span>
+<div class="tw"><table class="t"><tr><th>Fitting</th><th>K</th><th>Fitting</th><th>K</th></tr><tr><td>Entrance, square-edged</td><td>0.5</td><td>Gate valve, fully open</td><td>0.2</td></tr><tr><td>Entrance, bell-mouthed</td><td>0.04</td><td>Butterfly valve, open</td><td>0.3–0.6</td></tr><tr><td>90° elbow, standard</td><td>0.3–0.9</td><td>Globe valve, open</td><td>10</td></tr><tr><td>Tee, flow through branch</td><td>1.8</td><td>Check valve, swing</td><td>2.5</td></tr><tr><td>Exit to a tank</td><td>1.0</td><td>Sudden expansion</td><td>(1 − A₁/A₂)²</td></tr></table></div>
+<p>In long transmission mains minor losses are a few percent of friction; inside pumping stations and treatment plants, where pipes are short and fittings many, they often dominate.</p></div></section>
+
+<section class="slide l" data-t="Pumps"><div class="in"><span class="tag">Pumping</span><h2>Pump curve, system curve, operating point</h2>
+<div class="g2"><div class="c"><h3>System curve</h3><span class="eq"><b>H<sub>sys</sub> = H<sub>static</sub> + k·Q<sup>1.852</sup></b></span><p>Static lift plus all friction and minor losses at flow Q.</p></div><div class="c wt"><h3>Pump curve</h3><p>Head falls as flow rises, from the shut-off head at Q = 0. The manufacturer also gives efficiency η and NPSH required.</p></div></div>
+<p>The pump runs where the two curves cross. Choose a pump whose <b>best-efficiency point</b> lies close to that crossing for the usual flows.</p>
+<span class="eq"><b>Water power P<sub>w</sub> = ρ g Q H</b> &nbsp;&nbsp; <b>Brake power P = ρ g Q H / η</b></span>
+<div class="c ms"><p><b>Example:</b> Q = 0.10 m³/s against H = 45 m with η = 0.75: P = 998 × 9.81 × 0.10 × 45 / 0.75 = <b>58.7 kW</b>. At 24 h/day that is about 1 410 kWh every day.</p></div></div></section>
+
+<section class="slide d" data-t="Affinity & NPSH"><div class="in"><span class="tag">Pumping</span><h2>Affinity laws, series and parallel, NPSH</h2>
+<div class="g"><div class="c"><h3>Affinity laws (speed N)</h3><p class="f">Q ∝ N<br>H ∝ N²<br>P ∝ N³</p><p>A variable-speed drive at 80% speed uses about half the power.</p></div>
+<div class="c wt"><h3>Series and parallel</h3><p><b>Series:</b> heads add at the same flow, for high lifts.<br><b>Parallel:</b> flows add at the same head, for varying demand. Duty and standby pumps are always provided.</p></div>
+<div class="c ms"><h3>Cavitation</h3><p>If the pressure at the impeller eye falls below vapour pressure, bubbles form and collapse, pitting the metal. Require</p><p class="f">NPSH<sub>A</sub> = p<sub>atm</sub>/γ ± z<sub>s</sub> − h<sub>f,s</sub> − p<sub>v</sub>/γ &gt; NPSH<sub>R</sub> + margin</p></div></div></div></section>
+
+<section class="slide l" data-t="Water hammer"><div class="in"><span class="tag">Transients</span><h2>Water hammer</h2>
+<p>Closing a valve fast or tripping a pump stops the water column suddenly. Its momentum becomes a pressure wave travelling at the wave speed a (about 1000–1400 m/s in iron and steel, 300–500 m/s in PVC).</p>
+<span class="eq"><b>Δp = ρ · a · ΔV</b> &nbsp; (Joukowsky, for closure faster than 2L/a)</span>
+<div class="c"><p><b>Example:</b> stopping 1.41 m/s in a ductile iron main with a = 1200 m/s: Δp = 1000 × 1200 × 1.41 = 1.70 MPa ≈ <b>173 m</b> of extra head, far above normal pressure.</p></div>
+<p>Protection: slow-closing valves, surge tanks and air vessels, pressure relief valves, flywheels on pumps, and air valves at high points.</p></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 16 "Water Distribution Systems" (hydraulics, pumps).</li>
+<li>Mays, L. W. (2010). <i>Water Resources Engineering</i>, 2nd ed. Wiley. Ch. 12–13 on pipe flow and pumps.</li>
+<li>Swamee, P. K., Jain, A. K. (1976). Explicit equations for pipe-flow problems. <i>J. Hydraulics Division</i>, ASCE, 102(5).</li>
+<li>Hydraulic Institute. <i>Pump Standards</i> and NPSH margin guidance.</li></ol></div></section>
+
+<section class="slide l" data-t="Pump lab"><div class="in"><span class="tag">Interactive tool</span><h2>Find the operating point</h2>
+<div class="ctl"><label>Static lift (m)</label><input type="range" id="hs" min="0" max="60" step="1" value="25"><output id="hso"></output></div>
+<div class="ctl"><label>Pipe diameter (mm)</label><input type="range" id="pd" min="150" max="600" step="50" value="300"><output id="pdo"></output></div>
+<div class="ctl"><label>Pipe length (m)</label><input type="range" id="pl" min="200" max="5000" step="100" value="2000"><output id="plo"></output></div>
+<div class="ctl"><label>Hazen–Williams C</label><input type="range" id="pc" min="80" max="150" step="5" value="130"><output id="pco"></output></div>
+<div class="ctl"><label>Pump speed (% of rated)</label><input type="range" id="ps" min="60" max="110" step="1" value="100"><output id="pso"></output></div>
+<div class="ctl"><label>Pumps in parallel</label><input type="range" id="pn" min="1" max="3" step="1" value="1"><output id="pno"></output></div>
+<svg class="lab" id="psv" viewBox="0 0 760 300"></svg><div class="res" id="pres"></div></div></section>
+
+<section class="slide d" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Flash cards</h3><div class="g" id="fc"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="3-water-sources-intakes-and-wells.html">← Prev</a><a href="5-distribution-networks-and-storage.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+/* rated pump: H = 65 - 1500 Q^2 (Q m3/s), best efficiency near 0.12 m3/s */
+function pump(){const hs=+$('#hs').value,D=$('#pd').value/1000,L=+$('#pl').value,C=+$('#pc').value,r=$('#ps').value/100,n=+$('#pn').value;['hs','pd','pl','pc','ps','pn'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const k=10.67*L/(Math.pow(C,1.852)*Math.pow(D,4.87)),sys=q=>hs+k*Math.pow(q,1.852),one=q=>65*r*r-1500*q*q,pm=q=>one(q/n),eta=q=>Math.max(0,.82-9*Math.pow(q/n/r-.12,2)*1.6);
+let lo=0,hi=Math.sqrt(65*r*r/1500)*n,q=0;if(pm(0)<=sys(0))q=0;else{for(let t=0;t<60;t++){const m=(lo+hi)/2;pm(m)>sys(m)?lo=m:hi=m}q=(lo+hi)/2}
+const H=sys(q),e=eta(q),P=q>0?998*9.81*q*H/Math.max(e,.05)/1000:0,Qm=.7,Hm=80,X=v=>60+v/Qm*680,Y=h=>270-h/Hm*250,cur=f=>{let s='';for(let k=0;k<=80;k++){const v=Qm*k/80,h=f(v);if(h<0||h>Hm)continue;s+=(s?'L':'M')+X(v).toFixed(1)+' '+Y(h).toFixed(1)}return s};
+let g='<path d="M60 270H740M60 270V20" stroke="#567585"/>';for(let v=0;v<=Qm+1e-9;v+=.1)g+=`<text x="${X(v)}" y="288" font-size="11" text-anchor="middle" fill="#4B6878">${v.toFixed(1)}</text>`;for(let h=0;h<=Hm;h+=20)g+=`<text x="54" y="${Y(h)+4}" font-size="11" text-anchor="end" fill="#4B6878">${h}</text>`;
+g+=`<text x="740" y="262" font-size="11" text-anchor="end" fill="#4B6878">Q (m³/s)</text><text x="66" y="30" font-size="11" fill="#4B6878">H (m)</text><path d="${cur(sys)}" fill="none" stroke="#0A6680" stroke-width="3"/><path d="${cur(pm)}" fill="none" stroke="#E5604D" stroke-width="3"/>`;
+if(q>0)g+=`<circle cx="${X(q)}" cy="${Y(H)}" r="7" fill="#F6C453" stroke="#0F2230" stroke-width="2"/><text x="${X(q)+10}" y="${Y(H)-10}" font-size="12" fill="#0F2230">operating point</text>`;
+g+='<g font-size="12"><rect x="480" y="30" width="14" height="4" fill="#0A6680"/><text x="500" y="36">system curve</text><rect x="480" y="48" width="14" height="4" fill="#E5604D"/><text x="500" y="54">pump curve</text></g>';$('#psv').innerHTML=g;
+const V=q/(Math.PI*D*D/4);$('#pres').innerHTML=(q>0?[['Flow Q',fx(q*1000,1)+' L/s'],['Head H',fx(H,1)+' m'],['Velocity',fx(V,2)+' m/s'],['Efficiency',fx(e*100,0)+'%'],['Brake power',fx(P,1)+' kW']]:[['Flow Q','0: pump cannot beat the static lift'],['Shut-off head',fx(65*r*r,1)+' m']]).map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+(V>2.5?'<div><small>Check</small><b class="bad">V above 2.5 m/s</b></div>':'')}
+['hs','pd','pl','pc','ps','pn'].forEach(id=>$('#'+id).oninput=pump);pump();
+cards('#fc',[['HGL','Hydraulic grade line: p/γ + z, the level water would rise to in a piezometer.'],['Best-efficiency point','The flow at which a pump converts power to head most efficiently.'],['NPSH','Net positive suction head: margin above vapour pressure at the pump inlet.'],['Joukowsky','Δp = ρ·a·ΔV, the surge pressure from sudden closure.']]);
+quiz('#quiz',[['Doubling the flow in a pipe (Darcy–Weisbach, f constant) multiplies the head loss by about…',['4','2','8','1.4'],0,'h<sub>f</sub> ∝ V², and V doubles.'],
+['Hazen–Williams C for new PVC pipe is about…',['150','50','300','1.0'],0,'Smooth plastic pipe has a high C.'],
+['A pump running at 90% speed delivers about…',['90% of the flow and 81% of the head','81% of the flow','the same head','73% of the flow'],0,'Q ∝ N and H ∝ N².'],
+['Two identical pumps in parallel…',['add their flows at the same head','add their heads at the same flow','cancel each other','double the static lift'],0,'Parallel pumps serve varying flows; series pumps serve high lifts.'],
+['Cavitation occurs when…',['pressure at the impeller eye falls below vapour pressure','the pump runs too slowly','the delivery valve is closed','the water is too cold'],0,'Vapour bubbles form and collapse, damaging the impeller.']]);
+</script>
+</body>
+</html>

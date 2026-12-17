@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wastewater Treatment Processes – Design of Water and Wastewater Systems, Unit 10 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Wastewater Treatment Processes. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 10 · Wastewater treatment</p>
+<h1>Wastewater Treatment Processes</h1>
+<p class="sub">Screens, settling and a living culture of microbes that eats the pollution: how a municipal plant turns sewage into a clean effluent.</p>
+<div class="wave"></div>
+<p>Levels of treatment, screening and grit removal, primary clarifiers, microbial growth kinetics, the activated sludge process and its design equations, process variants, oxygen demand, secondary clarifiers, attached growth, nutrient removal and stabilisation ponds.<br><span class="cap">Процессы очистки сточных вод · Oqova suvlarni tozalash jarayonlari</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Plant layout"><div class="in"><span class="tag">Overview</span><h2>Levels of treatment</h2>
+<div class="flow"><span>Screens</span><i>→</i><span>Grit removal</span><i>→</i><span>Primary clarifier</span><i>→</i><span>Aeration tank</span><i>→</i><span>Secondary clarifier</span><i>→</i><span>Tertiary / disinfection</span><i>→</i><span>River or reuse</span></div>
+<div class="tw"><table class="t"><tr><th>Level</th><th>Removes</th><th>Typical result</th></tr><tr><td><b>Preliminary</b></td><td>rags, plastics, grit, grease</td><td>protects pumps and pipes</td></tr><tr><td><b>Primary</b></td><td>settleable solids</td><td>50–70% TSS, 25–40% BOD</td></tr><tr><td><b>Secondary</b></td><td>dissolved and colloidal organics by microbes</td><td>BOD and TSS ≤ 25–30 mg/L (85–95% removal)</td></tr><tr><td><b>Tertiary / advanced</b></td><td>N, P, residual solids, pathogens, trace organics</td><td>nutrient limits, reuse quality</td></tr><tr><td><b>Sludge treatment</b></td><td>thickening, digestion, dewatering</td><td>Unit 11</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Preliminary"><div class="in"><span class="tag">Preliminary</span><h2>Screens and grit chambers</h2>
+<div class="g2"><div class="c"><h3>Bar screens</h3><ul><li>Coarse: 25–50 mm openings; fine: 6–12 mm; mechanically raked</li><li>Approach velocity ≥ 0.4 m/s to avoid grit deposits</li><li>Velocity through the bars ≤ 0.9 m/s at peak flow, so screenings are not forced through</li><li>Head loss: h<sub>L</sub> = (V<sub>b</sub>² − v<sub>a</sub>²) / (2g · 0.7)</li></ul></div>
+<div class="c wt"><h3>Grit chambers</h3><ul><li>Remove sand and gravel ≥ 0.2 mm (specific gravity 2.65) that wear pumps and fill tanks</li><li>Horizontal-flow channels keep ≈ 0.3 m/s so organic solids stay in suspension</li><li>Aerated and vortex grit chambers use a spiral flow; detention 2–5 min at peak</li></ul></div></div>
+<p>Flow measurement (Parshall flume) and sometimes <b>flow equalisation</b> follow, so that the downstream processes see a steadier load.</p></div></section>
+
+<section class="slide l" data-t="Primary clarifiers"><div class="in"><span class="tag">Primary</span><h2>Primary sedimentation</h2>
+<div class="tw"><table class="t"><tr><th>Parameter</th><th>Typical value</th></tr><tr><td>Overflow rate at average flow</td><td class="f">30–50 m³/m²·d</td></tr><tr><td>Overflow rate at peak flow</td><td class="f">80–120 m³/m²·d</td></tr><tr><td>Detention time</td><td class="f">1.5–2.5 h</td></tr><tr><td>Depth (circular tanks)</td><td class="f">3–5 m</td></tr><tr><td>Weir loading</td><td class="f">125–500 m³/m·d</td></tr></table></div>
+<div class="c"><p><b>Example:</b> Q = 20 000 m³/d at 40 m³/m²·d → A = <b>500 m²</b>. Two circular tanks of 250 m² each: D = √(4 × 250/π) = <b>17.8 m</b>. Depth 3.5 m → V = 1 750 m³, t = 1 750/20 000 × 24 = <b>2.1 h</b> ✓. Check peak flow (× 2.5 = 50 000 m³/d): 100 m³/m²·d ✓.</p></div></div></section>
+
+<section class="slide d" data-t="Kinetics"><div class="in"><span class="tag">Microbiology</span><h2>Microbial growth kinetics</h2>
+<p>Heterotrophic bacteria use organic matter (substrate S) for energy and growth. The specific growth rate follows the <b>Monod</b> equation:</p>
+<span class="eq"><b>μ = μ<sub>max</sub> · S / (K<sub>s</sub> + S)</b> &nbsp;&nbsp; net growth: μ − k<sub>d</sub></span>
+<div class="tw"><table class="t"><tr><th>Coefficient (BOD₅ basis, 20 °C)</th><th>Symbol</th><th>Typical value</th></tr><tr><td>Maximum substrate utilisation rate</td><td class="f">k = μ<sub>max</sub>/Y</td><td class="f">2–10 d⁻¹ (5)</td></tr><tr><td>Half-velocity constant</td><td class="f">K<sub>s</sub></td><td class="f">25–100 mg/L (60)</td></tr><tr><td>Yield</td><td class="f">Y</td><td class="f">0.4–0.8 g VSS/g BOD₅ (0.6)</td></tr><tr><td>Endogenous decay</td><td class="f">k<sub>d</sub></td><td class="f">0.025–0.075 d⁻¹ (0.06)</td></tr></table></div>
+<p class="cap">Nitrifiers grow far more slowly than heterotrophs, so nitrification needs a long sludge age, especially in cold water.</p></div></section>
+
+<section class="slide l" data-t="Activated sludge"><div class="in"><span class="tag">Secondary</span><h2>The activated sludge process</h2>
+<svg class="lab" viewBox="0 0 760 210" aria-label="Activated sludge flow diagram"><g fill="#EAF3F6" stroke="#0A6680" stroke-width="2.5"><rect x="140" y="50" width="260" height="90" rx="6"/><path d="M500 50h160l-40 90h-80z"/></g><g fill="#22B3D4" opacity=".6"><circle cx="190" cy="120" r="4"/><circle cx="240" cy="100" r="5"/><circle cx="300" cy="125" r="4"/><circle cx="350" cy="95" r="5"/><circle cx="270" cy="75" r="3"/></g>
+<g stroke="#0F2230" stroke-width="3" fill="none"><path d="M40 95H136"/><path d="M402 95H496"/><path d="M660 70H740"/><path d="M580 142V175H270V144"/><path d="M580 175V200H740"/></g><g font-size="12" fill="#0F2230"><text x="40" y="86">Q, S₀</text><text x="200" y="40">aeration tank V, X</text><text x="530" y="40">secondary clarifier</text><text x="672" y="62">effluent Q − Q<tspan font-size="9">w</tspan>, S</text><text x="330" y="192">return sludge RAS (Q<tspan font-size="9">r</tspan>, X<tspan font-size="9">r</tspan>)</text><text x="600" y="196">waste sludge WAS (Q<tspan font-size="9">w</tspan>)</text></g></svg>
+<div class="tw"><table class="t"><tr><th>Term</th><th>Definition</th><th>Conventional range</th></tr><tr><td>Hydraulic retention time θ</td><td class="f">V / Q</td><td>4–8 h</td></tr><tr><td>Solids retention time θ<sub>c</sub> (sludge age)</td><td class="f">V·X / (mass wasted per day)</td><td>3–15 d</td></tr><tr><td>Food-to-microorganism ratio</td><td class="f">F/M = Q·S₀ / (V·X)</td><td>0.2–0.4 d⁻¹</td></tr><tr><td>MLSS</td><td class="f">mixed liquor suspended solids</td><td>1 500–3 000 mg/L</td></tr><tr><td>Sludge volume index</td><td class="f">mL settled in 30 min per g MLSS</td><td>&lt; 150 mL/g (bulking above)</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Design equations"><div class="in"><span class="tag">Design</span><h2>Complete-mix design equations</h2>
+<span class="eq"><b>S = K<sub>s</sub>(1 + k<sub>d</sub>θ<sub>c</sub>) / [θ<sub>c</sub>(Yk − k<sub>d</sub>) − 1]</b> &nbsp; effluent soluble BOD₅</span>
+<span class="eq"><b>V = θ<sub>c</sub> · Y · Q · (S₀ − S) / [X (1 + k<sub>d</sub>θ<sub>c</sub>)]</b> &nbsp; aeration tank volume</span>
+<span class="eq"><b>P<sub>x</sub> = Y<sub>obs</sub> · Q · (S₀ − S)</b>, &nbsp; Y<sub>obs</sub> = Y / (1 + k<sub>d</sub>θ<sub>c</sub>) &nbsp; sludge produced</span>
+<span class="eq"><b>O₂ = Q(S₀ − S) / f − 1.42 · P<sub>x</sub></b>, &nbsp; f = BOD₅/BOD<sub>u</sub> ≈ 0.68 &nbsp; carbonaceous oxygen</span>
+<span class="eq"><b>R = Q<sub>r</sub>/Q = X / (X<sub>r</sub> − X)</b> &nbsp; recycle ratio</span>
+<p class="cap">Key insight: θ<sub>c</sub>, not θ, controls the effluent quality. The operator sets θ<sub>c</sub> by choosing how much sludge to waste each day.</p></div></section>
+
+<section class="slide l" data-t="Worked design"><div class="in"><span class="tag">Worked example</span><h2>Design an aeration tank</h2>
+<p>Q = 20 000 m³/d, primary effluent S₀ = 150 mg/L BOD₅, θ<sub>c</sub> = 8 d, MLVSS X = 2 500 mg/L; Y = 0.6, k<sub>d</sub> = 0.06 d⁻¹, k = 5 d⁻¹, K<sub>s</sub> = 60 mg/L.</p>
+<div class="g"><div class="c"><h3>Effluent</h3><p class="f">S = 60(1.48)/(8 × 2.94 − 1)<br>= <b>3.9 mg/L</b> soluble BOD₅</p></div><div class="c wt"><h3>Volume</h3><p class="f">V = 8 × 0.6 × 20 000 × 146.1 / (2 500 × 1.48)<br>= <b>3 790 m³</b>, θ = <b>4.5 h</b></p></div><div class="c ms"><h3>Loading</h3><p class="f">F/M = 20 000 × 150 / (3 790 × 2 500)<br>= <b>0.32 d⁻¹</b></p></div><div class="c"><h3>Sludge &amp; oxygen</h3><p class="f">Y<sub>obs</sub> = 0.405 → P<sub>x</sub> = <b>1 184 kg VSS/d</b><br>O₂ = 4 296 − 1 682 = <b>2 614 kg/d</b></p></div></div>
+<p class="cap">Total effluent BOD also includes the BOD of escaping suspended solids, so the clarifier design matters as much as the tank.</p></div></section>
+
+<section class="slide d" data-t="Variants"><div class="in"><span class="tag">Process options</span><h2>Activated sludge variants and alternatives</h2>
+<div class="tw"><table class="t"><tr><th>Process</th><th>θ<sub>c</sub> (d)</th><th>θ (h)</th><th>F/M (d⁻¹)</th><th>Notes</th></tr>
+<tr><td>Conventional plug flow</td><td>3–15</td><td>4–8</td><td>0.2–0.4</td><td>classic large plants</td></tr><tr><td>Complete-mix (CMAS)</td><td>3–15</td><td>3–5</td><td>0.2–0.6</td><td>resists shock loads</td></tr><tr><td>Extended aeration</td><td>20–40</td><td>20–30</td><td>0.04–0.10</td><td>little sludge, nitrifies; small towns</td></tr><tr><td>Oxidation ditch</td><td>15–30</td><td>15–30</td><td>0.04–0.10</td><td>racetrack channel, simple</td></tr><tr><td>Sequencing batch reactor</td><td>10–30</td><td>15–40</td><td>0.04–0.10</td><td>fill–react–settle–draw in one tank</td></tr><tr><td>Membrane bioreactor (MBR)</td><td>15–30</td><td>4–8</td><td>0.05–0.15</td><td>membranes replace the clarifier; reuse quality</td></tr></table></div>
+<p><b>Attached growth:</b> trickling filters and rotating biological contactors grow the biomass on media; lower energy, less control. <b>Stabilisation ponds</b> (anaerobic → facultative → maturation) need much land but little energy, and suit warm, sunny regions such as Central Asia.</p></div></section>
+
+<section class="slide l" data-t="Aeration & clarifier"><div class="in"><span class="tag">Design</span><h2>Aeration systems and secondary clarifiers</h2>
+<div class="g2"><div class="c"><h3>Aeration</h3><p>Fine-bubble diffusers (oxygen transfer efficiency about 20–35% in clean water, lower in mixed liquor) or surface aerators. Keep DO at about <b>2 mg/L</b>. Aeration is typically the largest energy user at a plant, often around half of the total.</p></div>
+<div class="c wt"><h3>Secondary clarifier</h3><p>Two limits: <b>overflow rate</b> (clarification) ≈ 16–28 m³/m²·d average, 40–64 peak; and <b>solids loading</b> (thickening) ≈ 4–6 kg/m²·h average, ≤ 8–9 at peak. Side-water depth 3.5–5 m.</p></div></div>
+<div class="c ms"><p><b>Bulking sludge:</b> filamentous bacteria make a sludge that settles poorly (SVI &gt; 150 mL/g), floods the clarifier and spoils the effluent. Causes include low DO, low F/M, nutrient deficiency and septic sewage.</p></div></div></section>
+
+<section class="slide d" data-t="Nutrient removal"><div class="in"><span class="tag">Advanced</span><h2>Biological nutrient removal</h2>
+<div class="g2"><div class="c"><h3>Nitrogen</h3><p><b>Nitrification</b> (aerobic, autotrophs): NH₄⁺ → NO₂⁻ → NO₃⁻; uses 4.57 g O₂ and 7.14 g alkalinity (as CaCO₃) per g N.</p><p><b>Denitrification</b> (anoxic, heterotrophs): NO₃⁻ → N₂ gas, using organic carbon; recovers some alkalinity and oxygen.</p><p>Modified Ludzack–Ettinger (MLE): anoxic zone first, with nitrate recycle from the aerobic zone.</p></div>
+<div class="c wt"><h3>Phosphorus</h3><p><b>Biological:</b> an anaerobic zone lets phosphorus-accumulating organisms take up volatile fatty acids; in the aerobic zone they take up more P than they released (A/O, A²/O processes).</p><p><b>Chemical:</b> alum or ferric salts precipitate phosphate; simple and reliable, but adds sludge.</p></div></div></div></section>
+
+<section class="slide l" data-t="Design lab"><div class="in"><span class="tag">Interactive tool</span><h2>Activated sludge designer</h2>
+<div class="ctl"><label>Flow Q (m³/d)</label><input type="range" id="aq" min="1000" max="100000" step="1000" value="20000"><output id="aqo"></output></div>
+<div class="ctl"><label>Influent BOD₅ S₀ (mg/L)</label><input type="range" id="as0" min="50" max="400" step="5" value="150"><output id="as0o"></output></div>
+<div class="ctl"><label>Sludge age θ<sub>c</sub> (d)</label><input type="range" id="atc" min="2" max="40" step="0.5" value="8"><output id="atco"></output></div>
+<div class="ctl"><label>MLVSS X (mg/L)</label><input type="range" id="ax" min="1000" max="5000" step="100" value="2500"><output id="axo"></output></div>
+<div class="ctl"><label>Return sludge X<sub>r</sub> (mg/L)</label><input type="range" id="axr" min="5000" max="15000" step="250" value="10000"><output id="axro"></output></div>
+<svg class="lab" id="asv" viewBox="0 0 760 230"></svg><div class="res" id="ares"></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Metcalf &amp; Eddy / AECOM (2014). <i>Wastewater Engineering: Treatment and Resource Recovery</i>, 5th ed., Ch. 5, 7, 8 and 9.</li>
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 20–24.</li>
+<li>Henze, M., van Loosdrecht, M. C. M., Ekama, G. A., Brdjanovic, D. (2008). <i>Biological Wastewater Treatment: Principles, Modelling and Design</i>. IWA Publishing (open access).</li>
+<li>WEF (2018). <i>Design of Water Resource Recovery Facilities</i>, MOP 8, 6th ed.</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Which stage removes it?</h3><div id="srt"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="9-sewers-and-stormwater.html">← Prev</a><a href="11-sludge-and-effluent-discharge.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+function asd(){const Q=+$('#aq').value,S0=+$('#as0').value,tc=+$('#atc').value,X=+$('#ax').value,Xr=+$('#axr').value,Y=.6,kd=.06,k=5,Ks=60;['aq','as0','atc','ax','axr'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const den=tc*(Y*k-kd)-1,S=den>0?Math.min(S0,Ks*(1+kd*tc)/den):S0,V=tc*Y*Q*(S0-S)/(X*(1+kd*tc)),th=V/Q*24,FM=Q*S0/(V*X),Yo=Y/(1+kd*tc),Px=Yo*Q*(S0-S)/1000,O2=Q*(S0-S)/(.68*1000)-1.42*Px,R=X/(Xr-X);
+/* curves of S and V versus SRT */
+const X0=t=>60+t/40*680;let ps='',pv='',Vm=0;const pts=[];for(let t=1.5;t<=40;t+=.25){const d=t*(Y*k-kd)-1;if(d<=0)continue;const s=Math.min(S0,Ks*(1+kd*t)/d),v=t*Y*Q*(S0-s)/(X*(1+kd*t));pts.push([t,s,v]);Vm=Math.max(Vm,v)}
+const Ys=s=>200-Math.min(s,40)/40*180,Yv=v=>200-v/Vm*180;pts.forEach((p,i)=>{ps+=(i?'L':'M')+X0(p[0]).toFixed(1)+' '+Ys(p[1]).toFixed(1);pv+=(i?'L':'M')+X0(p[0]).toFixed(1)+' '+Yv(p[2]).toFixed(1)});
+let g='<path d="M60 200H740M60 200V15" stroke="#567585"/>';for(let t=0;t<=40;t+=5)g+=`<text x="${X0(t)}" y="218" font-size="11" text-anchor="middle" fill="#4B6878">${t}</text>`;
+g+=`<path d="${ps}" fill="none" stroke="#E5604D" stroke-width="3"/><path d="${pv}" fill="none" stroke="#0A6680" stroke-width="3"/><path d="M${X0(tc)} 200V15" stroke="#F6C453" stroke-width="2" stroke-dasharray="5 4"/><g font-size="12"><rect x="460" y="24" width="14" height="4" fill="#E5604D"/><text x="480" y="30">effluent soluble BOD (0–40 mg/L)</text><rect x="460" y="42" width="14" height="4" fill="#0A6680"/><text x="480" y="48">tank volume</text><text x="740" y="194" text-anchor="end" fill="#4B6878">sludge age θc (d)</text></g>`;$('#asv').innerHTML=g;
+$('#ares').innerHTML=[['Effluent soluble BOD₅',fx(S,1)+' mg/L'],['Tank volume V',fx(V,0)+' m³'],['HRT θ',fx(th,2)+' h'],['F/M',fx(FM,3)+' d⁻¹'],['Volumetric load',fx(Q*S0/V/1000,2)+' kg/m³·d'],['Sludge produced P<sub>x</sub>',fx(Px,0)+' kg VSS/d'],['Oxygen (carbonaceous)',fx(O2,0)+' kg/d'],['Recycle ratio R',fx(R,2)]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+(den<=0?'<div><small>Check</small><b class="bad">Washout: θc too short</b></div>':'')}
+['aq','as0','atc','ax','axr'].forEach(id=>$('#'+id).oninput=asd);asd();
+sorter('#srt',['Preliminary','Primary','Secondary','Tertiary'],[['Rags and plastic bottles','Preliminary','Bar screens.'],['Sand and grit','Preliminary','Grit chambers.'],['Settleable organic solids','Primary','Primary clarifiers.'],['Dissolved BOD','Secondary','Microbes oxidise it.'],['Phosphate to below 1 mg/L','Tertiary','Chemical precipitation or filtration after biological P removal.'],['Colloidal organic matter','Secondary','Adsorbed onto the biological floc.']]);
+quiz('#quiz',[['The effluent quality of an activated sludge plant is controlled mainly by…',['the sludge age θc','the pipe diameter','the depth of the primary clarifier','the colour of the sludge'],0,'θc sets the growth state of the biomass and hence S.'],
+['F/M = Q·S₀/(V·X). For Q = 10 000 m³/d, S₀ = 200 mg/L, V = 4000 m³, X = 2500 mg/L, F/M is…',['0.2 d⁻¹','2.0 d⁻¹','0.02 d⁻¹','5 d⁻¹'],0,'2 000 000 / 10 000 000 = 0.2.'],
+['Extended aeration is characterised by…',['long sludge age and little excess sludge','very short HRT','no aeration','high F/M'],0,'θc of 20–40 days: the biomass largely consumes itself.'],
+['Nitrification requires…',['oxygen and alkalinity','no oxygen','methanol','chlorine'],0,'4.57 g O₂ and 7.14 g alkalinity per g of ammonia N.'],
+['An SVI above about 150 mL/g usually means…',['bulking sludge that settles poorly','excellent settling','too much grit','high dissolved oxygen'],0,'Filamentous organisms make a light, open floc.']]);
+</script>
+</body>
+</html>

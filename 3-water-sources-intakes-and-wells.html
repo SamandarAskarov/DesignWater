@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water Sources, Intakes & Wells – Design of Water and Wastewater Systems, Unit 3 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Water Sources, Intakes & Wells. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 3 · Source works</p>
+<h1>Water Sources, Intakes &amp; Wells</h1>
+<p class="sub">Taking water from rivers, reservoirs and aquifers reliably, in a dry year and a wet one, without harming the source.</p>
+<div class="wave"></div>
+<p>Safe yield, reservoir storage by the mass-curve method, river and reservoir intakes, aquifer types and properties, Darcy's law, steady flow to wells (Thiem), well construction and protection.<br><span class="cap">Водозаборные сооружения и скважины · Suv olish inshootlari va quduqlar</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Yield"><div class="in"><span class="tag">Quantity</span><h2>Is there enough water? Safe yield</h2>
+<p>A source is only useful if it can supply the <b>maximum day demand</b> of the design year, even in a drought.</p>
+<div class="g"><div class="c"><h3>Safe (firm) yield</h3><p>The largest flow a source can deliver continuously through the critical dry period on record, often a 1-in-20 to 1-in-50-year drought.</p></div>
+<div class="c wt"><h3>River without storage</h3><p>Usable flow is the low flow (for example the 7-day, 10-year low flow, 7Q10) minus the flow that must stay in the river for ecology and downstream users.</p></div>
+<div class="c ms"><h3>Groundwater</h3><p>Long-term abstraction must not exceed recharge, or levels fall year after year and wells dry up or turn saline.</p></div></div></div></section>
+
+<section class="slide d" data-t="Reservoir storage"><div class="in"><span class="tag">Surface water</span><h2>Reservoir storage: the mass curve (Rippl) method</h2>
+<ol><li>Plot the <b>cumulative inflow</b> of the driest period on record against time.</li><li>Draw the <b>cumulative demand</b> line with slope equal to the draft rate.</li><li>Place demand lines tangent to each high point of the inflow curve.</li><li>The <b>largest vertical gap</b> below a tangent is the storage needed.</li></ol>
+<svg class="lab" viewBox="0 0 700 230" aria-label="Mass curve"><path d="M50 210H680M50 210V15" stroke="#8FB0BF"/><path d="M50 200C120 170 160 110 230 100S330 100 400 92 480 40 560 30 640 20 680 16" fill="none" stroke="#22B3D4" stroke-width="3"/><path d="M200 108L520 38" stroke="#F6C453" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M398 64V92" stroke="#E5604D" stroke-width="3"/><text x="406" y="82" fill="#E5604D" font-size="13">storage S</text><text x="560" y="58" fill="#F6C453" font-size="12">demand slope</text><text x="88" y="150" fill="#A6EEF5" font-size="12">cumulative inflow</text><text x="660" y="226" fill="#8FB0BF" font-size="11" text-anchor="end">time</text></svg>
+<p class="cap">Add dead storage (silt), evaporation and seepage losses, and freeboard to the volume found.</p></div></section>
+
+<section class="slide l" data-t="Intakes"><div class="in"><span class="tag">Intakes</span><h2>River and reservoir intakes</h2>
+<div class="g"><div class="c"><h3>River intake</h3><p>A screened opening on a stable outer bank of a bend, or a crib in the channel; must work at low water and survive floods and ice.</p></div><div class="c wt"><h3>Reservoir (tower) intake</h3><p>Ports at several levels so the best water layer can be drawn; avoids algae at the surface and anoxic water at the bottom.</p></div><div class="c ms"><h3>Submerged intake</h3><p>Pipe and screen on the bed of a lake; cheap, but hard to inspect.</p></div></div>
+<div class="tw"><table class="t"><tr><th>Design rule</th><th>Typical value</th></tr><tr><td>Velocity through the screen openings</td><td>≤ 0.15 m/s to protect fish and limit debris and frazil ice</td></tr><tr><td>Port depth</td><td>below the lowest water level and above the bed silt</td></tr><tr><td>Number of units</td><td>at least two, so one can be cleaned</td></tr><tr><td>Bar screen spacing</td><td>coarse racks 25–75 mm, then fine screens 6–10 mm</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Aquifers"><div class="in"><span class="tag">Groundwater</span><h2>Aquifer types</h2>
+<svg class="lab" viewBox="0 0 760 230" aria-label="Confined and unconfined aquifers"><rect x="0" y="30" width="760" height="60" fill="#C89F68" fill-opacity=".45"/><rect x="0" y="90" width="760" height="34" fill="#6B5B4D"/><rect x="0" y="124" width="760" height="66" fill="#C89F68" fill-opacity=".7"/><rect x="0" y="190" width="760" height="40" fill="#3A3A3A"/><path d="M0 52q190 8 380 4t380 6" stroke="#22B3D4" stroke-width="2.5" fill="none"/><path d="M0 18H760" stroke="#7BD88F" stroke-dasharray="7 5" stroke-width="2"/>
+<g font-size="12" fill="#E6F3F7"><text x="10" y="48">water table</text><text x="10" y="76">unconfined aquifer</text><text x="10" y="112">aquitard / clay (confining layer)</text><text x="10" y="162">confined aquifer under pressure</text><text x="10" y="214">bedrock</text><text x="470" y="14" fill="#7BD88F">piezometric surface of the confined aquifer</text></g>
+<path d="M600 18V160" stroke="#E6F3F7" stroke-width="6"/><path d="M600 30v-14" stroke="#22B3D4" stroke-width="3"/><text x="612" y="40" fill="#A6EEF5" font-size="12">artesian well: water rises</text></svg>
+<div class="g"><div class="c"><h3>Unconfined (water-table)</h3><p>The top is the free water table. Releases water by draining pores: specific yield S<sub>y</sub> ≈ 0.1–0.3.</p></div><div class="c wt"><h3>Confined (artesian)</h3><p>Trapped between aquitards and under pressure. Releases water by compression: storativity S ≈ 10⁻⁵–10⁻³.</p></div></div></div></section>
+
+<section class="slide l" data-t="Darcy"><div class="in"><span class="tag">Flow</span><h2>Darcy's law and aquifer properties</h2>
+<span class="eq"><b>Q = K · i · A</b> &nbsp; with i = dh/dL (hydraulic gradient)</span>
+<div class="tw"><table class="t"><tr><th>Property</th><th>Symbol</th><th>Meaning</th></tr><tr><td>Hydraulic conductivity</td><td class="f">K (m/d)</td><td>gravel 10²–10³, clean sand 1–100, silt 10⁻³–1, clay &lt; 10⁻⁴</td></tr><tr><td>Transmissivity</td><td class="f">T = K·b (m²/d)</td><td>flow capacity of the full aquifer thickness b</td></tr><tr><td>Storativity / specific yield</td><td class="f">S, S<sub>y</sub></td><td>volume released per unit area per unit head drop</td></tr><tr><td>Seepage velocity</td><td class="f">v<sub>s</sub> = K·i / n<sub>e</sub></td><td>actual speed of water (and pollutants) in the pores</td></tr></table></div>
+<p class="cap">The seepage velocity sets travel times used for wellhead protection zones, for example the 50-day travel-time zone around a public supply well.</p></div></section>
+
+<section class="slide d" data-t="Thiem equation"><div class="in"><span class="tag">Well hydraulics</span><h2>Steady radial flow to a well: Thiem</h2>
+<div class="g2"><div class="c"><h3>Confined aquifer</h3><span class="eq"><b>Q = 2π K b (h₂ − h₁) / ln(r₂/r₁)</b></span><p>Drawdown at radius r: <span class="f">s = Q/(2πT)·ln(R/r)</span></p></div>
+<div class="c wt"><h3>Unconfined aquifer</h3><span class="eq"><b>Q = π K (h₂² − h₁²) / ln(r₂/r₁)</b></span><p>The saturated thickness itself shrinks near the well.</p></div></div>
+<p>Assumptions: homogeneous, isotropic aquifer of infinite extent, fully penetrating well, steady state, radius of influence R beyond which drawdown is zero. For the time-dependent case the <b>Theis</b> (and Cooper–Jacob) solutions are used with pumping test data.</p>
+<div class="c ms"><p><b>Worked example:</b> confined aquifer, K = 30 m/d, b = 20 m, r<sub>w</sub> = 0.15 m, R = 500 m, allowed drawdown at the well 6 m. Q = 2π × 30 × 20 × 6 / ln(500/0.15) = 22 620 / 8.112 = <b>2 790 m³/d ≈ 32 L/s</b>.</p></div></div></section>
+
+<section class="slide l" data-t="Well construction"><div class="in"><span class="tag">Construction</span><h2>Building and protecting a production well</h2>
+<div class="g"><div class="c"><h3>Casing &amp; grout</h3><p>Steel or PVC casing sealed with cement grout in the upper part so surface water cannot run down the outside.</p></div><div class="c wt"><h3>Screen &amp; gravel pack</h3><p>Slot size keeps about 40–60% of the aquifer sand out; entrance velocity ≤ 0.03 m/s limits losses and encrustation.</p></div><div class="c ms"><h3>Development &amp; testing</h3><p>Surging removes fines; a step-drawdown and a constant-rate pumping test give K, S and well efficiency.</p></div><div class="c"><h3>Protection</h3><p>Sanitary seal, raised head, and protection zones that limit latrines, fuel tanks and fertiliser near the well.</p></div></div>
+<p>Wells closer than their radii of influence <b>interfere</b>: drawdowns add, so well fields are spaced and pumped in rotation.</p></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 4 "Wells" and Ch. 5 "Intake Structures".</li>
+<li>Viessman, W. et al. (2009). <i>Water Supply and Pollution Control</i>, Ch. 4–5 on surface water and groundwater.</li>
+<li>Todd, D. K., Mays, L. W. (2005). <i>Groundwater Hydrology</i>, 3rd ed. Wiley.</li>
+<li><i>Recommended Standards for Water Works</i> (2022), Part 3 "Source Development".</li></ol></div></section>
+
+<section class="slide l" data-t="Well lab"><div class="in"><span class="tag">Interactive tool</span><h2>Cone of depression explorer</h2>
+<div class="chips"><button class="btn on-b" id="mc">Confined</button><button class="btn" id="mu">Unconfined</button></div>
+<div class="ctl"><label>Pumping rate Q (m³/d)</label><input type="range" id="wq" min="200" max="6000" step="100" value="2800"><output id="wqo"></output></div>
+<div class="ctl"><label>Conductivity K (m/d)</label><input type="range" id="wk" min="2" max="100" step="1" value="30"><output id="wko"></output></div>
+<div class="ctl"><label id="wbl">Thickness b (m)</label><input type="range" id="wb" min="5" max="60" step="1" value="20"><output id="wbo"></output></div>
+<div class="ctl"><label>Radius of influence R (m)</label><input type="range" id="wr" min="100" max="2000" step="50" value="500"><output id="wro"></output></div>
+<svg class="lab" id="wsv" viewBox="0 0 760 260"></svg><div class="res" id="wres"></div></div></section>
+
+<section class="slide d" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Confined or unconfined?</h3><div id="srt"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="2-population-and-water-demand.html">← Prev</a><a href="4-pipe-flow-and-pumping.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+let conf=true;const rw=.15;
+$('#mc').onclick=()=>{conf=true;$('#mc').classList.add('on-b');$('#mu').classList.remove('on-b');$('#wbl').textContent='Thickness b (m)';wl()};
+$('#mu').onclick=()=>{conf=false;$('#mu').classList.add('on-b');$('#mc').classList.remove('on-b');$('#wbl').textContent='Saturated thickness H (m)';wl()};
+function wl(){const Q=+$('#wq').value,K=+$('#wk').value,b=+$('#wb').value,R=+$('#wr').value;$('#wqo').textContent=Q;$('#wko').textContent=K;$('#wbo').textContent=b;$('#wro').textContent=R;
+const s=r=>{if(r>=R)return 0;if(conf)return Q/(2*Math.PI*K*b)*Math.log(R/r);const h2=b*b-Q/(Math.PI*K)*Math.log(R/r);return h2>0?b-Math.sqrt(h2):b};
+const sw=s(rw),dry=!conf&&b*b-Q/(Math.PI*K)*Math.log(R/rw)<=0,X=r=>380+Math.sign(r)*Math.log10(1+Math.abs(r))/Math.log10(1+2000)*360,top=40,sc=150/Math.max(b,sw*1.1);
+let p='';for(let k=-120;k<=120;k++){const rr=rw*Math.pow(2000/rw,Math.abs(k)/120),x=k==0?380:X(Math.sign(k)*rr);p+=(p?'L':'M')+x.toFixed(1)+' '+(top+Math.min(s(rr),b)*sc).toFixed(1)}
+let g=`<rect x="20" y="${top}" width="720" height="${b*sc}" fill="#C89F68" fill-opacity=".35"/>`+(conf?`<rect x="20" y="${top+b*sc}" width="720" height="14" fill="#6B5B4D"/><rect x="20" y="${top-14}" width="720" height="14" fill="#6B5B4D" opacity=".8"/>`:'')+
+`<path d="${p}" fill="none" stroke="#0A6680" stroke-width="3"/><path d="M20 ${top}H740" stroke="#3BB273" stroke-dasharray="6 5"/><rect x="376" y="${top-26}" width="8" height="${b*sc+26}" fill="#0F2230"/>`+
+`<path d="M${X(-R)} ${top-6}V${top+6}M${X(R)} ${top-6}V${top+6}" stroke="#E5604D" stroke-width="3"/><text x="${X(R)}" y="${top-10}" font-size="11" text-anchor="middle" fill="#B3362A">R</text><text x="392" y="${top+sw*sc+4}" font-size="12" fill="#0A6680">s<tspan font-size="9">w</tspan> = ${fx(sw,2)} m</text><text x="30" y="${top-10}" font-size="11" fill="#1E7F4F">${conf?'initial piezometric level':'initial water table'}</text><text x="30" y="250" font-size="11" fill="#4B6878">distance from the well (log scale)</text>`;
+$('#wsv').innerHTML=g;
+$('#wres').innerHTML=[['Drawdown at well s<sub>w</sub>',dry?'well runs dry':fx(sw,2)+' m'],['Drawdown at 10 m',fx(s(10),2)+' m'],['Drawdown at 100 m',fx(s(100),2)+' m'],['Transmissivity T',fx(K*b,0)+' m²/d'],['Q',fx(Q/86.4,1)+' L/s']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+['wq','wk','wb','wr'].forEach(id=>$('#'+id).oninput=wl);wl();
+sorter('#srt',['Confined','Unconfined'],[['Bounded above by a clay layer','Confined',''],['Its top is the water table','Unconfined',''],['Water level in a well can rise above the top of the aquifer','Confined','That is an artesian condition.'],['Specific yield of about 0.2','Unconfined','Pores drain under gravity.'],['Storativity of about 0.0001','Confined','Water comes from compression of water and grains.'],['Most easily polluted from the ground surface','Unconfined','No protective clay layer above it.']]);
+quiz('#quiz',[['Velocity through an intake screen is kept below about…',['0.15 m/s','1.5 m/s','3 m/s','0.001 m/s'],0,'Low velocity protects fish and reduces debris and ice blockage.'],
+['Transmissivity equals…',['K × b','K / b','Q / s','n × K'],0,'Conductivity times saturated thickness.'],
+['Doubling the pumping rate in a confined aquifer (Thiem) makes the drawdown…',['double','four times larger','unchanged','half'],0,'s is directly proportional to Q in a confined aquifer.'],
+['The mass-curve method finds…',['the reservoir storage needed for a given draft','the pipe diameter','the chlorine dose','the population'],0,'It compares cumulative inflow with cumulative demand.'],
+['Two wells close together…',['interfere: their drawdowns add','do not affect each other','always increase total yield in proportion','raise the water table'],0,'Overlapping cones of depression deepen each other.']]);
+</script>
+</body>
+</html>

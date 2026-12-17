@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Distribution Networks & Storage – Design of Water and Wastewater Systems, Unit 5 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Distribution Networks & Storage. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 5 · Distribution</p>
+<h1>Distribution Networks &amp; Storage</h1>
+<p class="sub">Getting the right flow to every tap, at the right pressure, through a web of looped pipes fed by service reservoirs.</p>
+<div class="wave"></div>
+<p>Network layouts, pressure and velocity criteria, valves and hydrants, pressure zones, equivalent pipes, loop and node equations, the Hardy Cross method step by step, computer modelling, and sizing service storage.<br><span class="cap">Распределительные сети и резервуары · Taqsimlash tarmoqlari va rezervuarlar</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Layouts"><div class="in"><span class="tag">Layout</span><h2>Branched, grid and ring networks</h2>
+<svg class="lab" viewBox="0 0 760 170" aria-label="Network layouts"><g stroke="#0A6680" stroke-width="4" fill="none"><path d="M30 85H230M80 85V30M80 85V140M140 85V40M140 85V135M190 85V55"/><path d="M290 30H470V140H290ZM290 85H470M350 30V140M410 30V140"/><path d="M540 30H730V140H540Z"/><path d="M580 30V140M630 30V140M680 30V140M540 85H730" stroke-width="2" stroke="#22B3D4"/></g><g font-size="13" fill="#0F2230" text-anchor="middle"><text x="130" y="165">Branched (tree)</text><text x="380" y="165">Grid (looped)</text><text x="635" y="165">Ring with cross-connections</text></g></svg>
+<div class="g"><div class="c"><h3>Branched</h3><p>Cheapest and easy to analyse, but one break cuts off everything downstream, and dead ends cause stale water.</p></div><div class="c wt"><h3>Grid / looped</h3><p>Water reaches each point by two or more routes: better fire flow, reliability and water quality. Standard for towns and cities.</p></div><div class="c ms"><h3>Ring</h3><p>A feeder main circles the district with smaller pipes inside it; good for planned neighbourhoods.</p></div></div></div></section>
+
+<section class="slide d" data-t="Criteria"><div class="in"><span class="tag">Design criteria</span><h2>Pressure, velocity and size rules</h2>
+<div class="tw"><table class="t"><tr><th>Item</th><th>Typical criterion</th></tr>
+<tr><td>Minimum pressure, all flow conditions including fire</td><td class="f">≥ 140 kPa (20 psi)</td></tr>
+<tr><td>Normal working pressure</td><td class="f">about 410–550 kPa (60–80 psi), not below 240 kPa (35 psi)</td></tr>
+<tr><td>Maximum static pressure</td><td class="f">≈ 550–700 kPa; above that use pressure-reducing valves or zones</td></tr>
+<tr><td>Velocity</td><td class="f">0.6–1.5 m/s normally; up to ≈ 3 m/s during a fire</td></tr>
+<tr><td>Minimum main size where hydrants are fed</td><td class="f">150 mm</td></tr>
+<tr><td>Hydrant spacing</td><td class="f">≈ 100–150 m in built-up areas</td></tr>
+<tr><td>Isolation valves</td><td class="f">so a break shuts off one block, e.g. ≤ 150–250 m apart</td></tr></table></div>
+<p class="cap">Hilly cities are split into <b>pressure zones</b>, each served by its own reservoir level, booster pumps or pressure-reducing valves.</p></div></section>
+
+<section class="slide l" data-t="Equivalent pipes"><div class="in"><span class="tag">Simplification</span><h2>Equivalent pipes</h2>
+<p>An equivalent pipe carries the same flow with the same head loss as the pipes it replaces. With Hazen–Williams, h = k·Q<sup>1.852</sup> and k = 10.67·L/(C<sup>1.852</sup>·D<sup>4.87</sup>).</p>
+<div class="g2"><div class="c"><h3>Pipes in series</h3><p>Same flow, losses add:</p><span class="eq"><b>k<sub>eq</sub> = k₁ + k₂ + …</b></span></div><div class="c wt"><h3>Pipes in parallel</h3><p>Same head loss, flows add:</p><span class="eq"><b>k<sub>eq</sub><sup>−0.54</sup> = k₁<sup>−0.54</sup> + k₂<sup>−0.54</sup> + …</b></span></div></div>
+<div class="c ms"><p><b>Example:</b> 300 m of 300 mm followed by 400 m of 250 mm (C = 120). The equivalent 300 mm pipe is 300 + 400 × (300/250)<sup>4.87</sup> = 300 + 400 × 2.43 = <b>1 272 m</b> long.</p></div></div></section>
+
+<section class="slide d" data-t="Network equations"><div class="in"><span class="tag">Analysis</span><h2>The two laws of a pipe network</h2>
+<div class="g2"><div class="c"><h3>1. Continuity at every node</h3><span class="eq"><b>Σ Q<sub>in</sub> − Σ Q<sub>out</sub> = demand</b></span><p>What enters a junction must leave it or be used there.</p></div>
+<div class="c wt"><h3>2. Energy around every loop</h3><span class="eq"><b>Σ h<sub>f</sub> = 0</b> (signs by direction)</span><p>Walking round a closed loop you must return to the same head.</p></div></div>
+<p>A network with P pipes, J junctions and L loops has P = J − 1 + L unknown flows (with one fixed-head source), so it can always be solved, but the equations are non-linear because h ∝ Q<sup>1.852</sup>. That is why iteration is needed.</p></div></section>
+
+<section class="slide l" data-t="Hardy Cross"><div class="in"><span class="tag">Method</span><h2>The Hardy Cross method (1936)</h2>
+<ol><li>Assume flows that satisfy continuity at every node.</li><li>For each loop, compute h = k·Q|Q|<sup>0.852</sup> for every pipe, clockwise positive.</li><li>Compute the loop correction:</li></ol>
+<span class="eq"><b>ΔQ = − Σ k·Q|Q|<sup>n−1</sup> / ( n · Σ k·|Q|<sup>n−1</sup> )</b> &nbsp; n = 1.852</span>
+<ol start="4"><li>Add ΔQ to every pipe in the loop (subtract it where the pipe runs anticlockwise). A pipe shared by two loops receives both corrections.</li><li>Repeat until every |ΔQ| is negligible (for example &lt; 0.1 L/s).</li></ol>
+<p class="cap">Continuity stays satisfied at every step, because each correction circulates round a closed loop.</p></div></section>
+
+<section class="slide d" data-t="Hardy Cross lab"><div class="in"><span class="tag">Interactive tool</span><h2>Hardy Cross, one iteration at a time</h2>
+<p>Two-loop network, C = 120, inflow 200 L/s at A with HGL 100 m. Arrows show the current flows (L/s); press Step to apply one round of loop corrections.</p>
+<div class="chips"><button class="btn" id="h0">⟲ Reset</button><button class="btn" id="h1">Step ▶</button><button class="btn" id="h2">Solve</button></div>
+<p class="f" id="hnow" style="color:var(--sand);min-height:1.5em"></p>
+<svg class="lab" id="hsv" viewBox="0 0 760 330"></svg><div class="tw" id="htab"></div></div></section>
+
+<section class="slide l" data-t="Computer models"><div class="in"><span class="tag">Practice</span><h2>Computer modelling</h2>
+<p>Real networks have thousands of pipes, pumps, valves and tanks. Programs such as <b>EPANET</b> (US EPA, free), WaterGEMS and InfoWater solve all node and loop equations together with the global gradient (Newton) method, and run <b>extended-period simulations</b> over 24 hours or more.</p>
+<div class="g"><div class="c"><h3>Steady state</h3><p>Peak hour, max day + fire, minimum night flow.</p></div><div class="c wt"><h3>Extended period</h3><p>Tank filling and draining, pump schedules, energy cost.</p></div><div class="c ms"><h3>Water quality</h3><p>Water age and chlorine decay through the network.</p></div></div>
+<p>Hand methods like Hardy Cross remain the way to understand and check what the software does.</p></div></section>
+
+<section class="slide d" data-t="Storage"><div class="in"><span class="tag">Storage</span><h2>Service reservoirs: why and how big</h2>
+<div class="g"><div class="c"><h3>Equalisation</h3><p>Lets the plant and pumps run at a steady rate while the tank meets the hourly peaks. Usually <b>15–25%</b> of the maximum day.</p></div><div class="c wt"><h3>Fire reserve</h3><p>Fire flow × duration, for example 164 L/s × 3 h = 1 770 m³.</p></div><div class="c ms"><h3>Emergency reserve</h3><p>Covers a main break or power cut; often 25% of the other two, or one average day.</p></div></div>
+<p>Elevated tanks and standpipes also set the pressure: the water level is the HGL of the zone, so it is placed about 30–50 m above the service area.</p>
+<div class="c"><p><b>Example:</b> constant 24-hour supply of 10 000 m³/d against the diurnal curve of Unit 2 needs 1 720 m³ of equalisation (17%). With 1 770 m³ of fire reserve and 25% emergency: (1 720 + 1 770) × 1.25 ≈ <b>4 360 m³</b>.</p></div></div></section>
+
+<section class="slide l" data-t="Mass diagram"><div class="in"><span class="tag">Interactive tool</span><h2>Equalising storage from the hourly demand</h2>
+<div class="ctl"><label>Max-day demand (m³/d)</label><input type="range" id="sq" min="2000" max="50000" step="1000" value="10000"><output id="sqo"></output></div>
+<div class="ctl"><label>Pumping hours per day</label><input type="range" id="sh" min="8" max="24" step="1" value="24"><output id="sho"></output></div>
+<svg class="lab" id="ssv" viewBox="0 0 760 260"></svg><div class="res" id="sres"></div>
+<p class="cap">Pumping is centred on the daytime hours when fewer than 24 hours are used. The storage is the largest surplus plus the largest deficit of cumulative supply against cumulative demand.</p></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Cross, H. (1936). Analysis of flow in networks of conduits or conductors. <i>Univ. of Illinois Engineering Experiment Station Bulletin</i> 286.</li>
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 16 "Water Distribution Systems".</li>
+<li>Rossman, L. A. et al. (2020). <i>EPANET 2.2 User Manual</i>. US EPA.</li>
+<li>AWWA Manual M32, <i>Computer Modeling of Water Distribution Systems</i>.</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="4-pipe-flow-and-pumping.html">← Prev</a><a href="6-coagulation-flocculation-sedimentation.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+/* ---------- Hardy Cross demo ---------- */
+const NP={A:[70,70],B:[380,70],C:[690,70],D:[690,270],E:[380,270],F:[70,270]},DEM={A:-200,B:30,C:50,D:40,E:50,F:30};
+const P0=[['A','B',600,.35,120],['B','C',500,.25,120],['C','D',400,.15,120],['E','D',500,.2,120],['F','E',600,.25,120],['A','F',400,.3,120],['B','E',400,.2,120]],Q0=[120,60,10,30,50,80,30];
+const LOOPS=[['A','B','E','F'],['B','C','D','E']];let HP,it,hist;
+function hcInit(){HP=P0.map((p,k)=>({a:p[0],b:p[1],L:p[2],D:p[3],C:p[4],Q:Q0[k]/1000,k:10.67*p[2]/(Math.pow(p[4],1.852)*Math.pow(p[3],4.87))}));it=0;hist=[];hcDraw('Initial flows satisfy continuity. Press Step.')}
+function hcStep(){const row=[];LOOPS.forEach((Lp,li)=>{let s=0,d=0;const m=[];for(let j=0;j<Lp.length;j++){const u=Lp[j],v=Lp[(j+1)%Lp.length],p=HP.find(p=>(p.a==u&&p.b==v)||(p.a==v&&p.b==u)),dir=p.a==u?1:-1,q=dir*p.Q;s+=p.k*q*Math.pow(Math.abs(q),.852);d+=1.852*p.k*Math.pow(Math.abs(q),.852);m.push([p,dir])}const dq=-s/d;m.forEach(([p,dir])=>p.Q+=dir*dq);row.push([s,dq])});it++;hist.push(row);return row}
+function hcDraw(msg){const H={A:100},seen=new Set(['A']);let ch=true;while(ch){ch=false;HP.forEach(p=>{const h=p.k*p.Q*Math.pow(Math.abs(p.Q),.852);if(seen.has(p.a)&&!seen.has(p.b)){H[p.b]=H[p.a]-h;seen.add(p.b);ch=true}else if(seen.has(p.b)&&!seen.has(p.a)){H[p.a]=H[p.b]+h;seen.add(p.a);ch=true}})}
+let g='<defs><marker id="ha" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E5604D"/></marker></defs>';
+HP.forEach(p=>{let[a,b]=[NP[p.a],NP[p.b]];if(p.Q<0)[a,b]=[b,a];const mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2,w=2+Math.abs(p.Q)*60;g+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#22B3D4" stroke-width="${w.toFixed(1)}" stroke-linecap="round"/><line x1="${a[0]+(b[0]-a[0])*.4}" y1="${a[1]+(b[1]-a[1])*.4}" x2="${a[0]+(b[0]-a[0])*.6}" y2="${a[1]+(b[1]-a[1])*.6}" stroke="#E5604D" stroke-width="3" marker-end="url(#ha)"/>`;
+const vert=a[0]==b[0];const ox=vert?(mx>600?-12:12):0,an=vert?(mx>600?'text-anchor="end"':''):'text-anchor="middle"';g+=`<text x="${mx+ox}" y="${my+(vert?4:-12)}" font-size="13" font-weight="700" fill="#A6EEF5" ${an}>${fx(Math.abs(p.Q)*1000,1)}</text><text x="${mx+ox}" y="${my+(vert?20:22)}" font-size="10" fill="#8FB0BF" ${an}>${p.L} m · ${p.D*1000} mm</text>`});
+Object.entries(NP).forEach(([n,[x,y]])=>{g+=`<circle cx="${x}" cy="${y}" r="17" fill="#10222F" stroke="#F6C453" stroke-width="2"/><text x="${x}" y="${y+5}" text-anchor="middle" font-weight="700" fill="#F6C453">${n}</text><text x="${x}" y="${y+(y<150?-26:38)}" text-anchor="middle" font-size="11" fill="#E6F3F7">${n=='A'?'in 200 L/s':DEM[n]+' L/s'} · HGL ${fx(H[n],2)} m</text>`});
+g+='<text x="225" y="175" font-size="15" fill="#7BD88F" text-anchor="middle">Loop I ↻</text><text x="535" y="175" font-size="15" fill="#7BD88F" text-anchor="middle">Loop II ↻</text>';$('#hsv').innerHTML=g;$('#hnow').textContent=msg;
+$('#htab').innerHTML=hist.length?`<table class="t"><tr><th>Iteration</th><th>Loop I: Σh (m)</th><th>ΔQ<sub>I</sub> (L/s)</th><th>Loop II: Σh (m)</th><th>ΔQ<sub>II</sub> (L/s)</th></tr>${hist.map((r,k)=>`<tr><td>${k+1}</td><td>${fx(r[0][0],3)}</td><td>${fx(r[0][1]*1000,2)}</td><td>${fx(r[1][0],3)}</td><td>${fx(r[1][1]*1000,2)}</td></tr>`).join('')}</table>`:''}
+$('#h0').onclick=hcInit;$('#h1').onclick=()=>{const r=hcStep();hcDraw(`Iteration ${it}: ΔQ = ${fx(r[0][1]*1000,2)} L/s (loop I), ${fx(r[1][1]*1000,2)} L/s (loop II)`)};
+$('#h2').onclick=()=>{let r;do{r=hcStep()}while(it<50&&Math.max(Math.abs(r[0][1]),Math.abs(r[1][1]))>1e-5);hcDraw(`Converged after ${it} iterations: every loop closes to within 0.01 L/s.`)};hcInit();
+/* ---------- storage ---------- */
+const DP=[.45,.4,.37,.36,.4,.6,1.05,1.45,1.5,1.38,1.25,1.18,1.15,1.1,1.05,1.08,1.18,1.35,1.42,1.33,1.12,.9,.7,.55].map(x=>x*24/23.32);
+function sto(){const Q=+$('#sq').value,h=+$('#sh').value;$('#sqo').textContent=Q;$('#sho').textContent=h;const st=Math.round(12-h/2),on=k=>h==24||(k>=st&&k<st+h);
+let cd=0,cs=0,mx=0,mn=0;const D=[0],S=[0];for(let k=0;k<24;k++){cd+=Q/24*DP[k];cs+=on(k)?Q/h:0;D.push(cd);S.push(cs);mx=Math.max(mx,cs-cd);mn=Math.min(mn,cs-cd)}const V=mx-mn;
+const X=k=>60+k*28,Y=v=>230-v/Q*200;let g='<path d="M60 230H740M60 230V20" stroke="#567585"/>';for(let k=0;k<=24;k+=6)g+=`<text x="${X(k)}" y="248" font-size="11" text-anchor="middle" fill="#4B6878">${k}:00</text>`;
+g+=`<path d="${D.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="#E5604D" stroke-width="3"/><path d="${S.map((v,k)=>(k?'L':'M')+X(k)+' '+Y(v).toFixed(1)).join('')}" fill="none" stroke="#0A6680" stroke-width="3"/>`;
+g+='<g font-size="12"><rect x="80" y="26" width="14" height="4" fill="#E5604D"/><text x="100" y="32">cumulative demand</text><rect x="80" y="44" width="14" height="4" fill="#0A6680"/><text x="100" y="50">cumulative supply (pumping)</text></g>';$('#ssv').innerHTML=g;
+$('#sres').innerHTML=[['Largest surplus',fx(mx,0)+' m³'],['Largest deficit',fx(-mn,0)+' m³'],['Equalising storage',fx(V,0)+' m³'],['As % of max day',fx(V/Q*100,1)+'%'],['Pump rate',fx(Q/h/3.6,1)+' L/s']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+$('#sq').oninput=sto;$('#sh').oninput=sto;sto();
+quiz('#quiz',[['In the Hardy Cross method the flows first assumed must…',['satisfy continuity at every node','be equal in all pipes','be the final answer','close every loop to zero head loss'],0,'Loop corrections then keep continuity while fixing the loop head balance.'],
+['Minimum pressure anywhere in the network during a fire is…',['140 kPa','14 kPa','550 kPa','1000 kPa'],0,'About 20 psi.'],
+['A pipe shared by two loops receives…',['the corrections of both loops','no correction','only the larger correction','the average correction'],0,'Each loop correction is applied to every pipe in that loop.'],
+['Equalising storage is typically about…',['15–25% of the maximum day','100% of the maximum day','1% of the average day','5 times the fire flow'],0,'It covers the hourly peaks above the steady supply rate.'],
+['A grid network is preferred over a branched network because…',['water reaches each point by more than one route','it uses less pipe','it is easier to analyse by hand','it has no valves'],0,'Loops improve reliability, fire flow and water quality.']]);
+</script>
+</body>
+</html>

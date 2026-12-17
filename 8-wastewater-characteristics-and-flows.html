@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wastewater Characteristics & Flows – Design of Water and Wastewater Systems, Unit 8 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Wastewater Characteristics & Flows. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 8 · Used water</p>
+<h1>Wastewater Characteristics &amp; Flows</h1>
+<p class="sub">Before a sewer or a treatment plant can be sized, two questions: how much flows, and what is in it?</p>
+<div class="wave"></div>
+<p>Sources of wastewater, design flows and peaking factors, infiltration and inflow, solids, BOD kinetics and the BOD test, COD, nitrogen and phosphorus, typical sewage composition and the population equivalent.<br><span class="cap">Состав и расходы сточных вод · Oqova suvlar tarkibi va sarfi</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Sources"><div class="in"><span class="tag">Flows</span><h2>Where wastewater comes from</h2>
+<div class="g"><div class="c"><h3>Domestic</h3><p>Toilets, kitchens, bathing, laundry. Usually <b>60–90%</b> (often 70–80%) of the water supplied returns as sewage.</p></div><div class="c wt"><h3>Industrial &amp; commercial</h3><p>Varies by industry; pre-treatment may be required before discharge to the sewer.</p></div><div class="c ms"><h3>Infiltration</h3><p>Groundwater entering through cracked pipes, joints and manholes.</p></div><div class="c"><h3>Inflow</h3><p>Rain entering through roof drains, manhole covers and illegal connections to separate sewers.</p></div></div>
+<p>Infiltration/inflow (I/I) can double the flow in wet weather in old networks; new sewers are tested for leakage, and allowances are added to the design flow.</p></div></section>
+
+<section class="slide d" data-t="Peaking factors"><div class="in"><span class="tag">Design flow</span><h2>Peak flows and peaking factors</h2>
+<p>Small catchments peak sharply; large ones average out. Peaking factors fall as population grows:</p>
+<div class="g2"><div class="c"><h3>Harmon (also Ten States Standards)</h3><span class="eq"><b>PF = 1 + 14 / (4 + √P)</b></span><p>P in thousands of people.</p></div><div class="c wt"><h3>Babbitt</h3><span class="eq"><b>PF = 5 / P<sup>0.2</sup></b></span><p>P in thousands; gives higher values for small towns.</p></div></div>
+<div class="c ms"><p><b>Example:</b> P = 50 000, water use 200 L/c·d, 80% returned → 160 L/c·d → average 8 000 m³/d = <b>92.6 L/s</b>. Harmon PF = 1 + 14/(4 + √50) = <b>2.26</b> → peak 210 L/s. With 10 L/s of infiltration the sewer design flow is <b>220 L/s</b>.</p></div>
+<p class="cap">Minimum flows (about 0.3–0.5 × average at night) are checked for self-cleansing velocity in sewers and for process stability in plants.</p></div></section>
+
+<section class="slide l" data-t="Composition"><div class="in"><span class="tag">Quality</span><h2>Typical untreated domestic wastewater</h2>
+<div class="tw"><table class="t"><tr><th>Constituent</th><th>Weak</th><th>Medium</th><th>Strong</th></tr>
+<tr><td>BOD₅ (mg/L)</td><td>110</td><td>≈ 200</td><td>350</td></tr><tr><td>COD (mg/L)</td><td>250</td><td>≈ 450</td><td>800</td></tr><tr><td>Total suspended solids (mg/L)</td><td>100</td><td>≈ 210</td><td>350</td></tr><tr><td>Total Kjeldahl nitrogen (mg N/L)</td><td>20</td><td>≈ 40</td><td>70</td></tr><tr><td>Total phosphorus (mg P/L)</td><td>4</td><td>≈ 7</td><td>12</td></tr><tr><td>Fats, oils and grease (mg/L)</td><td>50</td><td>≈ 90</td><td>100</td></tr><tr><td>Total coliforms (per 100 mL)</td><td colspan="3">10⁶–10⁹</td></tr></table></div>
+<p class="cap">Values are rounded from the ranges in Metcalf &amp; Eddy; strength depends mainly on water use per person, since the load per person is fairly constant.</p>
+<div class="c"><p><b>Population equivalent:</b> one PE = <b>60 g BOD₅ per day</b> (EU definition). A factory discharging 300 kg BOD/d is equivalent to 5 000 people.</p></div></div></section>
+
+<section class="slide d" data-t="Solids"><div class="in"><span class="tag">Solids</span><h2>Classifying the solids</h2>
+<svg class="lab" viewBox="0 0 760 210" aria-label="Solids classification"><g fill="#10222F" stroke="#22B3D4" stroke-width="2"><rect x="300" y="10" width="160" height="40" rx="8"/><rect x="120" y="85" width="200" height="40" rx="8"/><rect x="440" y="85" width="200" height="40" rx="8"/><rect x="40" y="160" width="160" height="40" rx="8"/><rect x="220" y="160" width="160" height="40" rx="8"/><rect x="390" y="160" width="160" height="40" rx="8"/><rect x="570" y="160" width="160" height="40" rx="8"/></g><g stroke="#8FB0BF" stroke-width="2"><path d="M380 50L220 85M380 50L540 85M220 125L120 160M220 125L300 160M540 125L470 160M540 125L650 160"/></g><g fill="#E6F3F7" font-size="13" text-anchor="middle"><text x="380" y="35">Total solids (TS)</text><text x="220" y="110">Suspended (TSS)</text><text x="540" y="110">Dissolved (TDS)</text><text x="120" y="185">Volatile (VSS)</text><text x="300" y="185">Fixed (FSS)</text><text x="470" y="185">Volatile (VDS)</text><text x="650" y="185">Fixed (FDS)</text></g></svg>
+<p>Suspended solids are those retained on a glass-fibre filter (≈ 1.2 µm). <b>Volatile</b> solids burn off at 550 °C and approximate the organic fraction; <b>fixed</b> solids are the mineral ash. VSS is used as a measure of biomass in activated sludge.</p></div></section>
+
+<section class="slide l" data-t="BOD kinetics"><div class="in"><span class="tag">Organic matter</span><h2>Biochemical oxygen demand</h2>
+<p>Bacteria oxidising organic matter use oxygen at a rate proportional to the organic matter left (first order):</p>
+<span class="eq"><b>BOD<sub>t</sub> = L₀ (1 − e<sup>−k t</sup>)</b> &nbsp; L₀ = ultimate carbonaceous BOD</span>
+<div class="g"><div class="c"><h3>Rate constant</h3><p>k ≈ 0.23 d⁻¹ (base e) at 20 °C for raw sewage; 0.1–0.2 for treated effluent.</p></div><div class="c wt"><h3>Temperature</h3><p class="f">k<sub>T</sub> = k₂₀ · 1.047<sup>(T − 20)</sup></p></div><div class="c ms"><h3>BOD₅ / L₀</h3><p>1 − e<sup>−0.23×5</sup> = 0.68: the 5-day test sees about two-thirds of the total.</p></div></div>
+<p>After about 8–10 days nitrifying bacteria start oxidising ammonia (nitrogenous BOD), which is why the standard test is 5 days and may be run with a nitrification inhibitor (CBOD₅).</p></div></section>
+
+<section class="slide d" data-t="BOD test"><div class="in"><span class="tag">Laboratory</span><h2>The BOD₅ dilution test</h2>
+<ol><li>Dilute a sample in a 300 mL bottle with aerated, nutrient-rich dilution water (seeded if needed).</li><li>Measure dissolved oxygen D₁, incubate 5 days at 20 °C in the dark, measure D₂.</li><li>Valid if D₂ ≥ 1 mg/L and the drop D₁ − D₂ ≥ 2 mg/L.</li></ol>
+<span class="eq"><b>BOD₅ = (D₁ − D₂) / P</b> &nbsp; P = sample volume / bottle volume (unseeded)</span>
+<div class="c"><p><b>Example:</b> 10 mL of sewage in a 300 mL bottle (P = 0.0333). D₁ = 8.8 mg/L, D₂ = 4.2 mg/L. BOD₅ = 4.6 / 0.0333 = <b>138 mg/L</b>. With k = 0.23 d⁻¹, L₀ = 138 / 0.683 = <b>202 mg/L</b>.</p></div></div></section>
+
+<section class="slide l" data-t="COD and nutrients"><div class="in"><span class="tag">Other parameters</span><h2>COD, nitrogen and phosphorus</h2>
+<div class="g2"><div class="c"><h3>Chemical oxygen demand</h3><p>Oxidation by hot dichromate in 2–3 hours. Always ≥ BOD. A BOD₅/COD ratio of <b>0.4–0.6</b> means easily biodegradable sewage; below 0.3 suggests slow-degrading or toxic industrial waste.</p></div>
+<div class="c wt"><h3>Nitrogen forms</h3><p class="f">organic N → NH₄⁺ → NO₂⁻ → NO₃⁻ → N₂</p><p>TKN = organic N + ammonia N. Ammonia is toxic to fish and uses 4.57 g O₂ per g N when nitrified.</p></div></div>
+<div class="c ms"><p><b>Phosphorus</b> (orthophosphate, polyphosphate, organic P) and nitrogen cause <b>eutrophication</b>: algal blooms, oxygen depletion and fish kills. Lakes and slow rivers are usually phosphorus-limited.</p></div></div></section>
+
+<section class="slide d" data-t="BOD lab"><div class="in"><span class="tag">Interactive tool</span><h2>BOD curve explorer</h2>
+<div class="ctl"><label>Ultimate BOD L₀ (mg/L)</label><input type="range" id="l0" min="50" max="400" step="5" value="220"><output id="l0o"></output></div>
+<div class="ctl"><label>k₂₀ (d⁻¹, base e)</label><input type="range" id="kb" min="0.05" max="0.5" step="0.01" value="0.23"><output id="kbo"></output></div>
+<div class="ctl"><label>Temperature (°C)</label><input type="range" id="tb" min="5" max="35" step="1" value="20"><output id="tbo"></output></div>
+<div class="ctl"><label>Nitrogenous BOD (mg/L)</label><input type="range" id="nb" min="0" max="200" step="5" value="0"><output id="nbo"></output></div>
+<svg class="lab" id="bodsv" viewBox="0 0 760 260"></svg><div class="res" id="bodr"></div></div></section>
+
+<section class="slide l" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Metcalf &amp; Eddy / AECOM (2014). <i>Wastewater Engineering: Treatment and Resource Recovery</i>, 5th ed., Ch. 2–3.</li>
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 18 "Wastewater Collection" and Ch. 19 "Wastewater Characteristics".</li>
+<li>APHA, AWWA, WEF (2023). <i>Standard Methods for the Examination of Water and Wastewater</i>, 24th ed. (5210 B, BOD).</li>
+<li><i>Recommended Standards for Wastewater Facilities</i> (Ten States Standards), Ch. 30 "Design of Sewers".</li></ol></div></section>
+
+<section class="slide d" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Sort the measurement</h3><div id="srt"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="7-filtration-and-disinfection.html">← Prev</a><a href="9-sewers-and-stormwater.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+function bod(){const L=+$('#l0').value,k20=+$('#kb').value,T=+$('#tb').value,NB=+$('#nb').value;['l0','kb','tb','nb'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const k=k20*Math.pow(1.047,T-20),c=t=>L*(1-Math.exp(-k*t)),n=t=>t<8?0:NB*(1-Math.exp(-.12*(t-8))),X=t=>60+t/30*680,Ym=Math.max(400,L+NB)*1.05,Y=v=>230-v/Ym*210;
+let g='<path d="M60 230H740M60 230V15" stroke="#8FB0BF"/>';for(let t=0;t<=30;t+=5)g+=`<text x="${X(t)}" y="248" font-size="11" text-anchor="middle" fill="#8FB0BF">${t} d</text>`;for(let v=0;v<=Ym;v+=100)g+=`<text x="54" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#8FB0BF">${v}</text>`;
+let p='',q='';for(let s=0;s<=300;s++){const t=30*s/300;p+=(p?'L':'M')+X(t).toFixed(1)+' '+Y(c(t)).toFixed(1);q+=(q?'L':'M')+X(t).toFixed(1)+' '+Y(c(t)+n(t)).toFixed(1)}
+g+=`<path d="M60 ${Y(L)}H740" stroke="#F6C453" stroke-dasharray="6 5"/><text x="736" y="${Y(L)-6}" font-size="12" text-anchor="end" fill="#F6C453">L₀ = ${L}</text>`+(NB?`<path d="${q}" fill="none" stroke="#7BD88F" stroke-width="2.5" stroke-dasharray="7 4"/>`:'')+`<path d="${p}" fill="none" stroke="#22B3D4" stroke-width="3"/><path d="M${X(5)} 230V${Y(c(5))}" stroke="#E5604D" stroke-width="2"/><circle cx="${X(5)}" cy="${Y(c(5))}" r="6" fill="#E5604D"/><text x="${X(5)+8}" y="${Y(c(5))+18}" font-size="12" fill="#E5604D">BOD₅ = ${fx(c(5),1)}</text>`;$('#bodsv').innerHTML=g;
+$('#bodr').innerHTML=[['k at '+T+' °C',fx(k,3)+' d⁻¹'],['BOD₅',fx(c(5),1)+' mg/L'],['BOD₅ / L₀',fx(c(5)/L,3)],['Exerted in 20 days',fx(c(20),1)+' mg/L'],['Days to 90% of L₀',fx(Math.log(10)/k,1)]].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+['l0','kb','tb','nb'].forEach(id=>$('#'+id).oninput=bod);bod();
+sorter('#srt',['Physical','Chemical','Biological'],[['Total suspended solids','Physical',''],['COD','Chemical',''],['Fecal coliform count','Biological',''],['Ammonia nitrogen','Chemical',''],['Temperature','Physical',''],['Helminth eggs','Biological','Parasitic worm eggs, important for reuse in agriculture.']]);
+quiz('#quiz',[['For P = 16 000 people, the Harmon peaking factor is…',['2.75','1.5','4.0','1.0'],0,'1 + 14/(4 + 4) = 2.75.'],
+['If k = 0.23 d⁻¹, BOD₅ is what fraction of L₀?',['0.68','0.23','0.95','0.50'],0,'1 − e<sup>−1.15</sup> = 0.683.'],
+['5 mL of sample in a 300 mL bottle drops DO from 8.5 to 3.5 mg/L. BOD₅ is…',['300 mg/L','5 mg/L','60 mg/L','1500 mg/L'],0,'P = 5/300 = 0.0167; 5.0 / 0.0167 = 300 mg/L.'],
+['One population equivalent (EU) is…',['60 g BOD₅ per day','200 L per day','1 kg COD per day','60 mg/L BOD'],0,'It converts industrial loads into an equivalent number of people.'],
+['Inflow, as opposed to infiltration, enters sewers mainly…',['through roof drains and manhole covers during rain','through cracked pipes from groundwater','from industry','from the treatment plant'],0,'Infiltration comes from groundwater; inflow from direct stormwater connections.']]);
+</script>
+</body>
+</html>

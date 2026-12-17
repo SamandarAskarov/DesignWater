@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ultimate Water &amp; Wastewater Quiz · The Water Lab</title>
+<meta name="description" content="Test your knowledge of the design of water and wastewater systems across eleven topics, with an explanation for every answer.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A1620;--ink2:#10222F;--ink3:#1A3446;--teal:#22B3D4;--cyan:#A6EEF5;--pink:#7BD88F;--amber:#F6C453;--muted:#8FB0BF;--ok:#22A06B;--no:#E5484D;--h:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(ellipse at 50% -20%,#1A3446,var(--ink) 60%) fixed,var(--ink);color:#E6F3F7;font:400 16px/1.6 Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%2322B3D4' fill-opacity='.06'%3E%3Ccircle cx='12' cy='14' r='5'/%3E%3Ccircle cx='52' cy='30' r='3'/%3E%3Ccircle cx='75' cy='68' r='6'/%3E%3Ccircle cx='28' cy='60' r='2.5'/%3E%3C/g%3E%3C/svg%3E")}
+button,input{font:inherit}a{color:inherit}:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+header{position:sticky;top:0;z-index:9;background:#0A1620e8;backdrop-filter:blur(10px);border-bottom:1px solid #22B3D433}
+.top{max-width:1000px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 18px}
+.brand{font:700 1.1rem var(--h);color:var(--teal);text-decoration:none;display:flex;gap:9px;align-items:center}
+.top nav{margin-left:auto;display:flex;gap:8px}.tl{background:none;border:1px solid #24425A;color:#E6F3F7;border-radius:8px;padding:7px 12px;font-size:.88rem;cursor:pointer;text-decoration:none}.tl:hover{border-color:var(--teal)}
+main{max-width:1000px;margin:auto;padding:30px 18px 70px;position:relative}
+.kicker{font:600 .78rem Inter;letter-spacing:.14em;color:var(--amber);text-transform:uppercase}
+h1{font:700 clamp(2.2rem,6vw,3.6rem)/1.05 var(--h);letter-spacing:-.02em;margin:6px 0 10px}
+h1 span{background:linear-gradient(90deg,var(--teal),var(--cyan) 45%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font:700 1.5rem var(--h);margin:26px 0 12px}
+.muted{color:var(--muted)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.mode{text-align:left;background:#ffffff07;border:1.5px solid #ffffff1a;border-radius:16px;padding:18px;color:#E6F3F7;cursor:pointer;transition:.2s}.mode:hover{border-color:var(--teal);transform:translateY(-2px)}.mode.on{border-color:var(--teal);background:#22B3D41a;box-shadow:0 0 0 3px #22B3D433}
+.mode b{font:700 1.25rem var(--h);display:block}.mode .n{font:700 2.2rem var(--h);color:var(--cyan)}.mode small{color:var(--muted);display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:#ffffff07;border:1.5px solid #ffffff1a;color:#EADFCF;border-radius:99px;padding:7px 14px;cursor:pointer;font-size:.9rem}.chip.on{background:#22B3D4;color:#0A1620;border-color:var(--teal);font-weight:600}
+.start{margin-top:28px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.btn{background:var(--teal);color:#0A1620;border:0;border-radius:12px;padding:14px 26px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.btn:hover{background:var(--cyan)}.btn.ghost{background:none;color:#E6F3F7;border:1.5px solid var(--teal)}.btn:disabled{opacity:.4;cursor:not-allowed}
+.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px;font-size:.9rem;color:var(--muted)}
+.prog{flex:1;min-width:160px;height:8px;border-radius:8px;background:#ffffff12;overflow:hidden}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--pink));transition:width .4s}
+.timer{font:600 1rem var(--m);color:var(--amber)}
+.qcard{background:linear-gradient(160deg,#10222F,#0C1A26);border:1px solid #22B3D444;border-radius:20px;padding:clamp(20px,4vw,36px);box-shadow:0 30px 60px -30px #000}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tag{font-size:.74rem;font-weight:600;padding:3px 10px;border-radius:99px;background:#22B3D422;color:var(--cyan)}.tag.d-e{background:#22A06B22;color:#5BE3A6}.tag.d-m{background:#A6EEF522;color:var(--amber)}.tag.d-h{background:#7BD88F22;color:#8ECFEA}
+.qtext{font:600 clamp(1.15rem,2.6vw,1.5rem)/1.35 var(--h);margin-bottom:18px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#ffffff07;border:1.5px solid #ffffff1c;color:#E6F3F7;border-radius:12px;padding:13px 16px;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--teal);background:#22B3D412}.opt .L{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;font:700 .85rem var(--m);background:#ffffff12}
+.opt.ok{border-color:var(--ok);background:#22A06B26}.opt.ok .L{background:var(--ok)}.opt.no{border-color:var(--no);background:#E5484D22}.opt.no .L{background:var(--no)}.opt:disabled{cursor:default}
+.ex{margin-top:16px;padding:14px 16px;border-radius:12px;background:#ffffff08;border-left:3px solid var(--teal)}.ex.bad{border-color:var(--no)}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.ring{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) calc(var(--p)*1%),#ffffff12 0);margin:10px auto}.ring div{width:146px;height:146px;border-radius:50%;background:#0C1A26;display:grid;place-items:center;text-align:center}.ring b{font:700 2.6rem var(--h);display:block;line-height:1}
+.res{text-align:center}.res h2{font-size:2rem;margin:8px 0}
+.bars{display:grid;gap:10px;margin:20px 0;text-align:left}.bar{display:grid;grid-template-columns:minmax(140px,240px) 1fr 60px;gap:12px;align-items:center;font-size:.9rem}.bar .t{height:10px;border-radius:6px;background:#ffffff12;overflow:hidden}.bar .t i{display:block;height:100%;background:var(--c,var(--teal))}
+.wrong{text-align:left;margin-top:10px}.wrong .w{padding:14px 16px;border-radius:12px;background:#ffffff07;margin:10px 0;border-left:3px solid var(--no)}.wrong .w p{margin:4px 0;font-size:.93rem}
+.rv{padding:14px 16px;border-radius:12px;background:#ffffff07;margin:10px 0;border-left:3px solid var(--teal)}.rv p{margin:4px 0}
+.hidden{display:none!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:30px 18px;border-top:1px solid #22B3D422}
+@media(max-width:600px){.bar{grid-template-columns:1fr 60px}.bar .t{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){.brand span{display:none}.top{gap:6px;padding:10px 12px}.top nav{gap:5px;flex-wrap:nowrap}.tl{padding:6px 8px;font-size:.8rem;white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><div class="top">
+<a class="brand" href="index.html"><svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C23 19 15 29 15 39a17 17 0 0 0 34 0c0-10-8-20-17-33z" fill="#22B3D4"/><path d="M23 41q4.5-4 9 0t9 0" fill="none" stroke="#A6EEF5" stroke-width="3.5" stroke-linecap="round"/></svg><span>The Water Lab</span></a>
+<nav><button class="tl" data-go="home">Quiz menu</button><button class="tl" data-go="review">Review</button><a class="tl" href="design-studio.html">Design Studio</a><a class="tl" href="index.html">Home</a></nav></div></header>
+<main>
+<section id="home">
+<p class="kicker">Interactive learning · after the presentations</p>
+<h1>Ultimate <span>Water &amp; Wastewater</span> Quiz</h1>
+<p class="muted" id="intro"></p>
+<h2>1. Choose a mode</h2><div class="modes" id="modes"></div>
+<h2>2. Topics</h2><div class="chips" id="topics"></div>
+<h2>3. Difficulty</h2><div class="chips" id="diffs"></div>
+<div class="start"><button class="btn" id="go">Start the quiz →</button><span class="muted" id="avail"></span></div>
+</section>
+
+<section id="quiz" class="hidden">
+<div class="hud"><span id="qnum"></span><div class="prog"><i id="pbar"></i></div><span>Score <b id="sc">0</b></span><span class="timer" id="tm"></span></div>
+<div class="qcard"><div class="meta" id="qmeta"></div><div class="qtext" id="qtext"></div><div class="opts" id="opts"></div><div id="ex"></div>
+<div class="nav"><button class="btn ghost" id="quit">End quiz</button><button class="btn" id="next" disabled>Next →</button></div></div>
+<p class="muted" style="margin-top:10px;font-size:.85rem">Keyboard: press A–D (or 1–4) to answer, Enter for the next question.</p>
+</section>
+
+<section id="result" class="hidden res"></section>
+<section id="review" class="hidden"><p class="kicker">Study mode</p><h1>Review all <span>questions</span></h1><p class="muted">Every question with its correct answer and explanation, grouped by topic.</p><div class="chips" id="rtopics" style="margin:16px 0"></div><div id="rlist"></div></section>
+</main>
+<footer>THE WATER LAB · Ultimate Water &amp; Wastewater Quiz · Prepared by Askarov Samandar, C204 Group · for Professor Chang Hwan Park</footer>
+<script>
+const QUESTIONS=[];function Q(t,d,q,o,a,x){QUESTIONS.push({id:QUESTIONS.length+1,t,d,q,o,a,x})}
+/* ---------- 1 · Water Systems & Water Quality ---------- */
+Q(1,"e","Which comes first in a conventional surface water treatment plant?",["Coagulation and rapid mixing","Filtration","Disinfection","Distribution"],0,"Particles must be destabilised before they can be flocculated, settled and filtered.");
+Q(1,"e","Groundwater usually differs from river water by having…",["lower turbidity and fewer pathogens","more algae","higher turbidity","more variable temperature"],0,"The ground filters it, but it may carry dissolved minerals such as iron or arsenic.");
+Q(1,"e","Turbidity is measured in…",["NTU","mg/L as CaCO₃","CFU/100 mL","kPa"],0,"Nephelometric turbidity units, from light scattered at 90°.");
+Q(1,"m","Why does high turbidity matter for disinfection?",["Particles shield microorganisms from the disinfectant","It raises the pH","It removes chlorine from the air","It increases the water temperature"],0,"Pathogens hiding in particles escape contact with chlorine.");
+Q(1,"e","The main indicator of faecal contamination is…",["E. coli","Nitrate","Calcium","Turbidity"],0,"It lives in the gut of warm-blooded animals and rarely grows in the environment.");
+Q(1,"m","The WHO guideline value for nitrate (as NO₃⁻) is…",["50 mg/L","10 µg/L","1.5 mg/L","500 mg/L"],0,"10 µg/L is arsenic; 1.5 mg/L is fluoride.");
+Q(1,"m","A combined sewer carries…",["sewage and stormwater in one pipe","only stormwater","only industrial waste","drinking water and sewage"],0,"In heavy rain it overflows through CSOs.");
+Q(1,"m","A load of 30 000 m³/d at 250 mg/L BOD equals…",["7 500 kg/d","750 kg/d","75 000 kg/d","120 kg/d"],0,"250 × 30 000 / 1000 = 7 500 kg/d.");
+Q(1,"h","Under Directive 91/271/EEC, the secondary effluent limit for TSS is…",["35 mg/L","25 mg/L","125 mg/L","10 mg/L"],0,"BOD₅ 25, COD 125, TSS 35 mg/L.");
+Q(1,"m","A treatment plant is typically designed for a period of…",["10–25 years","1–2 years","100 years","the life of the dam"],0,"Plants are built in stages as demand grows.");
+Q(1,"h","Cryptosporidium is a particular concern because it…",["is highly resistant to chlorine","is killed by any chlorine dose","is a heavy metal","only occurs in groundwater"],0,"Filtration, UV or ozone are needed as barriers.");
+Q(1,"e","1 mg/L is the same as…",["1 g/m³","1 kg/L","1 g/L","1 mg/m³"],0,"A cubic metre holds 1000 L.");
+
+/* ---------- 2 · Population & Demand ---------- */
+Q(2,"e","The arithmetic forecast assumes…",["a constant number of people added each year","a constant percentage growth","growth towards a saturation value","a falling population"],0,"P = P₀ + kₐ·t.");
+Q(2,"m","Which method usually gives the highest forecast for a growing city?",["Geometric","Arithmetic","Incremental increase","Logistic"],0,"Compound growth rises fastest.");
+Q(2,"m","A town grew from 20 000 to 30 000 in 10 years. With the geometric method, after 10 more years it will have about…",["45 000","40 000","35 000","60 000"],0,"The same ratio, 1.5, applies again: 30 000 × 1.5.");
+Q(2,"e","The water treatment plant is normally designed for…",["the maximum day demand","the peak hour demand","the minimum hour","the annual average only"],0,"Storage covers the peaks within the day.");
+Q(2,"m","Distribution mains are designed for the greater of…",["peak hour, or maximum day plus fire flow","average day or minimum hour","maximum day or average day","fire flow alone"],0,"Both conditions must be met.");
+Q(2,"m","The ISO fire flow formula in SI is…",["F = 220·C·√A (L/min)","F = C·i·A/360","F = 1 + 14/(4 + √P)","F = ρgQH"],0,"A is the floor area in m², C the construction coefficient.");
+Q(2,"h","A building with C = 0.8 and 3 600 m² of floor area needs a fire flow of about…",["10 560 L/min","3 600 L/min","1 760 L/min","24 000 L/min"],0,"220 × 0.8 × 60 = 10 560 L/min.");
+Q(2,"e","Per-capita demand is expressed in…",["L/c·d","m/s","kPa","mg/L"],0,"Litres per person per day.");
+Q(2,"m","Which factor generally increases per-capita demand?",["Hot, dry climate and garden watering","Metering with volumetric tariffs","Low pressure","Water-saving fixtures"],0,"Metering, low pressure and efficient fixtures reduce use.");
+Q(2,"m","Peak-hour factors are higher for…",["small towns","large cities","industrial parks with three shifts","all systems equally"],0,"Small systems have less averaging of individual users.");
+Q(2,"h","With 100 000 people at 250 L/c·d and a max-day factor of 1.8, the plant capacity is…",["45 000 m³/d","25 000 m³/d","67 500 m³/d","18 000 m³/d"],0,"25 000 × 1.8 = 45 000 m³/d.");
+Q(2,"e","The incremental increase method uses…",["the average increase and the average change in that increase","only the first and last census","a saturation population","the ratio method"],0,"P = Pₙ + n·x̄ + n(n+1)/2·ȳ.");
+
+/* ---------- 3 · Sources, Intakes & Wells ---------- */
+Q(3,"e","Safe yield of a source is…",["the flow it can deliver through the critical drought","its flood flow","its average annual flow","the pump capacity"],0,"Design for the worst dry period on record.");
+Q(3,"m","The Rippl (mass curve) method is used to size…",["reservoir storage","pipe diameters","filter area","chlorine dose"],0,"Cumulative inflow is compared with cumulative demand.");
+Q(3,"e","A confined aquifer is…",["bounded above by an impermeable layer and under pressure","open to the atmosphere at its water table","always shallow","made of clay"],0,"Water can rise above its top in a well (artesian).");
+Q(3,"m","Transmissivity T equals…",["K × b","K / b","Q / s","S × b"],0,"Hydraulic conductivity times aquifer thickness.");
+Q(3,"m","In the Thiem equation, the drawdown at the well depends on ln(R/r_w). Doubling R…",["increases the drawdown only slightly","doubles the drawdown","halves the drawdown","has no effect"],0,"Because of the logarithm.");
+Q(3,"h","A confined aquifer has T = 600 m²/d, R = 500 m, r_w = 0.15 m. A 6 m drawdown gives Q of about…",["2 790 m³/d","600 m³/d","28 000 m³/d","2.8 m³/d"],0,"Q = 2π × 600 × 6 / ln(3 333) = 22 620 / 8.11.");
+Q(3,"e","Intake screen velocity is limited to about 0.15 m/s to…",["protect fish and limit debris","raise the pressure","increase turbidity","speed up settling"],0,"Low approach velocity lets fish swim away.");
+Q(3,"m","Multi-level ports in a reservoir intake tower allow…",["choosing the best water layer","a higher pump head","flood control","grit removal"],0,"Avoids algae near the surface and anoxic water at the bottom.");
+Q(3,"m","Specific yield of an unconfined aquifer is typically…",["0.1–0.3","10⁻⁵","1.0","0.001"],0,"Pores drain under gravity.");
+Q(3,"h","Seepage velocity is larger than the Darcy velocity because…",["water moves only through the effective porosity","the gradient is larger","K changes","of friction in the well"],0,"vₛ = K·i/nₑ.");
+Q(3,"e","The cement grout seal around a well casing prevents…",["surface water running down the outside of the casing","sand entering the screen","the pump from overheating","drawdown"],0,"It is a sanitary protection.");
+Q(3,"m","When two wells are too close together…",["their cones of depression overlap and drawdowns add","each yields more","the water table rises","nothing changes"],0,"This is well interference.");
+
+/* ---------- 4 · Pipe Flow & Pumping ---------- */
+Q(4,"e","The hydraulic grade line represents…",["p/γ + z","V²/2g","the pipe crown","the ground surface"],0,"The level water would rise to in a piezometer.");
+Q(4,"m","The Swamee–Jain equation gives…",["the Darcy friction factor explicitly","the pump efficiency","the Hazen–Williams C","the Reynolds number"],0,"An explicit fit of the Colebrook equation.");
+Q(4,"m","Flow in a water main is turbulent when Re is above about…",["4 000","2","200","10⁸ only"],0,"Laminar below 2 000.");
+Q(4,"m","In Hazen–Williams, head loss is proportional to…",["Q^1.852 / D^4.87","Q / D","Q² · D","D^4.87 / Q"],0,"Small diameter changes have a large effect.");
+Q(4,"e","A higher Hazen–Williams C means…",["a smoother pipe","a rougher pipe","a longer pipe","a bigger pump"],0,"New PVC ≈ 150, old cast iron ≈ 90.");
+Q(4,"m","Minor losses are computed as…",["K·V²/2g","f·L/D","C·i·A","ρ·a·ΔV"],0,"K depends on the fitting.");
+Q(4,"h","A pump delivers 0.2 m³/s at 30 m head with η = 0.8. Brake power is about…",["73.6 kW","58.9 kW","6 kW","735 kW"],0,"1000 × 9.81 × 0.2 × 30 / 0.8 = 73.6 kW.");
+Q(4,"m","The pump operating point is where…",["the pump curve crosses the system curve","efficiency is zero","the static head is zero","NPSH equals zero"],0,"Both the pump and the pipe system agree on Q and H.");
+Q(4,"h","Reducing pump speed by 20% reduces power to about…",["51%","80%","64%","96%"],0,"P ∝ N³: 0.8³ = 0.512.");
+Q(4,"m","Cavitation is prevented by ensuring…",["NPSH available exceeds NPSH required","the pump runs dry","high suction lift","small suction pipes"],0,"Keep the inlet pressure above vapour pressure.");
+Q(4,"h","Stopping 1.5 m/s suddenly in a pipe with wave speed 1000 m/s raises the pressure by about…",["1.5 MPa","15 kPa","150 MPa","0.15 kPa"],0,"Δp = ρ·a·ΔV = 1000 × 1000 × 1.5.");
+Q(4,"e","Two pumps in series…",["add their heads at the same flow","add their flows","reduce the head","run at half speed"],0,"Used for high lifts.");
+
+/* ---------- 5 · Distribution & Storage ---------- */
+Q(5,"e","A looped (grid) network is preferred because…",["water can reach each point by more than one route","it is cheapest","it has no valves","it needs no analysis"],0,"Reliability, fire flow and water quality improve.");
+Q(5,"m","Minimum pressure during a fire is about…",["140 kPa","14 kPa","550 kPa","2 MPa"],0,"20 psi.");
+Q(5,"m","Hardy Cross corrects…",["loop flows until the head loss around each loop is zero","node demands","pipe diameters","pump curves"],0,"Continuity is satisfied from the start.");
+Q(5,"h","In Hardy Cross with Hazen–Williams, the denominator of ΔQ is…",["1.852·Σ k|Q|^0.852","Σ k Q²","Σ Q","2·Σ h"],0,"It is n·Σ|h/Q| with n = 1.852.");
+Q(5,"m","Pipes in series are replaced by an equivalent pipe whose k is…",["the sum of the individual k values","the smallest k","the average k","the product of the k values"],0,"Same flow, losses add.");
+Q(5,"e","EPANET is…",["free software for modelling distribution networks","a pump brand","a chlorine product","a sewer pipe"],0,"Developed by the US EPA.");
+Q(5,"m","The three components of service storage are…",["equalising, fire and emergency","raw, settled and filtered","primary, secondary and tertiary","dead, live and spill"],0,"Each has its own volume.");
+Q(5,"h","With constant 24-h pumping, equalising storage is found from…",["the largest surplus plus the largest deficit of supply against demand","the peak hour flow alone","the fire flow times 2 h","the pipe volume"],0,"The mass diagram method.");
+Q(5,"m","An elevated tank sets the pressure in its zone because…",["its water level is the HGL of the zone","it pumps water","it is filled with air","it has a pressure gauge"],0,"Static head below the water surface gives the pressure.");
+Q(5,"e","Hilly cities are divided into…",["pressure zones","fire zones","climate zones","time zones"],0,"So that pressure stays within limits everywhere.");
+Q(5,"m","Dead ends in branched systems cause…",["stale water with low chlorine","higher fire flows","lower water age","faster pipes"],0,"Water sits and loses its residual.");
+Q(5,"h","Replacing a 400 m, 250 mm pipe by an equivalent 300 mm pipe (same C), the equivalent length is about…",["164 m","400 m","972 m","300 m"],0,"L × (300/250)^−4.87 = 400 / 2.43 = 164 m.");
+
+/* ---------- 6 · Coagulation, Flocculation & Sedimentation ---------- */
+Q(6,"e","Colloids stay suspended mainly because they…",["carry like (usually negative) charges and repel","are heavier than water","dissolve","are magnetic"],0,"The double layer keeps them apart.");
+Q(6,"m","Sweep-floc coagulation works by…",["enmeshing particles in precipitating metal hydroxide","neutralising pH","oxidising iron","adsorbing onto sand"],0,"Al(OH)₃ or Fe(OH)₃ flocs trap particles.");
+Q(6,"m","The jar test is used to find…",["the optimum coagulant dose and pH","the filter rate","the pump efficiency","the chlorine CT"],0,"Six beakers, six doses.");
+Q(6,"m","G = √(P/μV). Doubling the power input multiplies G by…",["1.41","2","4","0.5"],0,"G ∝ √P.");
+Q(6,"h","A 900 m³ flocculator at G = 40 s⁻¹ and μ = 1.0 × 10⁻³ Pa·s needs a power of…",["1.44 kW","36 kW","0.04 kW","14.4 kW"],0,"P = G²μV = 1600 × 0.001 × 900 = 1440 W.");
+Q(6,"e","Typical flocculation G values are…",["20–80 s⁻¹","600–1000 s⁻¹","5–10 s⁻¹ only","above 2000 s⁻¹"],0,"Gentle mixing grows flocs.");
+Q(6,"m","In an ideal basin, the overflow rate v₀ equals…",["Q / surface area","Q / volume","depth / time","Q × depth"],0,"Particles with vₛ ≥ v₀ are fully removed.");
+Q(6,"h","A particle with vₛ = 0.6 m/h in a basin with v₀ = 1.5 m/h is removed in the fraction…",["40%","100%","60%","0%"],0,"vₛ/v₀ = 0.4.");
+Q(6,"m","Tube settlers improve performance by…",["multiplying the effective settling area","heating the water","adding chlorine","increasing depth"],0,"Removal depends on area, not depth.");
+Q(6,"e","Stokes' law shows that settling velocity is proportional to…",["the square of the particle diameter","the particle diameter","the water depth","the basin length"],0,"vₛ ∝ d².");
+Q(6,"h","Alum consumes alkalinity. A dose of 40 mg/L uses about…",["20 mg/L as CaCO₃","40 mg/L","4 mg/L","80 mg/L"],0,"About 0.5 mg/L per mg/L of alum.");
+Q(6,"m","Activated sludge settling in a secondary clarifier is an example of…",["Type III (zone) settling","Type I discrete settling","flotation","filtration"],0,"The blanket settles as a mass.");
+
+/* ---------- 7 · Filtration & Disinfection ---------- */
+Q(7,"e","A slow sand filter runs at about…",["0.1–0.4 m/h","5 m/h","10–15 m/h","100 m/h"],0,"Its schmutzdecke does much of the treatment.");
+Q(7,"m","Kawamura's estimate for the number of filters is…",["N = 0.0195·√Q (Q in m³/d)","N = Q/100","N = 2 always","N = √Q"],0,"For 43 200 m³/d it gives about 4.");
+Q(7,"m","A filter is backwashed when…",["head loss or effluent turbidity reaches its limit","the water is cold","chlorine runs out","every hour"],0,"Typical runs last 1–3 days.");
+Q(7,"m","Bed expansion during backwash is typically…",["20–50%","1–2%","200%","0%"],0,"The media must fluidise to release solids.");
+Q(7,"e","Reverse osmosis is mainly used to remove…",["dissolved salts","sand","large flocs","grit"],0,"It is the basis of desalination.");
+Q(7,"m","HOCl and OCl⁻ are present in equal amounts at pH…",["7.5","5","10","12"],0,"pKa ≈ 7.5.");
+Q(7,"m","Breakpoint chlorination occurs at roughly…",["7.6 mg Cl₂ per mg NH₃-N","1 mg per mg","50 mg per mg","0.1 mg per mg"],0,"Beyond it, free chlorine appears.");
+Q(7,"h","A contact tank gives T = 60 min with T₁₀/T = 0.3 and C = 0.8 mg/L. CT is…",["14.4 mg·min/L","48 mg·min/L","18 mg·min/L","4.8 mg·min/L"],0,"0.8 × 0.3 × 60 = 14.4.");
+Q(7,"e","Which disinfectant provides a lasting residual in the pipes?",["Chloramine","UV","Ozone","Heat"],0,"UV and ozone leave no residual.");
+Q(7,"m","Trihalomethanes form when…",["chlorine reacts with natural organic matter","ozone reacts with sand","UV meets iron","alum meets lime"],0,"Removing precursors limits them.");
+Q(7,"h","The WHO benchmark of 0.5 mg/L free chlorine for 30 minutes equals a CT of…",["15 mg·min/L","0.5 mg·min/L","60 mg·min/L","1.5 mg·min/L"],0,"0.5 × 30.");
+Q(7,"m","Dual-media filters put anthracite above sand because…",["coarse, light anthracite stores solids deeper in the bed","anthracite is cheaper","sand floats","it removes salt"],0,"After backwash the lighter, coarser layer settles on top.");
+
+/* ---------- 8 · Wastewater Characteristics & Flows ---------- */
+Q(8,"e","Typically what share of supplied water returns as sewage?",["60–90%","10%","100% plus","5–20%"],0,"Lawn watering and losses take the rest.");
+Q(8,"m","The Harmon peaking factor for 25 000 people is…",["2.56","1.25","4.0","3.5"],0,"1 + 14/(4 + 5) = 2.56.");
+Q(8,"m","Infiltration enters sewers from…",["groundwater through joints and cracks","roof drains","industry","the treatment plant"],0,"Inflow comes from direct stormwater connections.");
+Q(8,"e","BOD₅ is measured over…",["5 days at 20 °C","5 hours at 35 °C","2 hours with dichromate","24 hours"],0,"In the dark, to stop algae producing oxygen.");
+Q(8,"m","With k = 0.23 d⁻¹, BOD₅ is about what fraction of the ultimate BOD?",["0.68","0.23","0.95","0.32"],0,"1 − e^(−1.15).");
+Q(8,"h","A BOD bottle holds 6 mL of sample in 300 mL. DO falls from 8.6 to 4.1 mg/L. BOD₅ is…",["225 mg/L","4.5 mg/L","27 mg/L","450 mg/L"],0,"4.5 / 0.02 = 225 mg/L.");
+Q(8,"m","COD is always…",["greater than or equal to BOD","less than BOD","equal to TSS","measured over 5 days"],0,"Chemical oxidation reaches more of the organics.");
+Q(8,"e","Typical medium-strength sewage has a BOD₅ of about…",["200 mg/L","2 mg/L","2 000 mg/L","20 000 mg/L"],0,"Range roughly 110–350 mg/L.");
+Q(8,"m","TKN is the sum of…",["organic nitrogen and ammonia nitrogen","nitrate and nitrite","all forms of phosphorus","nitrogen gas and nitrate"],0,"Kjeldahl digestion converts organic N to ammonia.");
+Q(8,"h","The temperature-corrected k at 10 °C for k₂₀ = 0.23 d⁻¹ (θ = 1.047) is…",["0.145 d⁻¹","0.23 d⁻¹","0.36 d⁻¹","0.023 d⁻¹"],0,"0.23 × 1.047⁻¹⁰ = 0.145.");
+Q(8,"e","Volatile suspended solids approximate…",["the organic part of the suspended solids","the dissolved salts","the grit","the water content"],0,"They burn off at 550 °C.");
+Q(8,"m","One EU population equivalent corresponds to…",["60 g BOD₅ per day","200 g BOD₅ per day","60 L of water per day","6 g TSS per day"],0,"Used to rate plants and industries.");
+
+/* ---------- 9 · Sewers & Stormwater ---------- */
+Q(9,"e","Manning's equation is V =…",["(1/n)·R^(2/3)·S^(1/2)","0.849·C·R^0.63·S^0.54","√(2gh)","Q/A²"],0,"Used for gravity and open-channel flow.");
+Q(9,"m","The self-cleansing velocity for sanitary sewers is about…",["0.6 m/s","0.06 m/s","6 m/s","3 m/s"],0,"Keeps solids moving.");
+Q(9,"m","The minimum slope for a 200 mm sewer (n = 0.013) is about…",["0.40%","4%","0.04%","1.5%"],0,"Ten States Standards.");
+Q(9,"m","In a circular pipe, maximum discharge occurs at a depth ratio of about…",["0.94","0.50","1.00","0.30"],0,"The wetted perimeter grows rapidly near the crown.");
+Q(9,"h","A 600 mm sewer at 0.2% with n = 0.013 flowing full carries about…",["0.27 m³/s","2.7 m³/s","0.027 m³/s","27 L/s"],0,"Q = 0.312/0.013 × 0.6^(8/3) × √0.002 ≈ 0.275 m³/s.");
+Q(9,"e","Manholes are placed at…",["changes in direction, slope and size, and at intervals","only at the treatment plant","every 1 km only","only at house connections"],0,"Usually ≤ 120–150 m apart.");
+Q(9,"m","When pipes of different sizes meet at a manhole, designers usually match…",["the crowns","the inverts","the outside diameters","nothing"],0,"Avoids backing up the smaller pipe.");
+Q(9,"e","In the rational method, C is…",["the runoff coefficient","the Hazen–Williams coefficient","the chlorine dose","the construction coefficient"],0,"The fraction of rainfall that runs off.");
+Q(9,"h","A 5 ha paved area (C = 0.9) under 90 mm/h produces…",["1.125 m³/s","0.11 m³/s","11.25 m³/s","405 m³/s"],0,"0.9 × 90 × 5 / 360.");
+Q(9,"m","The rational method is suitable for catchments up to about…",["80 ha","800 km²","8 000 ha","any size"],0,"Larger areas need hydrograph methods.");
+Q(9,"m","Sulfide crown corrosion is reduced by…",["keeping velocities up and ventilating sewers","making sewers flatter","heating the sewage","using longer force mains"],0,"Avoid septic, slow-moving sewage.");
+Q(9,"e","Sustainable drainage (SuDS) aims to…",["slow, store and infiltrate rainwater near where it falls","pipe all rain away as fast as possible","combine sewage and stormwater","increase runoff"],0,"Lower peaks and fewer overflows.");
+
+/* ---------- 10 · Wastewater Treatment ---------- */
+Q(10,"e","Grit chambers remove…",["sand and gravel","dissolved BOD","phosphorus","bacteria"],0,"Protects pumps from abrasion.");
+Q(10,"m","Primary clarifiers typically remove…",["50–70% of TSS and 25–40% of BOD","99% of BOD","all nitrogen","no solids"],0,"Only settleable material.");
+Q(10,"m","The Monod equation describes…",["microbial growth rate as a function of substrate","pipe friction","settling velocity","chlorine decay"],0,"μ = μmax·S/(Ks + S).");
+Q(10,"e","RAS stands for…",["return activated sludge","raw aerated sewage","rapid aeration system","residual alkalinity sample"],0,"It keeps the biomass in the aeration tank.");
+Q(10,"m","Sludge age (θc) is controlled by…",["the rate of sludge wasting","the inflow","the aeration depth","the screen spacing"],0,"θc = mass in system / mass wasted per day.");
+Q(10,"h","Q = 10 000 m³/d, S₀ = 180 mg/L, V = 3 000 m³, X = 2 000 mg/L. F/M is…",["0.30 d⁻¹","3.0 d⁻¹","0.03 d⁻¹","0.6 d⁻¹"],0,"1 800 000 / 6 000 000.");
+Q(10,"h","If X = 3 000 mg/L and Xr = 9 000 mg/L, the recycle ratio R is…",["0.5","0.33","3","1.5"],0,"R = X/(Xr − X) = 3000/6000.");
+Q(10,"m","Extended aeration plants have…",["long sludge ages and low sludge production","very short HRT","no clarifiers","high F/M"],0,"θc of 20–40 d.");
+Q(10,"m","Nitrification converts…",["ammonia to nitrate","nitrate to nitrogen gas","phosphate to struvite","BOD to methane"],0,"Aerobic autotrophs do it.");
+Q(10,"m","Denitrification needs…",["anoxic conditions and organic carbon","high DO","chlorine","high pH only"],0,"Nitrate is used instead of oxygen.");
+Q(10,"e","Bulking sludge is caused mainly by…",["filamentous bacteria","too much grit","high temperature only","sand in the influent"],0,"It settles poorly (high SVI).");
+Q(10,"h","In the complete-mix model, the effluent soluble BOD depends on…",["θc and the kinetic coefficients, not on S₀","S₀ only","the tank depth","the clarifier area"],0,"S = Ks(1 + kdθc)/[θc(Yk − kd) − 1].");
+
+/* ---------- 11 · Sludge & Discharge ---------- */
+Q(11,"e","Most of the volume of raw sludge is…",["water","grit","metal","gas"],0,"Primary sludge is about 95% water.");
+Q(11,"m","2 000 kg/d of solids at 4% (Ssl ≈ 1.02) occupies about…",["49 m³/d","4.9 m³/d","490 m³/d","2 000 m³/d"],0,"2000/(1000 × 1.02 × 0.04).");
+Q(11,"m","Mesophilic anaerobic digesters operate at about…",["35 °C","5 °C","55 °C","100 °C"],0,"Thermophilic digesters run at 50–57 °C.");
+Q(11,"m","The slowest and most sensitive step in anaerobic digestion is usually…",["methanogenesis","hydrolysis of sugars","screening","aeration"],0,"Methanogens need a stable pH and temperature.");
+Q(11,"e","Biogas contains roughly…",["60–70% methane","100% hydrogen","20% oxygen","90% nitrogen"],0,"The rest is mostly CO₂.");
+Q(11,"m","A river of 4 m³/s at 2 mg/L BOD receives 1 m³/s at 30 mg/L. The mixed BOD is…",["7.6 mg/L","16 mg/L","32 mg/L","2.0 mg/L"],0,"(8 + 30)/5.");
+Q(11,"h","In Streeter–Phelps, the critical point is where…",["the deficit is greatest and dD/dt = 0","BOD is zero","DO equals saturation","the river enters the sea"],0,"Deoxygenation equals reaeration there.");
+Q(11,"m","O'Connor–Dobbins predicts faster reaeration in…",["fast, shallow rivers","slow, deep rivers","frozen lakes","groundwater"],0,"kr = 3.93·u^0.5/H^1.5.");
+Q(11,"e","Most fish need dissolved oxygen of at least about…",["5 mg/L","0.5 mg/L","50 mg/L","15 mg/L"],0,"Below that, stress and kills occur.");
+Q(11,"m","Warmer river water makes an oxygen sag…",["worse","better","unchanged","disappear"],0,"Faster BOD exertion and lower saturation.");
+Q(11,"m","WHO guidance for wastewater irrigation is based on…",["a multi-barrier approach to reach a health target","zero treatment","banning all reuse","only chlorination"],0,"Treatment plus crop, application and exposure controls.");
+Q(11,"h","Doubling the solids content of sludge from 3% to 6%…",["halves its volume","doubles its volume","does not change its volume","quadruples its mass"],0,"V ∝ 1/Ps for the same dry mass.");
+
+const TOPICS=[null,{n:"Water Systems & Water Quality",s:"Water Quality",c:"#22B3D4"},{n:"Population & Water Demand",s:"Demand",c:"#3FA7C9"},{n:"Sources, Intakes & Wells",s:"Sources & Wells",c:"#4C8FB8"},{n:"Pipe Flow & Pumping",c:"#5B78A8"},{n:"Distribution & Storage",c:"#2E9C9A"},{n:"Coagulation, Flocculation & Sedimentation",s:"Coagulation & Settling",c:"#3BB273"},{n:"Filtration & Disinfection",c:"#7BD88F"},{n:"Wastewater Characteristics & Flows",s:"Wastewater & BOD",c:"#C9A13B"},{n:"Sewers & Stormwater",c:"#D98C3B"},{n:"Wastewater Treatment",c:"#B86B4B"},{n:"Sludge & Effluent Discharge",s:"Sludge & Discharge",c:"#8C6BB8"}];
+const ALL=TOPICS.slice(1).map((_,k)=>k+1),P2=n=>String(n).padStart(2,"0");
+const tName=t=>TOPICS[t].s||TOPICS[t].n,DIFF={e:"Easy",m:"Medium",h:"Hard"};
+const MODES={quick:{name:"Quick Quiz",n:10,min:0,desc:"Ten random questions, no timer."},standard:{name:"Standard Quiz",n:20,min:25,desc:"Twenty questions, 25-minute timer."},full:{name:"Full Examination",n:50,min:60,desc:"Fifty questions across all topics, 60 minutes."}};
+const LEVELS=[[90,"Distinction","An outstanding command of the material."],[75,"Very Good","A strong, well-grounded understanding."],[60,"Good","A solid foundation with some gaps to close."],[40,"Satisfactory","The basics are in place; focused review will lift your score."],[0,"Needs Review","Revisit the presentations and the explanations below, then try again."]];
+const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));const $=s=>document.querySelector(s),LET="ABCD";
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='quick',topics=new Set(ALL),diffs=new Set(['e','m','h']),run=null,tmr=null;
+function show(id){['home','quiz','result','review'].forEach(s=>$('#'+s).classList.toggle('hidden',s!=id));scrollTo(0,0)}
+$('#intro').textContent=`${QUESTIONS.length} questions across ${TOPICS.length-1} topics, each with an explanation. Choose a mode, the topics you want to practise and the difficulty.`;
+$('#modes').innerHTML=Object.entries(MODES).map(([k,m])=>`<button class="mode${k==mode?' on':''}" data-m="${k}"><span class="n">${m.n}</span><b>${m.name}</b><small>${m.desc}</small></button>`).join('');
+$('#modes').onclick=e=>{const b=e.target.closest('.mode');if(!b)return;mode=b.dataset.m;document.querySelectorAll('.mode').forEach(x=>x.classList.toggle('on',x==b));avail()};
+$('#topics').innerHTML=`<button class="chip on" data-t="all">All topics</button>`+TOPICS.slice(1).map((t,k)=>`<button class="chip on" data-t="${k+1}">${P2(k+1)} · ${tName(k+1)}</button>`).join('');
+$('#topics').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const t=b.dataset.t;if(t=='all'){topics=topics.size==ALL.length?new Set():new Set(ALL)}else{const n=+t;topics.has(n)?topics.delete(n):topics.add(n)}
+document.querySelectorAll('#topics .chip').forEach(c=>c.classList.toggle('on',c.dataset.t=='all'?topics.size==ALL.length:topics.has(+c.dataset.t)));avail()};
+$('#diffs').innerHTML=Object.entries(DIFF).map(([k,v])=>`<button class="chip on" data-d="${k}">${v}</button>`).join('');
+$('#diffs').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;const d=b.dataset.d;diffs.has(d)?diffs.delete(d):diffs.add(d);b.classList.toggle('on');avail()};
+const pool=()=>QUESTIONS.filter(q=>topics.has(q.t)&&diffs.has(q.d));
+function avail(){const n=pool().length,w=Math.min(n,MODES[mode].n);$('#avail').textContent=n?`${w} of ${n} matching questions will be used.`:'No questions match: choose at least one topic and difficulty.';$('#go').disabled=!n}avail();
+function pickBalanced(p,n){const by={};p.forEach(q=>(by[q.t]=by[q.t]||[]).push(q));Object.keys(by).forEach(k=>by[k]=shuffle(by[k]));const out=[];const keys=shuffle(Object.keys(by));while(out.length<n&&keys.some(k=>by[k].length))keys.forEach(k=>{if(out.length<n&&by[k].length)out.push(by[k].pop())});return shuffle(out)}
+$('#go').onclick=()=>{const qs=pickBalanced(pool(),MODES[mode].n).map(q=>{const order=shuffle([0,1,2,3]);return{...q,order}});run={qs,i:0,score:0,ans:[],end:MODES[mode].min?Date.now()+MODES[mode].min*60000:0};clearInterval(tmr);if(run.end)tmr=setInterval(clock,500);clock();show('quiz');draw()};
+function clock(){if(!run||!run.end){$('#tm').textContent='';return}const s=Math.max(0,Math.round((run.end-Date.now())/1000));$('#tm').textContent=`⏱ ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;if(!s){clearInterval(tmr);finish(true)}}
+function draw(){const q=run.qs[run.i];$('#qnum').textContent=`Question ${run.i+1} of ${run.qs.length}`;$('#pbar').style.width=(run.i/run.qs.length*100)+'%';$('#sc').textContent=run.score;
+$('#qmeta').innerHTML=`<span class="tag">${P2(q.t)} · ${esc(tName(q.t))}</span><span class="tag d-${q.d}">${DIFF[q.d]}</span>`;$('#qtext').textContent=q.q;
+$('#opts').innerHTML=q.order.map((o,k)=>`<button class="opt" data-o="${o}"><span class="L">${LET[k]}</span><span>${esc(q.o[o])}</span></button>`).join('');$('#ex').innerHTML='';$('#next').disabled=true;$('#next').textContent=run.i==run.qs.length-1?'See results →':'Next →'}
+function answer(o){const q=run.qs[run.i];if(run.ans[run.i]!=null)return;const ok=o==q.a;run.ans[run.i]=o;if(ok)run.score++;$('#sc').textContent=run.score;
+document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v==q.a)b.classList.add('ok');else if(v==o)b.classList.add('no')});
+$('#ex').innerHTML=`<div class="ex${ok?'':' bad'}"><b>${ok?'Correct!':'Not quite.'}</b> ${esc(q.x)}</div>`;$('#next').disabled=false;$('#next').focus()}
+$('#opts').onclick=e=>{const b=e.target.closest('.opt');if(b)answer(+b.dataset.o)};
+$('#next').onclick=()=>{if(run.i<run.qs.length-1){run.i++;draw()}else finish()};$('#quit').onclick=()=>finish();
+addEventListener('keydown',e=>{if($('#quiz').classList.contains('hidden'))return;const k=e.key.toUpperCase();let n=LET.indexOf(k);if(n<0&&/^[1-4]$/.test(k))n=+k-1;if(n>=0){const b=document.querySelectorAll('.opt')[n];if(b&&!b.disabled)b.click()}else if(e.key=='Enter'&&!$('#next').disabled&&document.activeElement.id!='next')$('#next').click()});
+function finish(timeout){clearInterval(tmr);const n=run.qs.length,done=run.ans.filter(x=>x!=null).length,p=Math.round(run.score/n*100),L=LEVELS.find(l=>p>=l[0]);
+const per={};run.qs.forEach((q,k)=>{per[q.t]=per[q.t]||[0,0];per[q.t][1]++;if(run.ans[k]==q.a)per[q.t][0]++});
+const wrong=run.qs.map((q,k)=>[q,run.ans[k]]).filter(([q,a])=>a!=q.a);
+$('#result').innerHTML=`<p class="kicker">${timeout?'Time is up · ':''}Your result</p><div class="ring" style="--p:${p}"><div><span><b>${p}%</b><small class="muted">${run.score} / ${n}</small></span></div></div><h2>${L[1]}</h2><p class="muted">${L[2]}${done<n?` You answered ${done} of ${n} questions.`:''}</p>
+<h2 style="text-align:left">By topic</h2><div class="bars">${Object.keys(per).sort().map(t=>`<div class="bar" style="--c:${TOPICS[t].c}"><span>${P2(t)} · ${esc(tName(t))}</span><span class="t"><i style="width:${per[t][0]/per[t][1]*100}%"></i></span><b>${per[t][0]}/${per[t][1]}</b></div>`).join('')}</div>
+<div class="start" style="justify-content:center"><button class="btn" onclick="$('#go').click()">Try again →</button><button class="btn ghost" onclick="show('home')">Change settings</button><a class="btn ghost" href="index.html#collection">Back to the units</a></div>
+${wrong.length?`<h2 style="text-align:left">Questions to review (${wrong.length})</h2><div class="wrong">${wrong.map(([q,a])=>`<div class="w"><p class="muted" style="font-size:.8rem">${P2(q.t)} · ${esc(tName(q.t))}</p><p><b>${esc(q.q)}</b></p>${a!=null?`<p>Your answer: <span style="color:#FF8F92">${esc(q.o[a])}</span></p>`:'<p class="muted">Not answered</p>'}<p>Correct: <span style="color:#5BE3A6">${esc(q.o[q.a])}</span></p><p class="muted">${esc(q.x)}</p></div>`).join('')}</div>`:''}`;show('result')}
+let rt=1;function review(){$('#rtopics').innerHTML=TOPICS.slice(1).map((t,k)=>`<button class="chip${rt==k+1?' on':''}" data-t="${k+1}">${P2(k+1)} · ${tName(k+1)}</button>`).join('');
+$('#rlist').innerHTML=QUESTIONS.filter(q=>q.t==rt).map((q,k)=>`<div class="rv"><p><span class="tag d-${q.d}">${DIFF[q.d]}</span> <b>${k+1}. ${esc(q.q)}</b></p><p style="color:#5BE3A6">✓ ${esc(q.o[q.a])}</p><p class="muted">${esc(q.x)}</p></div>`).join('')}
+$('#rtopics').onclick=e=>{const b=e.target.closest('.chip');if(b){rt=+b.dataset.t;review()}};
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{clearInterval(tmr);if(b.dataset.go=='review'){review();show('review')}else show('home')});
+</script>
+</body>
+</html>

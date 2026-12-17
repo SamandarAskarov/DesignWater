@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Water Lab · An Interactive Journey Through Water and Wastewater Systems Design</title>
+<meta name="claude:search" content="An interactive study website for a university course on the design of water and wastewater systems, with eleven slide presentations, live labs, a sixteen-tool step-by-step design calculator and a final quiz. Deep navy with aqua and green water accents. Also called a water supply and sewerage engineering course site or e-learning portal.">
+<meta name="description" content="Eleven interactive presentations on the design of water and wastewater systems, a step-by-step Water Design Studio and a final quiz. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0A1620;--ink2:#10222F;--ink3:#1A3446;--clay:#22B3D4;--clay2:#0A6680;--sand:#A6EEF5;--water:#7BD88F;--moss:#F6C453;--paper:#EAF3F6;--text:#0F2230;--muted:#8FB0BF;--h:"Space Grotesk",system-ui,sans-serif;--m:"JetBrains Mono",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(70px + env(safe-area-inset-top))}
+body{background:var(--ink);color:#E6F3F7;font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden;overflow-wrap:break-word}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+h1,h2,h3,.num{font-family:var(--h);line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(2rem,5.5vw,3.2rem)}
+.wrap{width:min(1160px,100% - 36px);margin:auto}
+section{padding:clamp(56px,9vw,104px) 0}
+.sub{color:var(--muted);margin:8px 0 36px}
+header{position:sticky;top:0;z-index:9;background:#0A1620f0;backdrop-filter:blur(8px);border-bottom:1px solid #22B3D433;padding-top:env(safe-area-inset-top)}
+nav{display:flex;align-items:center;justify-content:space-between;min-height:62px}
+.brand{font:700 1.15rem var(--h);text-decoration:none;color:var(--clay);display:flex;gap:10px;align-items:center}
+#menu{list-style:none;display:flex;gap:22px}
+#menu a{display:block;text-decoration:none;padding:10px 0;font-size:.92rem;border-bottom:2px solid transparent}
+#menu a.on,#menu a:hover{border-color:var(--clay)}
+#burger{display:none;background:none;border:1px solid var(--clay);color:var(--clay);width:46px;height:44px;font-size:1.3rem;border-radius:8px}
+#bar{position:absolute;left:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--clay),var(--sand),var(--water));width:0}
+.hero{position:relative;background:radial-gradient(circle at 80% 30%,#22B3D430,transparent 50%),radial-gradient(circle at 10% 90%,#7BD88F1c,transparent 45%),var(--ink);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;opacity:.7;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%2322B3D4' fill-opacity='.08'%3E%3Ccircle cx='12' cy='14' r='5'/%3E%3Ccircle cx='52' cy='30' r='3'/%3E%3Ccircle cx='75' cy='68' r='6'/%3E%3Ccircle cx='28' cy='60' r='2.5'/%3E%3Ccircle cx='62' cy='8' r='2'/%3E%3Ccircle cx='8' cy='82' r='3.5'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center;position:relative}
+.hero h1{font-size:clamp(3rem,9vw,6.2rem);margin:14px 0;animation:rise 1s both}
+.hero h1 span{background:linear-gradient(90deg,var(--clay),var(--sand) 55%,var(--water));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h2{color:var(--sand);font-size:clamp(1.4rem,3.6vw,2.1rem);font-weight:500}
+.hero p{margin-top:18px;max-width:58ch}
+.label{color:var(--moss);font-size:.8rem;letter-spacing:.12em;font-weight:600}
+.credit{color:#CFE6EE;font-size:.92rem;border-left:3px solid var(--water);padding-left:14px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{padding:13px 24px;border:1.5px solid var(--clay);text-decoration:none;font-weight:700;border-radius:10px;transition:.2s}
+.btn:hover{background:#22B3D422}.btn.fill{background:var(--clay);color:var(--ink)}.btn.fill:hover{background:var(--sand)}
+.art{width:100%;max-height:520px}
+.art .pulse{animation:pulse 3.2s ease-in-out infinite;transform-origin:250px 150px}.art .drop{animation:drop 3s linear infinite}.art .sink{animation:sink 6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.25;transform:scale(.96)}50%{opacity:.7;transform:scale(1.03)}}@keyframes drop{from{transform:translateX(-40px);opacity:0}20%{opacity:1}to{transform:translateX(160px);opacity:0}}@keyframes sink{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.light{background:var(--paper);color:var(--text)}.light .sub{color:#4B6878}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:22px}
+.card{background:#F8FCFD;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 #0001,0 12px 30px -18px #0F223066;transition:transform .25s,box-shadow .25s;border:1px solid #CFE3EA}
+.card:hover{transform:translateY(-4px);box-shadow:0 20px 40px -20px #0F223088}
+.card .pic{height:150px;display:grid;place-items:center;position:relative;overflow:hidden}
+.card .pic::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='46' viewBox='0 0 90 90'%3E%3Cg fill='%23fff' fill-opacity='.09'%3E%3Ccircle cx='12' cy='14' r='5'/%3E%3Ccircle cx='52' cy='30' r='3'/%3E%3Ccircle cx='75' cy='68' r='6'/%3E%3C/g%3E%3C/svg%3E")}
+.card .pic svg{width:110px;height:110px;position:relative;z-index:1}
+.card .body{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.card .num{font-size:1.6rem;color:var(--c);font-weight:700}
+.card small{display:block;color:#567585;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.card h3{font-size:1.35rem;margin:6px 0 8px}
+.card p{color:#3C5868;font-size:.95rem;flex:1}
+.card a{margin-top:16px;font-weight:700;text-decoration:none;color:var(--clay2)}.card a span{display:inline-block;transition:transform .2s}.card:hover a span{transform:translateX(4px)}
+.card.wide{grid-column:1/-1;flex-direction:row;background:var(--ink2);color:#E6F3F7;border:0}
+.card.wide .pic{height:auto;min-width:300px;flex:0 0 38%}.card.wide p{color:#BCD6E0}.card.wide small{color:var(--moss)}.card.wide a{color:var(--sand)}.card.wide .num{color:var(--water)}
+.tools{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:82%;position:relative;z-index:1}.tools i{font:600 .68rem var(--m);font-style:normal;padding:8px 6px;border-radius:8px;background:#ffffff10;border:1px solid #22B3D455;text-align:center;color:#A6EEF5}
+.qcta{background:linear-gradient(135deg,var(--ink2),var(--ink))}
+.box{display:grid;grid-template-columns:auto 1fr auto;gap:30px;align-items:center;border:1px solid #22B3D455;border-radius:20px;padding:clamp(24px,4vw,44px);background:#ffffff06}
+.seal{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:700 2.6rem var(--h);color:var(--ink);background:conic-gradient(var(--clay),var(--sand),var(--water),var(--moss),var(--clay))}
+.box ul{list-style:none;display:flex;gap:28px;flex-wrap:wrap;margin-top:6px}.box li{color:var(--muted);font-size:.9rem}.box li b{display:block;font:700 1.8rem var(--h);color:#fff}
+.path{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;counter-reset:s}
+.path li{position:relative;padding:18px 16px;border-radius:14px;background:#ffffff08;border:1px solid #22B3D433}
+.path li::before{counter-increment:s;content:"0" counter(s);font:700 .8rem var(--m);color:var(--water)}
+.path b{display:block;font:600 1.1rem var(--h);margin:4px 0}.path span{color:var(--muted);font-size:.86rem}.path a{display:block;margin-top:8px;color:var(--sand);font-size:.86rem;text-decoration:none}.path a:hover{text-decoration:underline}
+.stats{background:var(--clay);color:var(--ink)}.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:44px 0}.stats b{display:block;font:700 2.6rem var(--h)}.stats div{font-size:.92rem;font-weight:500}
+.topics{columns:2 380px;column-gap:28px;list-style:none;counter-reset:t}.topics li{break-inside:avoid;display:flex;gap:12px;align-items:baseline;padding:9px 0;border-bottom:1px solid #C6DCE4}.topics li::before{counter-increment:t;content:counter(t,decimal-leading-zero);font:700 .78rem var(--m);color:var(--clay2);min-width:22px}.topics a{text-decoration:none;flex:1}.topics a:hover{color:var(--clay2)}.topics em{font-style:normal;font-size:.75rem;color:#567585;white-space:nowrap}
+.about p{max-width:72ch;margin-bottom:14px;font-size:1.05rem}
+.panel{border:1px solid #22B3D455;border-radius:20px;padding:clamp(24px,4vw,48px);background:linear-gradient(135deg,#10222F,#0A1620)}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:26px 0}
+dt{color:var(--moss);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}dd{font:600 1.35rem var(--h);margin-top:4px}dd small{display:block;font:400 .9rem Inter;color:var(--muted)}
+footer{text-align:center;padding:44px 18px;color:var(--muted);border-top:1px solid #22B3D433;font-size:.92rem}footer strong{color:var(--clay);font-family:var(--h);letter-spacing:.06em}footer a{color:var(--sand)}
+.js .rv{opacity:0;transform:translateY(26px)}.rv.in{opacity:1;transform:none;transition:opacity .7s,transform .7s}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.art{max-height:300px}#burger{display:block}#menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--ink);padding:8px 18px 18px;border-bottom:1px solid #22B3D455}#menu.open{display:flex}.box{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr 1fr}.card.wide{flex-direction:column}.card.wide .pic{min-width:0;height:200px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script>document.documentElement.className='js'</script>
+<header id="top"><nav class="wrap" aria-label="Main">
+<a class="brand" href="#home"><svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6C23 19 15 29 15 39a17 17 0 0 0 34 0c0-10-8-20-17-33z" fill="#22B3D4"/><path d="M23 41q4.5-4 9 0t9 0" fill="none" stroke="#A6EEF5" stroke-width="3.5" stroke-linecap="round"/></svg>The Water Lab</a>
+<button id="burger" aria-expanded="false" aria-controls="menu" aria-label="Toggle menu">☰</button>
+<ul id="menu"><li><a href="#home">Home</a></li><li><a href="#collection">The Collection</a></li><li><a href="design-studio.html">Design Studio</a></li><li><a href="#journey">Learning Path</a></li><li><a href="#criteria">Design Criteria</a></li><li><a href="#about">About</a></li><li><a href="#credits">Academic Credits</a></li></ul>
+</nav><div id="bar"></div></header>
+
+<main>
+<section class="hero" id="home"><div class="wrap">
+<div><div class="label">UNIVERSITY WATER &amp; WASTEWATER DESIGN PROJECT · RETAKE COURSE</div>
+<h1>THE <span>WATER</span> LAB</h1><h2>An Interactive Journey from Source to River</h2>
+<p>Eleven academic presentations that follow water through a city: forecasting demand, abstracting and pumping it, treating and distributing it, then collecting, treating and returning it safely to the river, with live laboratories, a sixteen-tool design studio and a final quiz.</p>
+<p class="credit"><strong>Prepared by Askarov Samandar · C204 Group</strong><br>An academic presentation collection prepared by Askarov Samandar, C204 Group, for the Retake Course in Design of Water and Wastewater Systems under the guidance of Professor Chang Hwan Park.</p>
+<div class="btns"><a class="btn fill" href="#collection">Explore the Lab</a><a class="btn" href="design-studio.html">Open the Design Studio</a><a class="btn" href="#credits">About This Project</a></div></div>
+<svg class="art" viewBox="0 0 520 470" role="img" aria-label="Illustration of a river, treatment plant, water tower and city">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A3446"/><stop offset="1" stop-color="#0A1620"/></linearGradient><linearGradient id="riv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22B3D4"/><stop offset="1" stop-color="#7BD88F"/></linearGradient></defs>
+<rect x="10" y="10" width="500" height="450" rx="28" fill="url(#sky)" stroke="#22B3D455"/>
+<circle class="pulse" cx="420" cy="80" r="34" fill="#F6C453" opacity=".5"/><circle cx="420" cy="80" r="20" fill="#F6C453"/>
+<g fill="#10222F" stroke="#22B3D4" stroke-width="2"><rect x="280" y="150" width="34" height="120"/><rect x="320" y="120" width="44" height="150"/><rect x="370" y="170" width="30" height="100"/><rect x="406" y="140" width="40" height="130"/><rect x="452" y="190" width="30" height="80"/></g>
+<g fill="#A6EEF5" opacity=".7"><rect x="328" y="132" width="8" height="8"/><rect x="346" y="132" width="8" height="8"/><rect x="328" y="152" width="8" height="8"/><rect x="346" y="172" width="8" height="8"/><rect x="414" y="152" width="8" height="8"/><rect x="430" y="172" width="8" height="8"/><rect x="288" y="166" width="8" height="8"/><rect x="414" y="192" width="8" height="8"/></g>
+<g stroke="#A6EEF5" stroke-width="3" fill="none"><path d="M200 270V150"/><path d="M180 270l20-60 20 60"/></g><ellipse cx="200" cy="140" rx="34" ry="22" fill="#22B3D4"/><path d="M168 140h64" stroke="#0A1620" stroke-width="2"/><text x="200" y="146" font-family="Space Grotesk" font-size="11" fill="#0A1620" text-anchor="middle" font-weight="700">H₂O</text>
+<g fill="#10222F" stroke="#7BD88F" stroke-width="2"><rect x="40" y="220" width="56" height="50" rx="4"/><rect x="104" y="230" width="56" height="40" rx="4"/></g><path d="M44 234h48M108 244h48" stroke="#22B3D4" stroke-width="5" opacity=".7"/>
+<path d="M20 270H500" stroke="#3B5566" stroke-width="3"/><rect x="20" y="272" width="480" height="70" fill="#1A3446" opacity=".6"/>
+<g stroke="#22B3D4" stroke-width="5" fill="none" stroke-linecap="round"><path d="M68 270v20H200v-20"/><path d="M200 290h100V270"/></g>
+<g stroke="#7BD88F" stroke-width="5" fill="none" stroke-linecap="round" opacity=".85"><path d="M440 270v50H150v60"/></g>
+<g class="sink" fill="#10222F" stroke="#7BD88F" stroke-width="2"><circle cx="150" cy="392" r="26"/><circle cx="214" cy="392" r="20"/></g><path d="M136 392q14-8 28 0" stroke="#7BD88F" stroke-width="3" fill="none"/>
+<path d="M10 430q60-18 125 0t125 0 125 0 125 0V460H10z" fill="url(#riv)" opacity=".75"/><path d="M234 392h40v38" stroke="#7BD88F" stroke-width="4" fill="none"/>
+<g class="drop" fill="#A6EEF5"><circle cx="90" cy="290" r="4"/><circle cx="130" cy="290" r="3"/></g><g class="drop" style="animation-delay:1.4s" fill="#A6EEF5"><circle cx="230" cy="290" r="4"/></g><g class="drop" style="animation-delay:.7s" fill="#7BD88F"><circle cx="300" cy="320" r="4"/></g>
+<g font-family="Inter" font-size="11" fill="#8FB0BF"><text x="40" y="212">treatment</text><text x="176" y="105">storage</text><text x="336" y="110">city</text><text x="246" y="390">WWTP</text><text x="300" y="452" fill="#0A1620">river</text></g>
+</svg>
+</div></section>
+
+<section class="light" id="collection"><div class="wrap">
+<h2>Explore the Collection</h2><p class="sub">Eleven units. One journey from the river to the tap and back again.</p>
+<div class="grid" id="cards"></div></div></section>
+
+<section class="qcta" aria-labelledby="quiz-title"><div class="wrap">
+<div class="box rv"><div class="seal" aria-hidden="true">?</div>
+<div><span class="label">INTERACTIVE LEARNING · AFTER THE PRESENTATIONS</span>
+<h2 id="quiz-title">Ultimate Water &amp; Wastewater Quiz</h2>
+<p class="sub" style="margin-bottom:10px">Test your knowledge across all eleven units, with an explanation for every answer.</p>
+<ul><li><b>132</b>questions</li><li><b>11</b>topics</li><li><b>3</b>quiz modes</li></ul></div>
+<div class="btns"><a class="btn fill" href="water-quiz.html">Start the Quiz <span>→</span></a></div></div></div></section>
+
+<section id="journey"><div class="wrap">
+<h2>The Path of the Water</h2><p class="sub">Each step builds on the one before. Follow the water, or jump to any unit.</p>
+<ol class="path">
+<li class="rv"><b>Foundations</b><span>Systems and quality targets</span><a href="1-introduction-and-water-quality.html">01 · Water quality</a></li>
+<li class="rv"><b>Demand</b><span>How much, and when</span><a href="2-population-and-water-demand.html">02 · Population &amp; demand</a></li>
+<li class="rv"><b>Source</b><span>Rivers, reservoirs, wells</span><a href="3-water-sources-intakes-and-wells.html">03 · Sources &amp; wells</a></li>
+<li class="rv"><b>Transport</b><span>Pipes, pumps, networks</span><a href="4-pipe-flow-and-pumping.html">04 · Pipe flow &amp; pumps</a><a href="5-distribution-networks-and-storage.html">05 · Networks &amp; storage</a></li>
+<li class="rv"><b>Treatment</b><span>Clean enough to drink</span><a href="6-coagulation-flocculation-sedimentation.html">06 · Coagulation &amp; settling</a><a href="7-filtration-and-disinfection.html">07 · Filtration &amp; disinfection</a></li>
+<li class="rv"><b>Collection</b><span>Used water and rain</span><a href="8-wastewater-characteristics-and-flows.html">08 · Wastewater &amp; BOD</a><a href="9-sewers-and-stormwater.html">09 · Sewers &amp; storm</a></li>
+<li class="rv"><b>Return</b><span>Clean enough for the river</span><a href="10-wastewater-treatment-processes.html">10 · Treatment processes</a><a href="11-sludge-and-effluent-discharge.html">11 · Sludge &amp; discharge</a></li>
+</ol></div></section>
+
+<div class="stats"><div class="wrap">
+<div><b data-n="11">11</b>Academic Presentations</div>
+<div><b data-n="16">16</b>Design Tools with Full Working</div>
+<div><b data-n="132">132</b>Quiz Questions</div>
+<div><b data-n="13">13</b>Interactive Laboratories</div>
+</div></div>
+
+<section class="light" id="criteria"><div class="wrap">
+<h2>Design Criteria at a Glance</h2><p class="sub">The typical values used throughout the course, each linked to the unit that explains it. Always check the standard that governs your project.</p>
+<ol class="topics" id="tlist"></ol></div></section>
+
+<section class="about" id="about"><div class="wrap">
+<h2>About This Academic Project</h2><br>
+<p>This digital laboratory brings together eleven university-level presentations for the course Design of Water and Wastewater Systems: water quality and standards, population and demand forecasting, sources and wells, pipe hydraulics and pumping, distribution networks and storage, coagulation, flocculation and sedimentation, filtration and disinfection, wastewater characteristics, sewers and stormwater, wastewater treatment, and sludge treatment with effluent discharge.</p>
+<p>The content follows the standard textbooks of the field (Davis; Viessman and Hammer; Metcalf &amp; Eddy; MWH) together with the WHO drinking-water guidelines, the EU Urban Waste Water Treatment Directive and the Ten States Standards. Every unit ends with an interactive laboratory: a population forecaster, a cone-of-depression explorer, a pump operating-point finder, a step-by-step Hardy Cross network, a storage mass diagram, an ideal settling basin, a breakpoint chlorination curve, a BOD curve, a partly full sewer, an activated sludge designer and a river oxygen sag. The <a href="design-studio.html" style="color:var(--sand)">Water Design Studio</a> solves sixteen kinds of design problems step by step.</p>
+</div></section>
+
+<section id="credits"><div class="wrap panel">
+<h2>Academic Credits</h2>
+<dl>
+<div><dt>Prepared by</dt><dd>Askarov Samandar<small>C204 Group Student</small></dd></div>
+<div><dt>Course</dt><dd>Design of Water and Wastewater Systems<small>Prepared as part of the Retake Course.</small></dd></div>
+<div><dt>Prepared for</dt><dd>Professor Chang Hwan Park<small>Ajou University in Tashkent</small></dd></div>
+</dl>
+<p>Prepared with academic respect and appreciation for Professor Chang Hwan Park.</p>
+</div></section>
+</main>
+
+<footer><strong>THE WATER LAB</strong><br>An Academic Water and Wastewater Design Presentation Collection<br>Prepared by Askarov Samandar · C204 Group<br>Prepared for Professor Chang Hwan Park<br>Retake Course<br>© 2026 · Academic Project<br><a href="#top">Back to Top ↑</a></footer>
+
+<script>
+const $=s=>document.querySelectorAll(s),m=menu,b=burger;
+const L=[
+{file:"1-introduction-and-water-quality.html",title:"Water Systems & Water Quality",unit:"Unit 1",tag:"Foundations",color:"#1F8FB0",desc:"The urban water cycle, components of supply and sewerage systems, physical, chemical and biological quality, WHO guideline values, effluent limits and the design period."},
+{file:"2-population-and-water-demand.html",title:"Population Forecasting & Water Demand",unit:"Unit 2",tag:"Design Flows",color:"#2A7FA8",desc:"Arithmetic, geometric and incremental-increase forecasts, per-capita demand, daily and hourly variation, peak factors and fire flow, with a live forecast lab."},
+{file:"3-water-sources-intakes-and-wells.html",title:"Water Sources, Intakes & Wells",unit:"Unit 3",tag:"Source Works",color:"#3A6E9C",desc:"Safe yield, the mass-curve method, river and reservoir intakes, aquifers, Darcy's law, Thiem well hydraulics and well construction, with a cone-of-depression lab."},
+{file:"4-pipe-flow-and-pumping.html",title:"Pipe Flow, Head Loss & Pumping",unit:"Unit 4",tag:"Hydraulics",color:"#48608F",desc:"Energy and hydraulic grade lines, Darcy–Weisbach, Swamee–Jain, Hazen–Williams, minor losses, pump and system curves, affinity laws, NPSH and water hammer."},
+{file:"5-distribution-networks-and-storage.html",title:"Distribution Networks & Storage",unit:"Unit 5",tag:"Distribution",color:"#1E8A86",desc:"Network layouts, pressure and velocity criteria, equivalent pipes, the Hardy Cross method step by step, computer models, and sizing service reservoirs."},
+{file:"6-coagulation-flocculation-sedimentation.html",title:"Coagulation, Flocculation & Sedimentation",unit:"Unit 6",tag:"Water Treatment I",color:"#2E9A62",desc:"Colloid stability, coagulants and alkalinity, the jar test, velocity gradient G, Stokes' law, the ideal settling basin and clarifier design, with a basin lab."},
+{file:"7-filtration-and-disinfection.html",title:"Filtration & Disinfection",unit:"Unit 7",tag:"Water Treatment II",color:"#4E9A3E",desc:"Filtration mechanisms, rapid gravity filter design and backwash, membranes, disinfectants compared, chlorine chemistry, breakpoint, CT and by-products."},
+{file:"8-wastewater-characteristics-and-flows.html",title:"Wastewater Characteristics & Flows",unit:"Unit 8",tag:"Used Water",color:"#A8862E",desc:"Wastewater sources, peaking factors and infiltration, solids, BOD kinetics and the BOD test, COD, nitrogen and phosphorus, with a BOD curve lab."},
+{file:"9-sewers-and-stormwater.html",title:"Sewer Systems & Stormwater Drainage",unit:"Unit 9",tag:"Collection",color:"#B8702E",desc:"Separate and combined sewers, Manning's equation, partly full pipes, design criteria, sulfide corrosion, lift stations, the rational method and sustainable drainage."},
+{file:"10-wastewater-treatment-processes.html",title:"Wastewater Treatment Processes",unit:"Unit 10",tag:"Wastewater Treatment",color:"#A0583E",desc:"Screens and grit, primary clarifiers, Monod kinetics, activated sludge design equations, process variants, clarifiers and nutrient removal, with a design lab."},
+{file:"11-sludge-and-effluent-discharge.html",title:"Sludge Treatment & Effluent Discharge",unit:"Unit 11",tag:"Closing the Loop",color:"#6E5A9E",desc:"Sludge quantities, thickening, anaerobic digestion and biogas, dewatering, outfall mixing, the Streeter–Phelps oxygen sag and wastewater reuse."}];
+const IC=[
+'<path d="M50 12C40 28 30 40 30 54a20 20 0 0 0 40 0c0-14-10-26-20-42z" fill="#fff"/><path d="M38 56q6-5 12 0t12 0" stroke="#22B3D4" stroke-width="4" fill="none"/>',
+'<g fill="#fff"><circle cx="30" cy="34" r="8"/><circle cx="52" cy="30" r="9"/><circle cx="74" cy="36" r="7"/><path d="M18 70q12-24 24 0zM40 70q12-28 24 0zM62 70q12-22 22 0z"/></g><path d="M14 84h72" stroke="#A6EEF5" stroke-width="4"/>',
+'<path d="M10 40h80" stroke="#A6EEF5" stroke-width="3" stroke-dasharray="6 4"/><path d="M14 40q36 40 72 0" stroke="#fff" stroke-width="4" fill="none"/><rect x="46" y="18" width="8" height="66" fill="#fff"/>',
+'<circle cx="38" cy="50" r="22" fill="none" stroke="#fff" stroke-width="5"/><path d="M38 50l14-14" stroke="#fff" stroke-width="5"/><path d="M60 50h30" stroke="#A6EEF5" stroke-width="10"/><path d="M38 72v14h-14" stroke="#fff" stroke-width="5" fill="none"/>',
+'<path d="M20 25h60v50H20zM20 50h60M50 25v50" stroke="#fff" stroke-width="5" fill="none"/><g fill="#A6EEF5"><circle cx="20" cy="25" r="6"/><circle cx="80" cy="25" r="6"/><circle cx="50" cy="50" r="6"/><circle cx="20" cy="75" r="6"/><circle cx="80" cy="75" r="6"/></g>',
+'<rect x="14" y="24" width="72" height="52" rx="4" fill="none" stroke="#fff" stroke-width="4"/><g fill="#A6EEF5"><circle cx="30" cy="36" r="4"/><circle cx="44" cy="46" r="5"/><circle cx="58" cy="56" r="6"/><circle cx="72" cy="66" r="7"/></g>',
+'<rect x="22" y="16" width="56" height="70" rx="4" fill="none" stroke="#fff" stroke-width="4"/><rect x="26" y="40" width="48" height="14" fill="#2B2B2B" opacity=".6"/><rect x="26" y="54" width="48" height="16" fill="#E8D3A3"/><rect x="26" y="70" width="48" height="12" fill="#A6EEF5"/><path d="M50 4v14" stroke="#fff" stroke-width="4"/>',
+'<path d="M16 80C30 80 30 30 50 26s36 2 36 2" stroke="#fff" stroke-width="5" fill="none"/><path d="M14 86h74M14 86V14" stroke="#A6EEF5" stroke-width="3"/>',
+'<circle cx="50" cy="50" r="32" fill="none" stroke="#fff" stroke-width="6"/><path d="M22 64a32 32 0 0 0 56 0z" fill="#A6EEF5"/>',
+'<rect x="10" y="38" width="44" height="34" rx="4" fill="none" stroke="#fff" stroke-width="4"/><path d="M60 38h30l-10 34H70z" fill="none" stroke="#fff" stroke-width="4"/><g fill="#A6EEF5"><circle cx="24" cy="60" r="3"/><circle cx="34" cy="52" r="4"/><circle cx="44" cy="62" r="3"/></g><path d="M74 72v12H30V74" stroke="#A6EEF5" stroke-width="3" fill="none"/>',
+'<path d="M10 70q20-10 40 0t40 0" stroke="#A6EEF5" stroke-width="5" fill="none"/><path d="M12 24C30 24 36 56 50 56s22-22 38-26" stroke="#fff" stroke-width="5" fill="none"/>'];
+cards.innerHTML=L.map((d,k)=>`<article class="card rv" style="--c:${d.color}"><div class="pic" style="background:linear-gradient(135deg,${d.color},#0A1620)"><svg viewBox="0 0 100 100" aria-hidden="true">${IC[k]}</svg></div><div class="body"><span class="num">${d.unit}</span><small>${d.tag}</small><h3>${d.title}</h3><p>${d.desc}</p><a href="${d.file}">Explore Presentation <span>→</span></a></div></article>`).join('')+
+`<article class="card wide rv"><div class="pic" style="background:radial-gradient(circle at 30% 30%,#1A3446,#0A1620)"><div class="tools" aria-hidden="true">${['P(t)','Q·PHF','h<sub>f</sub>','ΔQ','V<sub>eq</sub>','s<sub>w</sub>','G·t','v₀','N·A','CT','BOD₅','d/D','C·i·A','θc','CH₄','DO<sub>min</sub>'].map(x=>'<i>'+x+'</i>').join('')}</div></div><div class="body"><span class="num">🧮</span><small>Problem Solver</small><h3>The Water Design Studio</h3><p>Sixteen tools with full step-by-step working: population forecast, design and fire flows, pipe head loss and pump power, a Hardy Cross network solver with a drawing, service reservoir sizing, Thiem wells, rapid mix and flocculation, clarifiers, rapid filters, chlorination and CT, BOD, sanitary sewers, storm drains, activated sludge, sludge digestion and the river oxygen sag. Copy or print any solution.</p><a href="design-studio.html">Open the Design Studio <span>→</span></a></div></article>`;
+const TP=[['Per-capita municipal demand: about 200–400 L/c·d; max day 1.2–2.0 × average, peak hour 1.5–3.0 ×',1],['Fire flow F = 220·C·√A L/min for 2–4 h; residual pressure ≥ 140 kPa',1],['Intake screen velocity ≤ 0.15 m/s; at least two intake units',2],['Main velocities 0.6–1.5 m/s (≤ 3 m/s in a fire); Hazen–Williams C 100–150',3],['Normal network pressure about 410–550 kPa, never below 140 kPa',4],['Equalising storage about 15–25% of the maximum day',4],['Rapid mix G 600–1000 s⁻¹ for 10–60 s; flocculation G 20–80 s⁻¹, ≥ 30 min, Gt 10⁴–10⁵',5],['Water clarifiers: overflow 1.0–2.5 m/h, detention ≥ 4 h, weir ≤ 250 m³/m·d',5],['Rapid filters: sand ≈ 5 m/h, dual media ≈ 10–12 m/h; backwash 35–55 m/h for 10–15 min',6],['Free chlorine ≥ 0.5 mg/L after 30 min at pH &lt; 8; ≥ 0.2 mg/L at the tap',6],['Domestic sewage ≈ 70–80% of water use; Harmon PF = 1 + 14/(4 + √P)',7],['Medium-strength sewage: BOD₅ ≈ 200, COD ≈ 450, TSS ≈ 210 mg/L; 1 PE = 60 g BOD₅/d',7],['Sanitary sewers: D ≥ 200 mm, V ≥ 0.6 m/s, manholes ≤ 120–150 m apart',8],['Rational method Q = C·i·A/360 (m³/s, mm/h, ha) for areas up to ≈ 80 ha',8],['Primary clarifiers: 30–50 m³/m²·d average, 1.5–2.5 h',9],['Conventional activated sludge: θc 3–15 d, θ 4–8 h, F/M 0.2–0.4 d⁻¹, MLSS 1 500–3 000 mg/L',9],['Secondary clarifiers: 16–28 m³/m²·d average; solids loading 4–6 kg/m²·h',9],['Effluent (EU): BOD₅ 25, COD 125, TSS 35 mg/L',9],['Mesophilic digestion 30–38 °C, SRT 15–30 d, 40–60% VS destroyed, biogas 60–70% CH₄',10],['River dissolved oxygen ≥ 5 mg/L for most fish; Streeter–Phelps critical point',10]];
+tlist.innerHTML=TP.map(t=>`<li><a href="${L[t[1]].file}">${t[0]}</a><em>${L[t[1]].unit}</em></li>`).join('');
+const shut=()=>{m.classList.remove('open');b.setAttribute('aria-expanded','false')};
+b.onclick=()=>b.setAttribute('aria-expanded',m.classList.toggle('open'));
+m.onclick=e=>{if(e.target.closest('a'))shut()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&m.classList.contains('open')){shut();b.focus()}});
+const spy=()=>{bar.style.width=scrollY/(document.documentElement.scrollHeight-innerHeight)*100+'%';
+ let id='home';$('section[id]').forEach(s=>{if(s.getBoundingClientRect().top<innerHeight*.4)id=s.id});
+ $('#menu a').forEach(a=>{const on=a.hash==='#'+id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})};
+addEventListener('scroll',spy,{passive:true});spy();
+if('IntersectionObserver'in window){
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;io.unobserve(t);
+  if(t.classList.contains('rv')){t.classList.add('in');setTimeout(()=>t.classList.remove('rv','in'),700)}
+  else if(t.dataset.n&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const N=+t.dataset.n,st=Math.max(1,Math.round(N/25));let n=0;const i=setInterval(()=>{n=Math.min(N,n+st);t.textContent=n;if(n>=N)clearInterval(i)},50)}}));
+ $('.rv,[data-n]').forEach(x=>io.observe(x));
+}else $('.rv').forEach(x=>x.classList.remove('rv'));
+</script>
+</body>
+</html>

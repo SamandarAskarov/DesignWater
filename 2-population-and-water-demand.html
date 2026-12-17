@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Population Forecasting & Water Demand – Design of Water and Wastewater Systems, Unit 2 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Population Forecasting & Water Demand. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 2 · Design flows</p>
+<h1>Population Forecasting &amp; Water Demand</h1>
+<p class="sub">How many people, using how much water, at what hour of what day: the numbers that size every pipe, pump and tank.</p>
+<div class="wave"></div>
+<p>The design period, arithmetic, geometric, incremental-increase and logistic forecasts, components of water use, per-capita demand, daily and hourly variation, peak factors, fire flow and the design flow for each part of the system.<br><span class="cap">Прогноз населения и водопотребление · Aholi prognozi va suv iste'moli</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="The design flow"><div class="in"><span class="tag">Idea</span><h2>Every design starts with a flow</h2>
+<span class="eq"><b>Design flow</b> = future population × per-capita demand × peak factor (+ fire flow where needed)</span>
+<div class="g"><div class="c"><h3>1. Future population</h3><p>Forecast to the end of the design period from census records and planning data.</p></div><div class="c wt"><h3>2. Per-capita demand</h3><p>Litres per person per day (L/c·d) for all uses, including losses.</p></div><div class="c ms"><h3>3. Variation</h3><p>Use is not constant: summer days and morning hours are far above the average.</p></div></div>
+<p>An error of 20% in the population passes straight into every pipe diameter and tank volume, so forecasts are made with several methods and compared.</p></div></section>
+
+<section class="slide d" data-t="Forecast methods"><div class="in"><span class="tag">Methods</span><h2>Mathematical population forecasts</h2>
+<div class="tw"><table class="t"><tr><th>Method</th><th>Assumption</th><th>Formula</th><th>Suits</th></tr>
+<tr><td><b>Arithmetic</b></td><td>constant increase per year</td><td class="f">P<sub>t</sub> = P<sub>0</sub> + k<sub>a</sub>·t,&nbsp; k<sub>a</sub> = ΔP/Δt</td><td>old, slowly growing cities</td></tr>
+<tr><td><b>Geometric</b></td><td>constant percentage growth</td><td class="f">P<sub>t</sub> = P<sub>0</sub>·e<sup>k<sub>g</sub>t</sup>,&nbsp; k<sub>g</sub> = (ln P<sub>2</sub> − ln P<sub>1</sub>)/Δt</td><td>young, fast-growing cities</td></tr>
+<tr><td><b>Incremental increase</b></td><td>the increase itself grows steadily</td><td class="f">P<sub>n</sub> = P<sub>0</sub> + n·x̄ + n(n+1)/2·ȳ</td><td>average cities (a middle estimate)</td></tr>
+<tr><td><b>Logistic</b></td><td>growth slows towards a saturation P<sub>s</sub></td><td class="f">P<sub>t</sub> = P<sub>s</sub> / (1 + m·e<sup>−kt</sup>)</td><td>large cities near their limit</td></tr></table></div>
+<p class="cap">x̄ = mean increase per decade, ȳ = mean of the changes in that increase, n = number of decades ahead. Other methods: graphical comparison with similar cities, ratio to a region, and land-use (zoning) density.</p></div></section>
+
+<section class="slide l" data-t="Worked forecast"><div class="in"><span class="tag">Worked example</span><h2>Forecast the population for 2040</h2>
+<div class="tw"><table class="t"><tr><th>Year</th><td>1980</td><td>1990</td><td>2000</td><td>2010</td><td>2020</td></tr><tr><th>Population</th><td>45 000</td><td>52 000</td><td>61 000</td><td>70 500</td><td>81 000</td></tr><tr><th>Increase x</th><td></td><td>7 000</td><td>9 000</td><td>9 500</td><td>10 500</td></tr><tr><th>Change y</th><td></td><td></td><td>+2 000</td><td>+500</td><td>+1 000</td></tr></table></div>
+<div class="g"><div class="c"><h3>Arithmetic</h3><p class="f">k<sub>a</sub> = (81 000 − 45 000)/40 = 900 /yr<br>P<sub>2040</sub> = 81 000 + 900 × 20 = <b>99 000</b></p></div>
+<div class="c wt"><h3>Geometric</h3><p class="f">k<sub>g</sub> = ln(81 000/45 000)/40 = 0.01469 /yr<br>P<sub>2040</sub> = 81 000·e<sup>0.2939</sup> = <b>108 700</b></p></div>
+<div class="c ms"><h3>Incremental increase</h3><p class="f">x̄ = 9 000, ȳ = 1 167, n = 2<br>P<sub>2040</sub> = 81 000 + 18 000 + 3 × 1 167 = <b>102 500</b></p></div></div>
+<p>The engineer reports the range (99 000–108 700) and usually adopts a value near the middle unless planning data favour one trend.</p></div></section>
+
+<section class="slide d" data-t="Water use"><div class="in"><span class="tag">Demand</span><h2>Where the water goes</h2>
+<div class="bars" id="use"></div>
+<div class="g2"><div class="c"><h3>Factors that raise per-capita demand</h3><ul><li>Hot, dry climate and garden irrigation</li><li>Higher income, more appliances</li><li>Flat-rate billing instead of meters</li><li>High pressure, which raises leakage</li><li>Large industrial or commercial share</li></ul></div>
+<div class="c wt"><h3>Typical totals</h3><p>Domestic use alone is often <b>100–250 L/c·d</b>. Adding commercial, public and industrial use plus losses gives municipal totals of roughly <b>200–400 L/c·d</b> or more. Use local metered records whenever they exist.</p></div></div>
+<p class="cap">Bars show an illustrative split of municipal water use; real splits vary widely from city to city.</p></div></section>
+
+<section class="slide l" data-t="Variation"><div class="in"><span class="tag">Variation</span><h2>Demand changes by season, day and hour</h2>
+<svg class="lab" viewBox="0 0 760 240" aria-label="Typical diurnal demand curve"><path d="M50 200H740M50 200V20" stroke="#567585"/><path id="dcurve" fill="none" stroke="#0A6680" stroke-width="3"/><path d="M50 120H740" stroke="#E5604D" stroke-dasharray="6 5"/><text x="742" y="116" text-anchor="end" fill="#B3362A" font-size="12">average = 1.0</text><g id="dtx" font-size="11" fill="#4B6878"></g></svg>
+<div class="tw"><table class="t"><tr><th>Ratio to the annual average day</th><th>Typical range</th><th>Used for</th></tr>
+<tr><td>Maximum day (MDF)</td><td class="f">1.2 – 2.0</td><td>source, transmission, treatment plant</td></tr>
+<tr><td>Peak hour (PHF)</td><td class="f">1.5 – 3.0 (higher in small towns)</td><td>distribution mains, service pumps</td></tr>
+<tr><td>Minimum hour</td><td class="f">0.2 – 0.5</td><td>low-flow checks, water age</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Fire flow"><div class="in"><span class="tag">Fire demand</span><h2>Fire flow</h2>
+<p>Fire flow is small over a year but very large for a few hours, so it often sets the size of mains and storage in small towns. The Insurance Services Office formula (SI form):</p>
+<span class="eq"><b>F = 220 · C · √A</b> &nbsp; F in L/min, A = total floor area (m²)</span>
+<div class="tw"><table class="t"><tr><th>Construction</th><th>C</th></tr><tr><td>Wood frame</td><td>1.5</td></tr><tr><td>Ordinary (brick walls, wood floors)</td><td>1.0</td></tr><tr><td>Non-combustible</td><td>0.8</td></tr><tr><td>Fire-resistive</td><td>0.6</td></tr></table></div>
+<p>Required durations rise with the flow: about <b>2 h</b> up to roughly 9 500 L/min, <b>3 h</b> up to about 13 000 L/min, and <b>4 h</b> above. Residual pressure during the fire must stay at least <b>140 kPa</b> (20 psi).</p></div></section>
+
+<section class="slide l" data-t="Design flows"><div class="in"><span class="tag">Rule set</span><h2>Which flow sizes which component</h2>
+<div class="tw"><table class="t"><tr><th>Component</th><th>Design flow</th></tr>
+<tr><td>Source, intake, raw water main</td><td>maximum day (sometimes × 1.1–1.25 for losses and growth)</td></tr>
+<tr><td>Water treatment plant</td><td>maximum day</td></tr>
+<tr><td>Service pumps, distribution mains</td><td><b>greater of</b> peak hour, or maximum day + fire flow</td></tr>
+<tr><td>Service storage</td><td>equalisation + fire reserve + emergency reserve</td></tr>
+<tr><td>Sewers</td><td>peak wastewater flow + infiltration and inflow (Unit 8)</td></tr></table></div>
+<div class="c"><p><b>Example:</b> P = 100 000, q = 250 L/c·d → average 25 000 m³/d = <b>289 L/s</b>. Max day (×1.8) = 521 L/s; peak hour (×2.7) = <b>781 L/s</b>. Fire flow for C = 1.0, A = 2000 m²: 220 × √2000 = 9 840 L/min = 164 L/s; max day + fire = 685 L/s. The peak hour (781 L/s) governs the distribution mains.</p></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 2 "General Water Supply Design Considerations".</li>
+<li>Viessman, W. et al. (2009). <i>Water Supply and Pollution Control</i>, 8th ed., Ch. 3 "Water Use".</li>
+<li>Insurance Services Office. <i>Guide for Determination of Needed Fire Flow</i>.</li>
+<li>Great Lakes–Upper Mississippi River Board (2022). <i>Recommended Standards for Water Works</i> ("Ten States Standards").</li></ol></div></section>
+
+<section class="slide l" data-t="Forecast lab"><div class="in"><span class="tag">Interactive tool</span><h2>Population forecast lab</h2>
+<p>Edit the census data and move the target year. The three forecasts are drawn and calculated live.</p>
+<div class="row" id="cen"></div>
+<div class="ctl"><label for="ty">Target year</label><input id="ty" type="range" min="2025" max="2070" step="1" value="2040"><output id="tyo">2040</output></div>
+<div class="ctl"><label for="qc">Demand (L/c·d)</label><input id="qc" type="range" min="80" max="500" step="10" value="250"><output id="qco">250</output></div>
+<svg class="lab" id="fp" viewBox="0 0 760 300"></svg>
+<div class="res" id="fr"></div></div></section>
+
+<section class="slide d" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2>
+<h3>Which flow governs?</h3><div id="srt"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="1-introduction-and-water-quality.html">← Prev</a><a href="3-water-sources-intakes-and-wells.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+const USE=[['Domestic',45],['Commercial & public',17],['Industrial',20],['Losses & unaccounted-for',18]];
+$('#use').innerHTML=USE.map(u=>`<div class="b"><span>${u[0]}</span><span class="tr"><i style="width:${u[1]*2}%"></i></span><b>${u[1]}%</b></div>`).join('');
+/* diurnal curve */
+const DI=[.45,.4,.37,.36,.4,.6,1.05,1.45,1.5,1.38,1.25,1.18,1.15,1.1,1.05,1.08,1.18,1.35,1.42,1.33,1.12,.9,.7,.55].map(x=>x*24/23.32);
+(()=>{const X=h=>50+h*30,Y=r=>200-r*80;$('#dcurve').setAttribute('d',DI.map((r,h)=>(h?'L':'M')+X(h)+' '+Y(r)).join('')+'L'+X(24)+' '+Y(DI[0]));$('#dtx').innerHTML=[0,6,12,18,24].map(h=>`<text x="${X(h)}" y="216" text-anchor="middle">${h}:00</text>`).join('')+'<text x="44" y="40" text-anchor="end">1.75</text><text x="44" y="204" text-anchor="end">0</text>'})();
+/* forecast lab */
+let C=[[1980,45000],[1990,52000],[2000,61000],[2010,70500],[2020,81000]];
+$('#cen').innerHTML=C.map((c,k)=>`<label class="cap">${c[0]}<br><input class="ins w" type="number" step="500" data-k="${k}" value="${c[1]}"></label>`).join('');
+$('#cen').oninput=e=>{const k=e.target.dataset.k;if(k!=null){C[k][1]=+e.target.value||0;fc()}};
+function methods(){const n=C.length,y0=C[0][0],yN=C[n-1][0],P0=C[0][1],PN=C[n-1][1],T=yN-y0,ka=(PN-P0)/T,kg=Math.log(PN/P0)/T,x=[],yy=[];
+for(let k=1;k<n;k++)x.push(C[k][1]-C[k-1][1]);for(let k=1;k<x.length;k++)yy.push(x[k]-x[k-1]);const xb=x.reduce((a,b)=>a+b,0)/x.length,yb=yy.reduce((a,b)=>a+b,0)/Math.max(1,yy.length),dec=(C[1][0]-C[0][0]);
+return{ar:t=>PN+ka*(t-yN),ge:t=>PN*Math.exp(kg*(t-yN)),inc:t=>{const m=(t-yN)/dec;return PN+m*xb+m*(m+1)/2*yb},ka,kg,xb,yb,yN}}
+function fc(){const M=methods(),ty=+$('#ty').value,q=+$('#qc').value;$('#tyo').textContent=ty;$('#qco').textContent=q;
+const t0=C[0][0],t1=Math.max(ty,C[C.length-1][0]),vals=[...C.map(c=>c[1]),M.ar(t1),M.ge(t1),M.inc(t1)],pmax=Math.max(...vals)*1.08,X=t=>60+(t-t0)/(t1-t0)*680,Y=p=>270-p/pmax*250;
+const line=(f,c,d)=>{let s='';for(let t=M.yN;t<=t1;t+=(t1-M.yN)/40||1)s+=(s?'L':'M')+X(t).toFixed(1)+' '+Y(f(t)).toFixed(1);return`<path d="${s}" fill="none" stroke="${c}" stroke-width="3" ${d?'stroke-dasharray="7 5"':''}/>`};
+let g=`<path d="M60 270H740M60 270V15" stroke="#567585"/>`;for(let k=0;k<=4;k++){const p=pmax*k/4;g+=`<text x="54" y="${Y(p)+4}" font-size="11" text-anchor="end" fill="#4B6878">${Math.round(p/1000)}k</text>`}
+for(let t=Math.ceil(t0/10)*10;t<=t1;t+=10)g+=`<text x="${X(t)}" y="288" font-size="11" text-anchor="middle" fill="#4B6878">${t}</text>`;
+g+=line(M.ar,'#0A6680')+line(M.ge,'#E5604D',1)+line(M.inc,'#3BB273');g+=C.map(c=>`<circle cx="${X(c[0])}" cy="${Y(c[1])}" r="5" fill="#0F2230"/>`).join('');
+g+=`<g font-size="12"><rect x="80" y="20" width="12" height="4" fill="#0A6680"/><text x="98" y="26">Arithmetic</text><rect x="190" y="20" width="12" height="4" fill="#E5604D"/><text x="208" y="26">Geometric</text><rect x="300" y="20" width="12" height="4" fill="#3BB273"/><text x="318" y="26">Incremental increase</text></g>`;$('#fp').innerHTML=g;
+const r=[['Arithmetic',M.ar(ty)],['Geometric',M.ge(ty)],['Incremental',M.inc(ty)]];
+$('#fr').innerHTML=r.map(x=>`<div><small>${x[0]} P<sub>${ty}</sub></small><b>${Math.round(x[1]).toLocaleString('en')}</b><small>${fx(x[1]*q/1000,0)} m³/d average</small></div>`).join('')+`<div><small>k<sub>a</sub> · k<sub>g</sub></small><b>${fx(M.ka,1)}</b><small>/yr · ${fx(M.kg*100,3)}% /yr</small></div>`}
+$('#ty').oninput=fc;$('#qc').oninput=fc;fc();
+sorter('#srt',['Max day','Peak hour','Max day + fire'],[['Size the water treatment plant','Max day','Treatment plants are sized for the maximum day; storage covers the hourly peaks.'],['Size the river intake','Max day','Source works follow the plant.'],['Distribution main in a big city where peak hour is 2.7 × average and fire adds little','Peak hour','Here the peak hour exceeds max day + fire.'],['Main serving a small town where fire flow is several times the domestic peak','Max day + fire','In small systems fire flow usually governs.']]);
+quiz('#quiz',[['A city grew from 40 000 to 60 000 in 20 years. The arithmetic rate k<sub>a</sub> is…',['1000 per year','2000 per year','500 per year','0.0203 per year'],0,'(60 000 − 40 000)/20 = 1000 per year.'],
+['The geometric method assumes…',['a constant percentage growth rate','a constant number added each year','growth that stops at a saturation value','no growth'],0,'That is why it gives the highest forecast for growing cities.'],
+['Which component is sized for the maximum day demand?',['The water treatment plant','The house service pipe','The fire hydrant','The peak-hour service pump'],0,'Storage absorbs the peak hours, so the plant runs at the maximum day rate.'],
+['For C = 1.0 and A = 4000 m², the ISO fire flow is about…',['13 900 L/min','4 000 L/min','880 L/min','220 L/min'],0,'220 × 1.0 × √4000 = 13 914 L/min.'],
+['Minimum residual pressure during a fire is…',['140 kPa','14 kPa','1400 kPa','0 kPa'],0,'About 20 psi, to keep groundwater from being drawn in and to serve other users.']]);
+</script>
+</body>
+</html>

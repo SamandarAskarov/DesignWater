@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coagulation, Flocculation & Sedimentation – Design of Water and Wastewater Systems, Unit 6 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Coagulation, Flocculation & Sedimentation. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 6 · Water treatment I</p>
+<h1>Coagulation, Flocculation &amp; Sedimentation</h1>
+<p class="sub">Turning particles too small to settle into flocs heavy enough to sink, then giving them a quiet basin to do it.</p>
+<div class="wave"></div>
+<p>The conventional treatment train, colloid stability, coagulation mechanisms and chemicals, the jar test, rapid mixing and flocculation with the velocity gradient G, Stokes' law, the ideal settling basin, settling types and basin design.<br><span class="cap">Коагуляция, флокуляция и отстаивание · Koagulyatsiya, flokulyatsiya va tindirish</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Treatment train"><div class="in"><span class="tag">Overview</span><h2>The conventional surface water treatment train</h2>
+<div class="flow"><span>Screens</span><i>→</i><span>Rapid mix + coagulant</span><i>→</i><span>Flocculation</span><i>→</i><span>Sedimentation</span><i>→</i><span>Filtration</span><i>→</i><span>Disinfection</span><i>→</i><span>Clear well → network</span></div>
+<div class="g"><div class="c"><h3>Direct filtration</h3><p>Skips sedimentation for clean raw water (low turbidity and algae).</p></div><div class="c wt"><h3>Softening plants</h3><p>Lime and soda ash precipitate hardness, then the same settle–filter steps follow.</p></div><div class="c ms"><h3>Groundwater plants</h3><p>Aeration and filtration for iron and manganese, then disinfection.</p></div></div>
+<p>This unit covers the first half of the train: making particles settleable and settling them out. Unit 7 covers filtration and disinfection.</p></div></section>
+
+<section class="slide d" data-t="Colloids"><div class="in"><span class="tag">Why coagulate</span><h2>Colloids will not settle by themselves</h2>
+<div class="tw"><table class="t"><tr><th>Particle</th><th>Diameter</th><th>Time to settle 1 m (ρ = 2650 kg/m³, 20 °C)</th></tr><tr><td>Gravel</td><td>10 mm</td><td>≈ 1 s</td></tr><tr><td>Fine sand</td><td>0.1 mm</td><td>≈ 2 min</td></tr><tr><td>Silt</td><td>10 µm</td><td>≈ 3 h</td></tr><tr><td>Bacteria-sized particle</td><td>1 µm</td><td>≈ 13 days</td></tr><tr><td>Clay colloid</td><td>0.1 µm</td><td>≈ 3.5 years</td></tr></table></div>
+<p>Most colloids carry a <b>negative surface charge</b>. A cloud of positive ions around each one (the electrical double layer) makes neighbouring particles repel; the zeta potential measures that repulsion. Coagulation destabilises the particles so they can stick together.</p></div></section>
+
+<section class="slide l" data-t="Coagulation"><div class="in"><span class="tag">Chemistry</span><h2>Coagulation mechanisms and coagulants</h2>
+<div class="g"><div class="c"><h3>Double-layer compression</h3><p>High ionic strength squeezes the repulsive layer.</p></div><div class="c wt"><h3>Charge neutralisation</h3><p>Positive Al or Fe species adsorb onto particles.</p></div><div class="c ms"><h3>Sweep floc</h3><p>Excess coagulant precipitates as Al(OH)₃ or Fe(OH)₃ and enmeshes particles. Most common in practice.</p></div><div class="c"><h3>Bridging</h3><p>Long-chain polymers link particles together.</p></div></div>
+<span class="eq"><b>Al₂(SO₄)₃·14H₂O + 3 Ca(HCO₃)₂ → 2 Al(OH)₃↓ + 3 CaSO₄ + 6 CO₂ + 14 H₂O</b></span>
+<p>Each mg/L of alum (molar mass 594) consumes about <b>0.5 mg/L of alkalinity</b> as CaCO₃ and makes 0.26 mg/L of Al(OH)₃ sludge. If alkalinity is low, lime or soda ash is added. Other coagulants: ferric chloride, ferric sulfate, polyaluminium chloride (PACl), with polymers as aids.</p></div></section>
+
+<section class="slide d" data-t="Jar test"><div class="in"><span class="tag">Laboratory</span><h2>The jar test</h2>
+<ol><li>Fill six beakers with raw water.</li><li>Dose each with a different coagulant amount (or pH).</li><li>Rapid mix (≈ 1 min), slow mix (≈ 20–30 min), settle (≈ 30 min).</li><li>Measure settled turbidity, pH and floc size.</li></ol>
+<svg class="lab" viewBox="0 0 700 220" aria-label="Jar test dose curve"><path d="M60 190H660M60 190V20" stroke="#8FB0BF"/><path d="M90 40Q200 60 280 150T420 165 560 120 640 80" fill="none" stroke="#22B3D4" stroke-width="3"/><g fill="#F6C453"><circle cx="110" cy="44" r="6"/><circle cx="210" cy="78" r="6"/><circle cx="300" cy="150" r="6"/><circle cx="390" cy="166" r="6"/><circle cx="500" cy="145" r="6"/><circle cx="620" cy="90" r="6"/></g><path d="M390 166V190" stroke="#7BD88F" stroke-dasharray="4 3"/><text x="398" y="184" fill="#7BD88F" font-size="12">optimum dose</text><text x="660" y="210" text-anchor="end" fill="#8FB0BF" font-size="12">coagulant dose (mg/L)</text><text x="66" y="16" fill="#8FB0BF" font-size="12">settled turbidity</text></svg>
+<p class="cap">Overdosing can restabilise particles (charge reversal), so turbidity rises again past the optimum.</p></div></section>
+
+<section class="slide l" data-t="Velocity gradient"><div class="in"><span class="tag">Mixing</span><h2>Rapid mixing and flocculation: the velocity gradient G</h2>
+<span class="eq"><b>G = √( P / (μ · V) )</b> &nbsp; G in s⁻¹, P power (W), μ viscosity (Pa·s), V volume (m³)</span>
+<div class="tw"><table class="t"><tr><th>Process</th><th>G (s⁻¹)</th><th>Time</th><th>Gt</th></tr><tr><td>Rapid (flash) mix</td><td>600–1000</td><td>10–60 s</td><td>—</td></tr><tr><td>Flocculation</td><td>20–80, tapered down along the basin</td><td>≥ 30 min</td><td>10⁴–10⁵</td></tr></table></div>
+<p>Paddle flocculators: <span class="f">P = C<sub>D</sub> · A · ρ · v<sub>r</sub>³ / 2</span>, with v<sub>r</sub> ≈ 0.75 × paddle tip speed and C<sub>D</sub> ≈ 1.2–1.9.</p>
+<div class="c"><p><b>Example:</b> Q = 0.5 m³/s, flocculation for 30 min: V = 900 m³. For G = 50 s⁻¹ at 20 °C: P = G²μV = 2500 × 1.002 × 10⁻³ × 900 = <b>2.25 kW</b>; Gt = 50 × 1800 = 9 × 10⁴. A rapid mix of 30 s (15 m³) at G = 800 s⁻¹ needs 9.6 kW.</p></div></div></section>
+
+<section class="slide d" data-t="Stokes law"><div class="in"><span class="tag">Settling</span><h2>Discrete settling: Stokes' law</h2>
+<span class="eq"><b>v<sub>s</sub> = g (ρ<sub>p</sub> − ρ<sub>w</sub>) d² / (18 μ)</b> &nbsp; valid for Re &lt; 1</span>
+<p>Settling velocity grows with the <b>square</b> of the diameter, which is why flocculation pays off: a floc ten times larger settles a hundred times faster, even though flocs are only slightly denser than water.</p>
+<div class="c wt"><p><b>Example:</b> silt, d = 0.02 mm, ρ<sub>p</sub> = 2650 kg/m³, 20 °C: v<sub>s</sub> = 9.81 × 1650 × (2 × 10⁻⁵)² / (18 × 1.002 × 10⁻³) = 3.6 × 10⁻⁴ m/s = <b>1.29 m/h</b>.</p></div>
+<div class="g"><div class="c"><h3>Type I</h3><p>Discrete particles: sand, grit.</p></div><div class="c wt"><h3>Type II</h3><p>Flocculent: alum flocs, primary sewage solids; they grow as they fall.</p></div><div class="c ms"><h3>Type III</h3><p>Zone (hindered): activated sludge blanket settling as a mass.</p></div><div class="c"><h3>Type IV</h3><p>Compression at the bottom of thickeners.</p></div></div></div></section>
+
+<section class="slide l" data-t="Ideal basin"><div class="in"><span class="tag">Theory</span><h2>The ideal settling basin (Camp–Hazen)</h2>
+<p>A particle entering at the top is just removed if it falls the full depth h while it crosses the length: its velocity equals the <b>overflow rate</b></p>
+<span class="eq"><b>v₀ = Q / A<sub>s</sub></b> &nbsp; (surface area A<sub>s</sub> = L × W)</span>
+<ul><li>Particles with v<sub>s</sub> ≥ v₀ are removed completely.</li><li>Particles with v<sub>s</sub> &lt; v₀ are removed in the fraction <b>v<sub>s</sub>/v₀</b>.</li><li>Removal depends on surface area, <b>not on depth</b>. Depth matters for sludge storage, scour and flocculent settling.</li></ul>
+<p>This is why tube and plate settlers work: stacking inclined plates multiplies the effective settling area inside the same footprint.</p></div></section>
+
+<section class="slide d" data-t="Basin design"><div class="in"><span class="tag">Design</span><h2>Rectangular sedimentation basin criteria</h2>
+<div class="tw"><table class="t"><tr><th>Parameter</th><th>Typical value (coagulated surface water)</th></tr>
+<tr><td>Overflow rate</td><td class="f">1.0–2.5 m/h (24–60 m³/m²·d)</td></tr><tr><td>Detention time</td><td class="f">≥ 4 h without settlers; ≈ 2 h with tube settlers</td></tr><tr><td>Depth</td><td class="f">3–5 m</td></tr><tr><td>Length : width</td><td class="f">≥ 4 : 1</td></tr><tr><td>Horizontal velocity</td><td class="f">≤ 0.15 m/min (to avoid scouring settled floc)</td></tr><tr><td>Weir loading</td><td class="f">≤ 250 m³/m·d</td></tr><tr><td>Number of basins</td><td class="f">≥ 2</td></tr></table></div>
+<div class="c"><p><b>Example:</b> Q = 0.5 m³/s = 43 200 m³/d, v₀ ≈ 1.0 m/h = 24 m/d → A<sub>s</sub> ≈ 1 800 m². With t ≥ 4 h, a 4 m depth and v<sub>h</sub> ≤ 0.15 m/min, each basin can be at most 0.15 × 240 = 36 m long, so use <b>six basins of 9 m × 36 m</b> (1 944 m², v₀ = 0.93 m/h). Then t = <b>4.3 h</b>, v<sub>h</sub> = 7 200/(9 × 4)/1 440 = <b>0.14 m/min</b> ✓. Weir length ≥ 43 200/250 = 173 m (finger launders).</p></div></div></section>
+
+<section class="slide l" data-t="Settling lab"><div class="in"><span class="tag">Interactive tool</span><h2>Ideal basin: which particles are caught?</h2>
+<div class="ctl"><label>Flow Q (m³/d)</label><input type="range" id="bq" min="1000" max="40000" step="200" value="7200"><output id="bqo"></output></div>
+<div class="ctl"><label>Basin length L (m)</label><input type="range" id="bl" min="10" max="100" step="1" value="36"><output id="blo"></output></div>
+<div class="ctl"><label>Basin width W (m)</label><input type="range" id="bw" min="3" max="30" step="0.5" value="9"><output id="bwo"></output></div>
+<div class="ctl"><label>Water depth h (m)</label><input type="range" id="bh" min="2" max="6" step="0.1" value="4"><output id="bho"></output></div>
+<svg class="lab" id="bsv" viewBox="0 0 760 250"></svg><div class="res" id="bres"></div>
+<div class="bars" id="bbar"></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 6 "Coagulation and Flocculation" and Ch. 10 "Sedimentation".</li>
+<li>MWH (Crittenden, J. C. et al.) (2012). <i>Water Treatment: Principles and Design</i>, 3rd ed. Wiley.</li>
+<li>Camp, T. R. (1946). Sedimentation and the design of settling tanks. <i>Trans. ASCE</i>, 111.</li>
+<li><i>Recommended Standards for Water Works</i> (2022), Part 4 "Treatment".</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Which settling type?</h3><div id="srt"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="5-distribution-networks-and-storage.html">← Prev</a><a href="7-filtration-and-disinfection.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+const PC=[['Sand 0.1 mm',2650,1e-4],['Silt 20 µm',2650,2e-5],['Large alum floc 1 mm',1010,1e-3],['Small floc 0.3 mm',1010,3e-4],['Clay 2 µm',2650,2e-6]],MU=1.002e-3;
+function bas(){const Q=+$('#bq').value,L=+$('#bl').value,W=+$('#bw').value,h=+$('#bh').value;['bq','bl','bw','bh'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const v0=Q/(L*W)/24,t=L*W*h/Q*24,vh=Q/(W*h)/1440;const X=x=>40+x/L*680,Y=y=>40+y/h*170;
+let g=`<rect x="40" y="40" width="680" height="170" fill="#22B3D4" fill-opacity=".14" stroke="#0A6680"/><path d="M40 210H720" stroke="#6B5B4D" stroke-width="6"/><text x="44" y="30" font-size="12" fill="#4B6878">inlet</text><text x="716" y="30" font-size="12" text-anchor="end" fill="#4B6878">outlet weir</text>`;
+const col=['#B3862E','#8C6A3B','#1E7F4F','#3BB273','#E5604D'],out=[];
+PC.forEach((p,k)=>{const vs=9.81*(p[1]-998)*p[2]*p[2]/(18*MU)*3600,frac=Math.min(1,vs/v0);out.push([p[0],vs,frac]);const y0=0,x1=Math.min(L,(h-y0)/vs*vh*60);/*vh m/min*/const yEnd=x1>=L?Math.min(h,vs*L/(vh*60)):h;g+=`<path d="M${X(0)} ${Y(y0)+k*2}L${X(x1)} ${Y(yEnd)}" stroke="${col[k]}" stroke-width="2.5" fill="none" stroke-dasharray="${frac<1?'6 4':''}"/><circle cx="${X(x1)}" cy="${Y(yEnd)}" r="5" fill="${col[k]}"/>`});
+$('#bsv').innerHTML=g+'<text x="380" y="238" font-size="11" text-anchor="middle" fill="#4B6878">trajectories of particles entering at the surface (dashed: escapes when it starts at the top)</text>';
+$('#bres').innerHTML=[['Overflow rate v₀',fx(v0,2)+' m/h'],['Detention time',fx(t,2)+' h'],['Horizontal velocity',fx(vh,3)+' m/min'],['Weir length needed',fx(Q/250,0)+' m']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')+(t<4?'<div><small>Check</small><b class="bad">t below 4 h</b></div>':'')+(vh>0.15?'<div><small>Check</small><b class="bad">v<sub>h</sub> above 0.15 m/min</b></div>':'')+(v0>2.5?'<div><small>Check</small><b class="bad">v₀ above 2.5 m/h</b></div>':'');
+$('#bbar').innerHTML=out.map((o,k)=>`<div class="b"><span>${o[0]} · v<sub>s</sub> ${fx(o[1],3)} m/h</span><span class="tr"><i style="width:${o[2]*100}%;background:${col[k]}"></i></span><b>${fx(o[2]*100,1)}%</b></div>`).join('')}
+['bq','bl','bw','bh'].forEach(id=>$('#'+id).oninput=bas);bas();
+sorter('#srt',['Type I','Type II','Type III'],[['Grit in a grit chamber','Type I','Discrete particles that keep their size.'],['Alum floc in a water clarifier','Type II','Flocs grow as they settle.'],['Activated sludge blanket in a secondary clarifier','Type III','The solids settle as a mass with a clear interface.'],['Primary sewage solids','Type II','Flocculent organic solids.']]);
+quiz('#quiz',[['In an ideal basin, removal of discrete particles depends on…',['surface area (overflow rate), not depth','depth only','the length-to-width ratio only','the inlet pipe size'],0,'v₀ = Q/A<sub>s</sub>.'],
+['Each mg/L of alum consumes about how much alkalinity as CaCO₃?',['0.5 mg/L','5 mg/L','0.05 mg/L','2 mg/L'],0,'3 × 100 / 594 ≈ 0.5.'],
+['Typical G for flocculation is…',['20–80 s⁻¹','600–1000 s⁻¹','5000 s⁻¹','0.1 s⁻¹'],0,'Gentle mixing grows flocs without breaking them.'],
+['If particle diameter doubles, Stokes settling velocity…',['quadruples','doubles','halves','stays the same'],0,'v<sub>s</sub> ∝ d².'],
+['A basin has Q = 24 000 m³/d and A<sub>s</sub> = 1000 m². Its overflow rate is…',['1.0 m/h','24 m/h','0.24 m/h','10 m/h'],0,'24 m/d = 1.0 m/h.']]);
+</script>
+</body>
+</html>

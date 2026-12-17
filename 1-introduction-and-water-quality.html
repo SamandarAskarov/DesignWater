@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Water Systems & Water Quality – Design of Water and Wastewater Systems, Unit 1 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Water Systems & Water Quality. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 1 · Foundations</p>
+<h1>Water Systems &amp; Water Quality</h1>
+<p class="sub">From the river to the tap and back again: what a water engineer designs, and the quality targets every design must meet.</p>
+<div class="wave"></div>
+<p>The urban water cycle, the parts of a water supply and a sewerage system, physical, chemical and biological water quality, drinking water guidelines, effluent limits and the design process.<br><span class="cap">Системы водоснабжения и водоотведения · Suv ta'minoti va kanalizatsiya tizimlari</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Why it matters"><div class="in"><span class="tag">Motivation</span><h2>Why water systems are engineered</h2>
+<p class="q">Safe water and sanitation did more to lengthen human life than almost any medical advance: cholera, typhoid and dysentery fell wherever filtered, disinfected water and sewers arrived.</p>
+<div class="g"><div class="c"><h3>Public health</h3><p>Pathogens in faeces spread through water. A treatment plant, a pressurised pipe network and a sewer system keep the two apart.</p></div>
+<div class="c wt"><h3>Environment</h3><p>Untreated sewage uses up the oxygen in rivers and lakes and feeds algae with nitrogen and phosphorus.</p></div>
+<div class="c ms"><h3>Economy</h3><p>Industry, firefighting and city growth all need a reliable supply at the right pressure, every hour of the day.</p></div></div>
+<p>UN Sustainable Development Goal 6 asks for safe water and sanitation for all, with a sharp cut in untreated wastewater, by 2030.</p></div></section>
+
+<section class="slide d" data-t="Urban water cycle"><div class="in"><span class="tag">Big picture</span><h2>The urban water cycle</h2>
+<svg class="lab" viewBox="0 0 860 300" role="img" aria-label="Urban water cycle from river through treatment and city back to river">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22B3D4"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7BD88F"/></marker></defs>
+<path d="M0 262q60-14 120 0t120 0 120 0 120 0 120 0 120 0 140 0V300H0z" fill="#22B3D4" fill-opacity=".35"/><text x="18" y="290" fill="#A6EEF5" font-size="13">River / reservoir</text>
+<g fill="#10222F" stroke="#22B3D4" stroke-width="2"><rect x="30" y="150" width="110" height="60" rx="8"/><rect x="190" y="150" width="130" height="60" rx="8"/><rect x="370" y="150" width="110" height="60" rx="8"/><rect x="530" y="40" width="150" height="70" rx="8"/></g>
+<g fill="#10222F" stroke="#7BD88F" stroke-width="2"><rect x="530" y="160" width="150" height="50" rx="8"/><rect x="720" y="150" width="120" height="60" rx="8"/></g>
+<g fill="#E6F3F7" font-size="13" text-anchor="middle"><text x="85" y="176">Intake &amp;</text><text x="85" y="194">raw pumping</text><text x="255" y="176">Water treatment</text><text x="255" y="194">plant (WTP)</text><text x="425" y="176">Storage &amp;</text><text x="425" y="194">distribution</text><text x="605" y="70">City: homes,</text><text x="605" y="88">industry, fire</text><text x="605" y="190">Sewer network</text><text x="780" y="176">Wastewater</text><text x="780" y="194">plant (WWTP)</text></g>
+<g stroke="#22B3D4" stroke-width="3" fill="none" marker-end="url(#ar)"><path d="M85 255V214"/><path d="M142 180h44"/><path d="M322 180h44"/><path d="M482 165q30-60 44-70"/></g>
+<g stroke="#7BD88F" stroke-width="3" fill="none" marker-end="url(#ag)"><path d="M605 112v44"/><path d="M682 185h34"/><path d="M780 212v40"/></g>
+<text x="230" y="130" fill="#F6C453" font-size="12">clean water side</text><text x="640" y="245" fill="#F6C453" font-size="12">used water side</text></svg>
+<p>The course follows this loop: find and forecast the demand, abstract the water, treat it, carry it to every tap at the right pressure, collect what is used, treat it and return it safely to the river that the next town downstream will drink from.</p></div></section>
+
+<section class="slide l" data-t="System components"><div class="in"><span class="tag">Components</span><h2>What engineers design</h2>
+<div class="tw"><table class="t"><tr><th>Water supply system</th><th>Wastewater system</th></tr>
+<tr><td><b>Source works:</b> dams, river intakes, wells</td><td><b>Building drains</b> and house connections</td></tr>
+<tr><td><b>Transmission mains</b> and pumping stations</td><td><b>Collection sewers:</b> laterals, branches, mains, trunks, interceptors</td></tr>
+<tr><td><b>Treatment:</b> screening, coagulation, flocculation, sedimentation, filtration, disinfection</td><td><b>Pumping (lift) stations</b> and force mains</td></tr>
+<tr><td><b>Storage:</b> ground and elevated service reservoirs</td><td><b>Treatment:</b> preliminary, primary, secondary, tertiary; sludge handling</td></tr>
+<tr><td><b>Distribution network:</b> mains, valves, hydrants, meters</td><td><b>Disposal or reuse:</b> outfall, irrigation, groundwater recharge</td></tr></table></div>
+<p class="cap">Separate sewers carry sewage and stormwater in two pipes; combined sewers carry both in one pipe and overflow (CSO) in heavy rain.</p></div></section>
+
+<section class="slide d" data-t="Sources"><div class="in"><span class="tag">Raw water</span><h2>Surface water versus groundwater</h2>
+<div class="g2"><div class="c"><h3>Surface water (rivers, lakes, reservoirs)</h3><ul><li>Large volumes, easy to abstract</li><li>Turbidity, colour, algae and pathogens vary with the season</li><li>Always needs full treatment: coagulation → filtration → disinfection</li></ul></div>
+<div class="c wt"><h3>Groundwater (aquifers, springs)</h3><ul><li>Filtered by the ground: low turbidity, few pathogens, steady temperature</li><li>Often hard, sometimes high in iron, manganese, arsenic, nitrate or fluoride</li><li>Treatment can be as light as disinfection</li></ul></div></div>
+<div class="c ms"><p><b>Local context:</b> much of Central Asia draws on the Amu Darya and Syr Darya basins and on groundwater. Tashkent's supply relies largely on the Chirchiq river system and on wells. Irrigation return flows raise salinity and nitrate in many rivers, so source quality must be checked, not assumed.</p></div></div></section>
+
+<section class="slide l" data-t="Quality parameters"><div class="in"><span class="tag">Water quality</span><h2>Physical, chemical and biological parameters</h2>
+<div class="tw"><table class="t"><tr><th>Group</th><th>Parameter</th><th>Why it matters</th></tr>
+<tr><td rowspan="3"><b>Physical</b></td><td>Turbidity (NTU)</td><td>Particles shield microbes from chlorine; controls filter design</td></tr><tr><td>Colour, taste, odour</td><td>Acceptability; often humic matter or algae</td></tr><tr><td>Temperature</td><td>Sets viscosity, settling velocity and reaction rates</td></tr>
+<tr><td rowspan="4"><b>Chemical</b></td><td>pH, alkalinity</td><td>Coagulation, corrosion, chlorine chemistry</td></tr><tr><td>Hardness (Ca²⁺, Mg²⁺)</td><td>Scale, soap use; softening</td></tr><tr><td>TDS, chloride, sulfate</td><td>Salinity and taste</td></tr><tr><td>Nitrate, arsenic, fluoride, lead</td><td>Direct health risks</td></tr>
+<tr><td rowspan="2"><b>Biological</b></td><td><i>E. coli</i>, total coliforms</td><td>Indicators of faecal contamination</td></tr><tr><td>Viruses, <i>Giardia</i>, <i>Cryptosporidium</i></td><td>Resist chlorine; need filtration and CT</td></tr>
+<tr><td><b>Organic load</b></td><td>BOD, COD, TOC</td><td>Oxygen demand; main wastewater parameter</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Drinking water guidelines"><div class="in"><span class="tag">Standards</span><h2>Drinking water: selected WHO guideline values</h2>
+<div class="tw"><table class="t"><tr><th>Parameter</th><th>WHO guideline (4th ed.)</th><th>Note</th></tr>
+<tr><td><i>E. coli</i> / thermotolerant coliforms</td><td class="f">not detectable in 100 mL</td><td>Microbial safety comes first</td></tr>
+<tr><td>Turbidity</td><td class="f">≤ 1 NTU, ideally &lt; 0.1–0.5</td><td>Needed for effective disinfection</td></tr>
+<tr><td>Free chlorine residual</td><td class="f">≥ 0.2 mg/L at the tap</td><td>≥ 0.5 mg/L after 30 min contact, pH &lt; 8</td></tr>
+<tr><td>Nitrate (as NO₃⁻)</td><td class="f">50 mg/L</td><td>Infant methaemoglobinaemia</td></tr>
+<tr><td>Arsenic</td><td class="f">10 µg/L</td><td>Cancer risk; common in some aquifers</td></tr>
+<tr><td>Fluoride</td><td class="f">1.5 mg/L</td><td>Dental and skeletal fluorosis</td></tr>
+<tr><td>Lead</td><td class="f">10 µg/L</td><td>Old service pipes and solder</td></tr></table></div>
+<p class="cap">National standards (for example US EPA rules, the EU Drinking Water Directive 2020/2184, or Uzbekistan's national drinking water standard) set the binding limits; always design to the one that applies to the project.</p></div></section>
+
+<section class="slide l" data-t="Effluent limits"><div class="in"><span class="tag">Standards</span><h2>Wastewater: what the treated effluent must meet</h2>
+<p>The EU Urban Waste Water Treatment Directive (91/271/EEC) is a widely used benchmark for secondary treatment:</p>
+<div class="res"><div><small>BOD₅ (20 °C, no nitrification)</small><b>25 mg/L</b><small>or 70–90% removal</small></div><div><small>COD</small><b>125 mg/L</b><small>or 75% removal</small></div><div><small>Total suspended solids</small><b>35 mg/L</b><small>or 90% removal</small></div><div><small>Total N (sensitive areas)</small><b>10–15 mg/L</b><small>by plant size</small></div><div><small>Total P (sensitive areas)</small><b>1–2 mg/L</b><small>by plant size</small></div></div>
+<p>The limit depends on the receiving water: a small river with little dilution needs a stricter effluent than a large estuary. That link between discharge and river oxygen is the subject of Unit 11.</p></div></section>
+
+<section class="slide d" data-t="Design process"><div class="in"><span class="tag">Method</span><h2>The design process and the design period</h2>
+<div class="flow"><span>Population &amp; demand forecast</span><i>→</i><span>Source &amp; site study</span><i>→</i><span>Alternatives &amp; costs</span><i>→</i><span>Design criteria</span><i>→</i><span>Hydraulic &amp; process sizing</span><i>→</i><span>Drawings &amp; specifications</span></div>
+<div class="tw"><table class="t"><tr><th>Component</th><th>Typical design period</th><th>Reason</th></tr>
+<tr><td>Dams, large conduits, trunk sewers</td><td>25–50 years</td><td>Hard and costly to enlarge later</td></tr>
+<tr><td>Distribution mains, collection sewers</td><td>full development of the area</td><td>Pipes are buried once</td></tr>
+<tr><td>Treatment plants, wells</td><td>10–25 years</td><td>Built in stages as demand grows</td></tr>
+<tr><td>Pumps and mechanical equipment</td><td>10–15 years</td><td>Wear out; technology changes</td></tr></table></div>
+<p class="cap">A longer design period costs more now; a shorter one costs more later. Staged construction balances the two.</p></div></section>
+
+<section class="slide l" data-t="Units"><div class="in"><span class="tag">Toolkit</span><h2>Units and conversions used in this course</h2>
+<div class="g"><div class="c"><h3>Flow</h3><p class="f">1 m³/s = 86 400 m³/d<br>1 ML/d = 1000 m³/d = 11.57 L/s<br>1 MGD = 3785 m³/d = 43.8 L/s</p></div>
+<div class="c wt"><h3>Concentration</h3><p class="f">1 mg/L = 1 g/m³ ≈ 1 ppm<br>load (kg/d) = C (mg/L) × Q (m³/d) / 1000</p></div>
+<div class="c ms"><h3>Water properties</h3><p class="f">ρ ≈ 998 kg/m³ at 20 °C<br>μ = 1.002 × 10⁻³ Pa·s at 20 °C<br>γ = ρg ≈ 9.79 kN/m³</p></div>
+<div class="c"><h3>Pressure and head</h3><p class="f">p = ρ g h<br>10 m of water ≈ 98 kPa ≈ 14.2 psi</p></div></div>
+<div class="c wt"><p><b>Load example:</b> a town sends 20 000 m³/d of sewage at BOD = 200 mg/L, so the plant receives 200 × 20 000 / 1000 = <b>4000 kg BOD per day</b>.</p></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering: Design Principles and Practice</i>, 2nd ed. McGraw-Hill. Chapters 1–3.</li>
+<li>Viessman, W., Hammer, M. J., Perez, E. M., Chadik, P. A. (2009). <i>Water Supply and Pollution Control</i>, 8th ed. Pearson.</li>
+<li>Metcalf &amp; Eddy / AECOM (2014). <i>Wastewater Engineering: Treatment and Resource Recovery</i>, 5th ed. McGraw-Hill.</li>
+<li>World Health Organization (2022). <i>Guidelines for Drinking-water Quality</i>, 4th ed. incorporating the first and second addenda.</li>
+<li>Council Directive 91/271/EEC concerning urban waste water treatment.</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2>
+<h3>Sort the parameter</h3><div id="srt"></div>
+<h3>Flash cards</h3><div class="g" id="fc"></div>
+<h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="index.html#collection">← Units</a><a href="2-population-and-water-demand.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+sorter('#srt',['Physical','Chemical','Biological'],[['Turbidity','Physical','Measured optically in NTU.'],['Hardness','Chemical','Calcium and magnesium ions.'],['E. coli count','Biological','The main faecal indicator.'],['Temperature','Physical','Affects viscosity and reaction rates.'],['Nitrate','Chemical','Mostly from fertiliser and sewage.'],['Cryptosporidium oocysts','Biological','A chlorine-resistant protozoan.'],['Colour','Physical','Often from dissolved humic matter.'],['pH','Chemical','Controls chlorine and coagulant chemistry.']]);
+cards('#fc',[['BOD','Biochemical oxygen demand: oxygen used by microbes to oxidise organic matter, usually over 5 days at 20 °C.'],['NTU','Nephelometric turbidity unit: light scattered by particles at 90°.'],['Design period','The number of years a component is sized to serve before it must be enlarged.'],['CSO','Combined sewer overflow: the spill of mixed sewage and stormwater in heavy rain.']]);
+quiz('#quiz',[['Which source normally needs coagulation and filtration?',['River water','Deep confined groundwater','Rainwater in a closed tank','Distilled water'],0,'Surface water carries variable turbidity and pathogens.'],
+['The WHO guideline for E. coli in drinking water is…',['not detectable in 100 mL','below 10 per 100 mL','below 1 per mL','below 100 per litre'],0,'Any faecal indicator means the water is unsafe.'],
+['A plant treats 15 000 m³/d of sewage with 220 mg/L TSS. The TSS load is…',['3300 kg/d','330 kg/d','33 000 kg/d','15 kg/d'],0,'220 × 15 000 / 1000 = 3300 kg/d.'],
+['Which component is given the longest design period?',['A large dam','A dosing pump','A chlorine analyser','A filter control valve'],0,'Dams are very hard to enlarge, so they are sized 25–50 years ahead.'],
+['The EU secondary effluent limit for BOD₅ is…',['25 mg/L','125 mg/L','35 mg/L','2 mg/L'],0,'125 mg/L is the COD limit; 35 mg/L is TSS.']]);
+</script>
+</body>
+</html>

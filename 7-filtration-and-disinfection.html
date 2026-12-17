@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Filtration & Disinfection – Design of Water and Wastewater Systems, Unit 7 · The Water Lab</title>
+<meta name="description" content="Interactive presentation for Design of Water and Wastewater Systems: Filtration & Disinfection. Prepared by Askarov Samandar, C204 Group, for Professor Chang Hwan Park.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A1620'/%3E%3Cpath d='M32 8C24 20 17 29 17 38a15 15 0 0 0 30 0c0-9-7-18-15-30z' fill='%2322B3D4'/%3E%3Cpath d='M23 40q4.5-4 9 0t9 0' fill='none' stroke='%23A6EEF5' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M26 47q3 3 6 3' fill='none' stroke='%237BD88F' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/deck.css"></head>
+<body>
+<div id="prog"></div><main id="deck">
+<section class="slide d" data-t="Title"><div class="in hero">
+<p class="kicker">Design of Water and Wastewater Systems · Unit 7 · Water treatment II</p>
+<h1>Filtration &amp; Disinfection</h1>
+<p class="sub">The last two barriers between a pathogen and a person: a bed of sand and a dose of chlorine, held long enough to work.</p>
+<div class="wave"></div>
+<p>Filtration mechanisms and filter types, rapid gravity filter design, backwashing, slow sand and membrane filtration, disinfectants compared, chlorine chemistry, breakpoint chlorination, CT and contact tanks, and disinfection by-products.<br><span class="cap">Фильтрование и обеззараживание · Filtrlash va zararsizlantirish</span></p>
+<p><button class="btn" onclick="go(1)">Begin the unit →</button></p></div></section>
+
+<section class="slide l" data-t="Mechanisms"><div class="in"><span class="tag">Filtration</span><h2>How a granular filter removes particles</h2>
+<p>A sand filter catches particles far smaller than its pores. Particles are carried to grain surfaces and stick there.</p>
+<div class="g"><div class="c"><h3>Straining</h3><p>Particles larger than the pore openings; mostly at the surface.</p></div><div class="c wt"><h3>Sedimentation &amp; interception</h3><p>Particles settle onto grains or touch them while following the streamlines.</p></div><div class="c ms"><h3>Diffusion</h3><p>Brownian motion brings very small particles (&lt; 1 µm) to the grains.</p></div><div class="c"><h3>Attachment</h3><p>Works only if particles are destabilised: coagulation before filtration is essential.</p></div></div>
+<div class="tw"><table class="t"><tr><th>Type</th><th>Rate</th><th>Cleaning</th></tr><tr><td>Slow sand</td><td class="f">0.1–0.4 m/h</td><td>scrape the top 1–2 cm (schmutzdecke) every few weeks or months</td></tr><tr><td>Rapid gravity, sand</td><td class="f">≈ 5 m/h</td><td>backwash every 1–3 days</td></tr><tr><td>Rapid gravity, dual media</td><td class="f">≈ 10–12 m/h</td><td>backwash; anthracite over sand gives deeper storage of solids</td></tr><tr><td>Pressure filter</td><td class="f">5–15 m/h</td><td>backwash; small plants and industry</td></tr></table></div></div></section>
+
+<section class="slide d" data-t="Rapid filter"><div class="in"><span class="tag">Anatomy</span><h2>The rapid gravity filter</h2>
+<svg class="lab" viewBox="0 0 760 280" aria-label="Rapid gravity filter cross-section"><rect x="80" y="30" width="600" height="230" fill="none" stroke="#8FB0BF" stroke-width="3"/><rect x="83" y="60" width="594" height="70" fill="#22B3D4" fill-opacity=".25"/><rect x="83" y="130" width="594" height="40" fill="#2B2B2B"/><rect x="83" y="170" width="594" height="45" fill="#D8B878"/><rect x="83" y="215" width="594" height="20" fill="#9B8A6E"/><rect x="83" y="235" width="594" height="22" fill="#4B6878"/><path d="M380 30V70" stroke="#E6F3F7" stroke-width="2"/><path d="M200 60h360" stroke="#F6C453" stroke-width="5"/>
+<g font-size="12" fill="#E6F3F7"><text x="690" y="98">water 1–2 m above media</text><text x="690" y="154">anthracite 0.3–0.6 m</text><text x="690" y="196">sand 0.3 m</text><text x="690" y="230">gravel support</text><text x="690" y="252">underdrain</text><text x="250" y="52" fill="#F6C453">wash-water troughs</text></g></svg>
+<div class="tw"><table class="t"><tr><th>Item</th><th>Typical criterion</th></tr><tr><td>Sand effective size / uniformity coefficient</td><td class="f">0.45–0.55 mm, UC ≤ 1.65</td></tr><tr><td>Anthracite effective size</td><td class="f">0.8–1.2 mm</td></tr><tr><td>Area per filter</td><td class="f">≤ 100 m², at least 2 filters (Kawamura: N ≈ 0.0195·√Q, Q in m³/d)</td></tr><tr><td>Terminal head loss / run length</td><td class="f">2–3 m / 24–72 h, or turbidity breakthrough</td></tr></table></div></div></section>
+
+<section class="slide l" data-t="Backwash"><div class="in"><span class="tag">Operation</span><h2>Backwashing</h2>
+<p>When head loss or effluent turbidity reaches its limit, the filter is cleaned by reversing the flow upward through the bed:</p>
+<ul><li>Air scour or surface wash loosens the trapped solids.</li><li>Water at <b>≈ 35–55 m/h</b> fluidises the bed, expanding it by <b>20–50%</b>.</li><li>A wash lasts about 10–15 minutes and uses 2–5% of the plant's output.</li><li>The first filtered water after a wash ("filter-to-waste") is often discarded because turbidity is higher.</li></ul>
+<div class="c"><p><b>Worked example:</b> Q = 43 200 m³/d, dual media at 10 m/h. Kawamura: N = 0.0195 × √43 200 = 4.05 → take <b>4 filters</b>. Total area = 43 200 / 24 / 10 = 180 m² → 45 m² each (for example 5 m × 9 m). With one filter washing, the other three run at 13.3 m/h: check this is acceptable or add a fifth filter. Wash water: 45 m/h × 45 m² × 12/60 h = <b>405 m³</b> per wash.</p></div></div></section>
+
+<section class="slide d" data-t="Membranes"><div class="in"><span class="tag">Advanced</span><h2>Membrane filtration</h2>
+<div class="tw"><table class="t"><tr><th>Membrane</th><th>Pore size</th><th>Pressure</th><th>Removes</th></tr><tr><td>Microfiltration (MF)</td><td class="f">0.1–10 µm</td><td class="f">0.1–2 bar</td><td>particles, protozoa, most bacteria</td></tr><tr><td>Ultrafiltration (UF)</td><td class="f">0.01–0.1 µm</td><td class="f">0.5–5 bar</td><td>plus viruses, colloids</td></tr><tr><td>Nanofiltration (NF)</td><td class="f">≈ 1 nm</td><td class="f">5–20 bar</td><td>hardness, colour, organics</td></tr><tr><td>Reverse osmosis (RO)</td><td class="f">non-porous</td><td class="f">10–80 bar</td><td>salts: desalination</td></tr></table></div>
+<p>Membranes give a physical barrier with very consistent quality, at the cost of energy, fouling control, cleaning chemicals and a concentrate stream that must be disposed of.</p></div></section>
+
+<section class="slide l" data-t="Disinfectants"><div class="in"><span class="tag">Disinfection</span><h2>Disinfectants compared</h2>
+<div class="tw"><table class="t"><tr><th>Disinfectant</th><th>Strength</th><th>Residual in pipes</th><th>Main by-products / issues</th></tr>
+<tr><td>Free chlorine (Cl₂, NaOCl)</td><td>strong; weak against <i>Cryptosporidium</i></td><td>yes</td><td>THMs, HAAs</td></tr>
+<tr><td>Chloramine</td><td>weak, slow</td><td>yes, long-lasting</td><td>nitrification, NDMA</td></tr>
+<tr><td>Chlorine dioxide</td><td>strong</td><td>limited</td><td>chlorite, chlorate</td></tr>
+<tr><td>Ozone</td><td>very strong</td><td>none</td><td>bromate; costly</td></tr>
+<tr><td>UV light</td><td>very effective on protozoa</td><td>none</td><td>needs low turbidity, no residual</td></tr></table></div>
+<p>A common strategy: a primary disinfectant in the plant (ozone, UV or free chlorine) and a secondary one (chlorine or chloramine) to keep a residual in the network.</p></div></section>
+
+<section class="slide d" data-t="Chlorine chemistry"><div class="in"><span class="tag">Chemistry</span><h2>Chlorine chemistry and breakpoint</h2>
+<span class="eq"><b>Cl₂ + H₂O → HOCl + H⁺ + Cl⁻</b> &nbsp;&nbsp; <b>HOCl ⇌ H⁺ + OCl⁻</b> (pK<sub>a</sub> ≈ 7.5)</span>
+<p>HOCl is roughly 80–100 times more effective than OCl⁻, so chlorination works best below pH 8. Free chlorine = HOCl + OCl⁻.</p>
+<p>With ammonia present, chlorine first forms <b>chloramines</b> (combined chlorine). Adding more destroys them until the <b>breakpoint</b>, at about <b>7.6 mg Cl₂ per mg NH₃-N</b> in theory (8–10 in practice). Beyond it, every extra mg/L appears as free chlorine.</p>
+<span class="eq"><b>Dose = chlorine demand + required residual</b></span></div></section>
+
+<section class="slide l" data-t="Breakpoint lab"><div class="in"><span class="tag">Interactive tool</span><h2>Breakpoint chlorination explorer</h2>
+<div class="ctl"><label>Ammonia NH₃-N (mg/L)</label><input type="range" id="cn" min="0" max="2" step="0.05" value="0.5"><output id="cno"></output></div>
+<div class="ctl"><label>Immediate demand (mg/L)</label><input type="range" id="cdm" min="0" max="2" step="0.1" value="0.5"><output id="cdmo"></output></div>
+<div class="ctl"><label>Chlorine dose (mg/L)</label><input type="range" id="cd" min="0" max="15" step="0.1" value="6"><output id="cdo"></output></div>
+<div class="ctl"><label>pH</label><input type="range" id="cph" min="5" max="10" step="0.1" value="7.2"><output id="cpho"></output></div>
+<svg class="lab" id="csv" viewBox="0 0 760 270"></svg><div class="res" id="cres"></div>
+<p class="cap">Idealised curve: monochloramine peaks near a Cl₂ : NH₃-N mass ratio of 5 : 1 and is destroyed by 7.6 : 1. Real curves are rounder and the breakpoint is higher.</p></div></section>
+
+<section class="slide d" data-t="CT concept"><div class="in"><span class="tag">Design</span><h2>CT: concentration × time</h2>
+<p>Inactivation follows the Chick–Watson law, <span class="f">ln(N/N₀) = −k · Cⁿ · t</span>. With n ≈ 1, the product <b>C × t</b> sets the log removal. Regulations give the CT needed for each organism, temperature and pH.</p>
+<span class="eq"><b>CT = C (mg/L) × T₁₀ (min)</b> &nbsp; with T₁₀ = baffling factor × V/Q</span>
+<div class="tw"><table class="t"><tr><th>Baffling condition</th><th>T₁₀/T</th></tr><tr><td>Unbaffled, mixed tank</td><td>0.1</td></tr><tr><td>Poor</td><td>0.3</td></tr><tr><td>Average</td><td>0.5</td></tr><tr><td>Superior (serpentine)</td><td>0.7</td></tr><tr><td>Pipeline (plug flow)</td><td>1.0</td></tr></table></div>
+<div class="c"><p><b>Example:</b> Q = 0.5 m³/s through a 1 500 m³ clear well with average baffling: T = 3 000 s = 50 min, T₁₀ = 25 min. With 1.0 mg/L free chlorine, CT = <b>25 mg·min/L</b>, above the WHO benchmark of 0.5 mg/L for 30 min (CT = 15).</p></div></div></section>
+
+<section class="slide l" data-t="By-products"><div class="in"><span class="tag">Trade-off</span><h2>Disinfection by-products</h2>
+<p>Chlorine reacts with natural organic matter to form <b>trihalomethanes</b> (THMs, such as chloroform) and <b>haloacetic acids</b> (HAAs), some of them possible carcinogens.</p>
+<div class="g"><div class="c"><h3>Remove precursors</h3><p>Enhanced coagulation, activated carbon or membranes to lower TOC before chlorine is added.</p></div><div class="c wt"><h3>Change the disinfectant</h3><p>Ozone or UV as primary, chloramine for the network.</p></div><div class="c ms"><h3>Never compromise microbes</h3><p>The WHO is clear: the risk from by-products is small compared with the risk of inadequate disinfection.</p></div></div></div></section>
+
+<section class="slide d" data-t="References"><div class="in"><h2>References and further reading</h2><ol class="ref">
+<li>Davis, M. L. (2019). <i>Water and Wastewater Engineering</i>, 2nd ed., Ch. 11 "Granular Filtration", Ch. 12 "Membrane Filtration", Ch. 13 "Disinfection".</li>
+<li>MWH (2012). <i>Water Treatment: Principles and Design</i>, 3rd ed. Wiley.</li>
+<li>Kawamura, S. (2000). <i>Integrated Design and Operation of Water Treatment Facilities</i>, 2nd ed. Wiley.</li>
+<li>WHO (2022). <i>Guidelines for Drinking-water Quality</i>, 4th ed., Ch. 7 and 8.</li>
+<li>US EPA (2020). <i>Disinfection Profiling and Benchmarking Technical Guidance Manual</i> (CT tables).</li></ol></div></section>
+
+<section class="slide l" data-t="Learning lab"><div class="in"><h2>Interactive learning lab</h2><h3>Flash cards</h3><div class="g" id="fc"></div><h3>Quick quiz</h3><div id="quiz"></div></div></section>
+</main>
+<div id="menu" role="menu"></div>
+<nav id="bar" aria-label="Presentation controls">
+<a href="index.html" title="Back to The Water Lab">💧 Water Lab</a><button onclick="go(i-1)" aria-label="Previous slide">◀</button><span id="num">1 / 1</span><button onclick="go(i+1)" aria-label="Next slide">▶</button>
+<button onclick="menu.classList.toggle('open')">☰ Slides</button><button class="hide-s" onclick="fs()">⛶ Full</button>
+<button class="hide-s" onclick="snd=!snd;this.textContent='Sound '+(snd?'on':'off')">Sound off</button><a class="hide-s" href="design-studio.html">🧮 Design Studio</a><span class="sp"></span>
+<button onclick="narr()">🔊 Narrate</button><span id="nar"><button onclick="speechSynthesis.paused?speechSynthesis.resume():speechSynthesis.pause()" aria-label="Pause or resume">⏯</button><button onclick="stopN()" aria-label="Stop">■</button>
+<select id="vs" aria-label="Voice"></select><input id="sp" type="range" min=".6" max="1.4" step=".1" value="1" aria-label="Speed"></span>
+<a class="hide-s" href="6-coagulation-flocculation-sedimentation.html">← Prev</a><a href="8-wastewater-characteristics-and-flows.html">Next unit →</a></nav>
+<script src="assets/deck.js"></script>
+<script>
+function bp(N,dm,d){/* returns [combined, free] */if(d<=dm)return[0,0];const x=d-dm;if(N<=0)return[0,x];if(x<=5*N)return[x,0];if(x<=7.6*N)return[5*N*(7.6*N-x)/(2.6*N),0];return[0,x-7.6*N]}
+function cl(){const N=+$('#cn').value,dm=+$('#cdm').value,d=+$('#cd').value,pH=+$('#cph').value;['cn','cdm','cd','cph'].forEach(id=>$('#'+id+'o').textContent=$('#'+id).value);
+const X=v=>60+v/15*680,Y=v=>240-v/10*210;let g='<path d="M60 240H740M60 240V20" stroke="#567585"/><path d="M60 240L270 30" stroke="#8FB0BF" stroke-dasharray="4 4"/>';for(let v=0;v<=15;v+=3)g+=`<text x="${X(v)}" y="258" font-size="11" text-anchor="middle" fill="#4B6878">${v}</text>`;for(let v=0;v<=10;v+=2)g+=`<text x="54" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="#4B6878">${v}</text>`;
+let pc='',pf='';for(let k=0;k<=300;k++){const v=15*k/300,r=bp(N,dm,v);pc+=(pc?'L':'M')+X(v).toFixed(1)+' '+Y(r[0]).toFixed(1);pf+=(pf?'L':'M')+X(v).toFixed(1)+' '+Y(r[1]).toFixed(1)}
+g+=`<path d="${pc}" fill="none" stroke="#3BB273" stroke-width="3"/><path d="${pf}" fill="none" stroke="#0A6680" stroke-width="3"/>`;const bpd=dm+7.6*N;if(N>0&&bpd<=15)g+=`<path d="M${X(bpd)} 240V40" stroke="#E5604D" stroke-dasharray="5 4"/><text x="${X(bpd)+6}" y="52" font-size="12" fill="#B3362A">breakpoint ${fx(bpd,2)} mg/L</text>`;
+const r=bp(N,dm,d);g+=`<circle cx="${X(d)}" cy="${Y(r[0]+r[1])}" r="7" fill="#F6C453" stroke="#0F2230" stroke-width="2"/><g font-size="12"><rect x="80" y="26" width="14" height="4" fill="#3BB273"/><text x="100" y="32">combined (chloramines)</text><rect x="80" y="44" width="14" height="4" fill="#0A6680"/><text x="100" y="50">free chlorine</text><text x="740" y="232" text-anchor="end" fill="#4B6878">dose (mg/L)</text></g>`;$('#csv').innerHTML=g;
+const hocl=1/(1+Math.pow(10,pH-7.5));$('#cres').innerHTML=[['Combined residual',fx(r[0],2)+' mg/L'],['Free residual',fx(r[1],2)+' mg/L'],['HOCl share of free',fx(hocl*100,1)+'%'],['HOCl',fx(r[1]*hocl,2)+' mg/L'],['Zone',d<=dm?'immediate demand':N>0&&d<dm+5*N?'chloramine formation':N>0&&d<bpd?'chloramine destruction':'free residual']].map(x=>`<div><small>${x[0]}</small><b>${x[1]}</b></div>`).join('')}
+['cn','cdm','cd','cph'].forEach(id=>$('#'+id).oninput=cl);cl();
+cards('#fc',[['Schmutzdecke','The biologically active layer on top of a slow sand filter that does most of its treatment.'],['Effective size','D₁₀ of the filter media: 10% of the grains by mass are smaller.'],['T₁₀','Time for 10% of a tracer to pass through a tank: the conservative contact time.'],['Breakpoint','The chlorine dose beyond which added chlorine appears as free residual.']]);
+quiz('#quiz',[['Which form of free chlorine is the stronger disinfectant?',['HOCl','OCl⁻','NH₂Cl','Cl⁻'],0,'HOCl is neutral and enters cells more easily.'],
+['At pH 7.5, the free chlorine is roughly…',['half HOCl, half OCl⁻','all HOCl','all OCl⁻','all chloramine'],0,'pH equals pK<sub>a</sub>.'],
+['A clear well of 2000 m³ treats 0.4 m³/s with T₁₀/T = 0.3. T₁₀ is…',['25 min','83 min','5 min','250 min'],0,'T = 2000/0.4 = 5000 s = 83.3 min; × 0.3 = 25 min.'],
+['Typical rate for a dual-media rapid gravity filter is about…',['10 m/h','0.2 m/h','100 m/h','1 m/s'],0,'Slow sand runs at 0.1–0.4 m/h.'],
+['Which disinfectant leaves no residual in the network?',['UV light','chloramine','free chlorine','sodium hypochlorite'],0,'UV and ozone need a secondary disinfectant for the pipes.']]);
+</script>
+</body>
+</html>
